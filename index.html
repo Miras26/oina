@@ -2,7 +2,7 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,638 +14,710 @@
 <title>oina</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-/* VOICE: түнгі достар үстелі — тыныш, қараңғы, шиеленісті
-   IDEA: телефонның өзі — жасырын карта мен түнгі қала
-   PICTURE: ақ рөл картасы, ойыншылар қатары, түннің таймері
-   COLOUR and TYPE: таза қара, ақ, мафияға қызыл; Inter
+/* VOICE: түнгі достар үстелі — тыныш, кең, шиеленісті
+   IDEA: телефон — жасырын карта; түн көк-қара, күн жылы қоңыр
+   PICTURE: ақ рөл карталары, түсті белгішелер, стикер-аватарлар
+   COLOUR and TYPE: қара негіз, түн #050814, күн #14110E; Inter
    LAYOUT: тік телефон, бір баған, батырмалар төменде */
-:root{color-scheme:dark;--bg:#000;--s1:#1C1C1E;--s2:#2C2C2E;--line:#3A3A3C;--mut:#8E8E93;--mut2:#AEAEB2;--dim:#636366;--red:#FF6961;--redbg:#D70015;--ok:#30D158}
+:root{color-scheme:dark;--bg:#000;--s:#1C1C1E;--s2:#2C2C2E;--m:#8E8E93;--t:#C7C7CC;--line:#1C1C1E;--red:#FF6961;--redbg:#D70015;--ok:#30D158;--kb:0px}
+body.night{--bg:#050814;--s:#10162B;--s2:#172041;--m:#8C93AE;--t:#C9CEE0;--line:#10162B}
+body.day{--bg:#14110E;--s:#221E19;--s2:#2E2822;--m:#A39A8F;--t:#C9BFB3;--line:#221E19}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#000;color:#fff;font:16px/1.45 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{transition:background .4s}
 button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:none;background:none;padding:0}
+button{cursor:pointer;border:none;background:none;padding:0;-webkit-tap-highlight-color:transparent}
 button:disabled{cursor:default}
+button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#app{max-width:430px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
-.scr{flex:1;display:flex;flex-direction:column;gap:18px}
-.bar{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
-.ttl{display:flex;flex-direction:column;gap:2px}.ttl b{font-size:17px;font-weight:600}.ttl small{font-size:12px;color:var(--mut)}
-.tm{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
-.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px}
-.btn{height:52px;border-radius:26px;background:#fff;color:#000;font-size:16px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center}
-.btn:disabled{background:var(--s1);color:var(--dim)}
-.btn.red{background:var(--redbg);color:#fff}
-.btn2{height:44px;border-radius:22px;border:1px solid var(--line);font-size:15px;font-weight:600;width:100%}
-.btn2.on{background:#fff;color:#000;border-color:#fff}
-.card{background:var(--s1);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.lab{font-size:13px;color:var(--mut)}
-.av{width:40px;height:40px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none;overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}.av.e{font-size:22px}
-.av.me{background:#fff;color:#000}.av.dead{background:var(--s1);color:var(--dim);text-decoration:line-through;opacity:.7}
-.row7{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.pp{width:44px;display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
-.pp span{font-size:11px;color:var(--mut2);max-width:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pp.x span{color:var(--dim)}.pp .m{color:var(--red)}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--s1);border-radius:14px}
-.seg button{height:40px;border-radius:10px;color:var(--mut2);font-size:15px;font-weight:600}
+#app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+.scroll{overflow-y:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.bar{position:fixed;left:0;top:0;height:4px;background:var(--m);transition:width 1s linear;z-index:3}
+.bar.hot{background:var(--red)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
+.hd b{display:block;font-size:20px;font-weight:700}.hd small{display:block;font-size:15px;color:var(--m)}
+.x{width:44px;height:44px;border-radius:22px;background:var(--s);display:flex;align-items:center;justify-content:center;flex:none}
+.btn{height:56px;border-radius:28px;background:#fff;color:#000;font-size:17px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;flex:none}
+.btn:disabled{background:var(--s);color:var(--m)}
+.btn.red{background:var(--redbg);color:#fff}.btn.dark{background:var(--s);color:#fff}
+.btn.red:disabled,.btn.dark:disabled{background:var(--s);color:var(--m)}
+.btn2{height:52px;border-radius:26px;border:1px solid #3A3A3C;font-size:17px;font-weight:600;width:100%;flex:none}
+.hint{margin:0;font-size:17px;color:var(--t)}
+.h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-0.02em;line-height:1.08}
+.lab{font-size:13px;color:var(--m)}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;flex:none;overflow:hidden}
+.av.dead{filter:grayscale(1);opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{height:112px;border:2px solid transparent;border-radius:20px;background:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
+.tile.on{border-color:#fff;font-weight:600}.tile:disabled{opacity:.35}
+.tile i{font-style:normal;font-size:12px;color:#FF8A84}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--s);border-radius:16px}
+.seg button{height:44px;border-radius:12px;color:var(--t);font-size:15px;font-weight:600}
 .seg button.on{background:#fff;color:#000}.seg button.on.r{background:var(--redbg);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.tile{height:96px;border:2px solid transparent;border-radius:16px;background:var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:13px}
-.tile.on{border-color:#fff;font-weight:600}.tile.on .av{background:#fff;color:#000}
-.tile:disabled{background:#0E0E0F;color:var(--dim)}
-.note{font-size:13px;color:var(--mut);text-align:center}
-.notes{display:flex;flex-direction:column;gap:8px}.notes div{display:flex;justify-content:space-between;font-size:15px}.notes i{font-style:normal;color:var(--mut2)}.notes i.m{color:var(--red)}
+.card{background:#fff;color:#000;border-radius:26px;padding:18px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin:0 auto;flex:none}
+.card .cl{font-size:13px;font-weight:600;min-height:16px}
+.card .rn{font-size:24px;font-weight:800;letter-spacing:-0.02em}
+.card .pn{margin-top:auto;font-size:17px;font-weight:600;color:#3A3A3C}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.sw{width:52px;height:32px;border-radius:16px;background:#3A3A3C;padding:2px;display:flex;flex:none;transition:background .2s}
+.sw span{width:28px;height:28px;border-radius:14px;background:#fff;transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on span{transform:translateX(20px)}
+.step{width:44px;height:44px;border-radius:22px;background:var(--s2);font-size:22px;flex:none}
+.step:disabled{color:#48484A}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column-reverse;gap:12px}
+.m{display:flex;align-items:flex-end;gap:8px;max-width:88%}
+.m .bb{display:flex;flex-direction:column;gap:3px;padding:9px 14px 10px;background:var(--s);border-radius:20px 20px 20px 6px;font-size:15px;overflow-wrap:anywhere}
+.m .bb b{font-size:13px;color:#E0B66C}
+.m.dead .bb{background:none;border:1px dashed #4A4037}.m.dead .bb b{color:var(--m)}
+.m.me{align-self:flex-end}.m.me .bb{background:#fff;color:#000;border-radius:20px 20px 6px 20px}
+.sys{align-self:center;font-size:13px;color:var(--m);text-align:center;max-width:300px}
+.send{display:flex;gap:8px;flex:none}
+.send input{flex:1;height:48px;border-radius:24px;background:var(--s);border:none;padding:0 18px;font-size:16px}
+.send button{width:48px;height:48px;border-radius:24px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;flex:none}
+.vr{position:relative;overflow:hidden;height:62px;border:2px solid transparent;border-radius:18px;background:var(--s);padding:0 16px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;flex:none}
+.vr .fill{position:absolute;left:0;top:0;bottom:0;background:var(--s2);transition:width .3s}
+.vr>*:not(.fill){position:relative}
+.vr.on{border-color:#fff}.vr.sk{background:none;border:1px dashed #4A4037}.vr.sk.on{border:2px solid #fff}
+.vr .nm{flex:1;font-size:17px}.vr .who{font-size:13px;color:var(--t);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr .n{width:22px;text-align:right;font-size:20px;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9}
+.dlg{width:100%;max-width:380px;border-radius:28px;background:var(--s);padding:28px 22px 22px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:8}
+.sheet>div{width:100%;max-width:430px;background:#1C1C1E;border-radius:28px 28px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;max-height:85dvh;overflow-y:auto}
+.phase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.moon{width:130px;height:130px;border-radius:50%;box-shadow:inset -28px -12px 0 0 #F5E6C8;margin-bottom:18px}
+.sky{position:absolute;inset:0;z-index:0}
+.toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translateX(-50%);background:#2C2C2E;padding:12px 16px;border-radius:14px;font-size:15px;z-index:10;max-width:360px;text-align:center}
 </style>
 </head>
 <body>
-<div id="app"><div class="scr"><div class="bar"><b style="font-size:28px;font-weight:800">oina</b></div></div></div>
-
-<style>
-.home h1{font-size:52px;line-height:1;font-weight:800;letter-spacing:-0.03em;margin:28px 0 0}
-.home p.sub{margin:0;color:var(--mut2);font-size:17px}
-.game{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--s1);text-align:left;width:100%}
-.game .gi{width:52px;height:52px;border-radius:14px;background:#000;display:flex;align-items:center;justify-content:center;flex:none}
-.game b{display:block;font-size:17px}.game small{color:var(--mut);font-size:13px}
-.game.big{background:#fff;color:#000;padding:20px}.game.big small{color:#3A3A3C}.game.big .gi{background:#000}
-.game:disabled{opacity:.55}
-.tag{margin-left:auto;font-size:12px;color:var(--mut);white-space:nowrap}
-.fld{height:48px;border-radius:14px;background:var(--s1);border:none;padding:0 16px;font-size:16px;width:100%}
-.avs{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none}
-.avs button{width:44px;height:44px;border-radius:50%;background:var(--s1);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;border:2px solid transparent;overflow:hidden}
-.avs button.on{border-color:#fff}
-.avs label{width:44px;height:44px;border-radius:50%;background:var(--s1);display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;border:2px dashed var(--line)}
-.step{display:flex;align-items:center;gap:4px}
-.step button{width:44px;height:44px;border-radius:22px;background:var(--s1);font-size:20px}
-.step button:disabled{color:#48484A}
-.step span{width:28px;text-align:center;font-weight:600}
-.rr{display:flex;align-items:center;gap:12px;min-height:58px;border-bottom:1px solid var(--s1)}
-.rr div{flex:1;display:flex;flex-direction:column;gap:1px}.rr b{font-size:15px}.rr small{font-size:12px;color:var(--mut)}
-.rr b.m{color:var(--red)}
-.rcard{margin:24px auto 0;width:280px;height:400px;border-radius:24px;position:relative;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
-.rcard>div{position:absolute;inset:0;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.rback{background:repeating-linear-gradient(135deg,#1C1C1E 0 14px,#2C2C2E 14px 16px);align-items:center;justify-content:center}
-.rback span{background:#000;border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
-.rfront{background:#fff;color:#000;visibility:hidden}
-.rcard.show .rfront{visibility:visible}
-.rfront .sd{font-size:13px;font-weight:600;color:#6E6E73}.rfront .sd.m{color:#C4000F}
-.rfront h2{margin:0;font-size:36px;line-height:1.1}
-.rfront p{margin:0;font-size:15px;color:#3A3A3C}
-.rfront .tm2{margin-top:auto;font-size:13px;color:#6E6E73}
-.chat{flex:1;min-height:200px;display:flex;flex-direction:column-reverse;gap:10px;overflow-y:auto}
-.msg{display:flex;flex-direction:column;gap:3px;max-width:78%}.msg small{font-size:12px;color:var(--mut)}
-.msg span{padding:10px 14px;background:var(--s1);border-radius:18px;font-size:15px;overflow-wrap:anywhere}
-.msg.me{align-self:flex-end}.msg.me span{background:#fff;color:#000}
-.sys{align-self:center;font-size:12px;color:var(--mut);text-align:center;max-width:300px}
-.send{display:flex;gap:8px}.send input{flex:1;height:44px;border-radius:22px;background:var(--s1);border:none;padding:0 16px;font-size:16px}
-.send button{width:44px;height:44px;border-radius:22px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;flex:none}
-.send input:disabled{opacity:.5}
-.vrow{min-height:62px;border:2px solid transparent;border-radius:16px;background:var(--s1);padding:0 14px;display:flex;align-items:center;gap:12px;text-align:left;width:100%}
-.vrow.on{border-color:#fff}.vrow.on .av{background:#fff;color:#000}
-.vrow.sk{background:none;border:1px dashed var(--line)}.vrow.sk.on{border:2px solid #fff}
-.vrow .nm{flex:1;display:flex;flex-direction:column}.vrow .nm small{font-size:12px;color:var(--mut)}
-.vs{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:120px}
-.vs i{width:22px;height:22px;border-radius:11px;background:var(--line);font-style:normal;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.vs i.me{background:#fff;color:#000}
-.vc{width:22px;text-align:right;font-size:17px;font-weight:700}
-.big{font-size:36px;line-height:1.08;font-weight:800;margin:0;letter-spacing:-0.02em}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:5}
-.sheet>div{background:var(--s1);border-radius:24px 24px 0 0;padding:20px 20px 32px;width:100%;max-width:430px;max-height:75dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
-.jl div{display:flex;flex-direction:column}.jl small{color:var(--mut);font-size:12px}
-.moon{width:120px;height:120px;margin:20px auto 0;border-radius:50%;box-shadow:inset -22px -10px 0 0 #fff;opacity:.9}
-.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:var(--s1);padding:12px 16px;border-radius:14px;font-size:14px;z-index:9;max-width:360px;text-align:center}
-</style>
-
+<div id="app"><div class="scr" style="justify-content:center;align-items:center"><b style="font-size:44px;font-weight:800">oina</b></div></div>
 <script>
 {
 const app = document.getElementById('app');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rnd = (n) => Math.floor(Math.random() * n);
 const pick = (a) => a[rnd(a.length)];
+const chance = (p) => Math.random() < p;
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const store = { get(k, d) { try { const v = localStorage.getItem('oina_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('oina_' + k, JSON.stringify(v)); } catch (e) {} } };
-const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
-const ICON = {
-  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
-  list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
-  send: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
-  close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  cam: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-  mafia: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18M6 11l1.5-6h9L18 11M8 15a2 2 0 1 0 0 .01M16 15a2 2 0 1 0 0 .01M10 15h4"/></svg>',
-  cards: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="11" height="15" rx="2"/><path d="M15 7l4 1-3 12-3-.8"/></svg>'
-};
+const STICK = ['🦊', '🐻', '🐼', '🐯', '🦁', '🐸', '🐵', '🐨', '🐰', '🐶', '🐱', '🦉'];
+const COLS = ['#FF5A1F', '#FFB800', '#00B4A6', '#2F6BFF', '#7B3FF2', '#FF2E7E', '#00C46A', '#E5383B', '#0096C7', '#FF7A00', '#B5179E', '#2B9348'];
+const SVGX = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const SVGBACK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
+const SVGSEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 const ROLES = {
-  mafia: { n: 'Мафия', d: 'Түнде біреуді өлтіреді', m: true, long: 'Түнде басқа мафиямен бірге бір адамды өлтіруге таңдайсың. Өз командаңды таңдай алмайсың. Мафия саны қалғандармен теңессе, жеңесіңдер.' },
-  don: { n: 'Дон', d: 'Мафия басшысы, комиссарды іздейді', m: true, long: 'Мафияның басшысысың. Түнде кімді өлтіретінін сен шешесің және бір адамның комиссар екенін тексересің. Комиссар сені тексерсе, «мафия емес» болып көрінесің.' },
-  kom: { n: 'Комиссар', d: 'Тексереді немесе атады', m: false, long: 'Түнде біреуін таңдайсың: бір адамды тексеру (мафия ма, жоқ па) немесе ату.' },
-  doc: { n: 'Дәрігер', d: 'Бір адамды құтқарады', m: false, long: 'Түнде бір адамды өлімнен құтқарасың. Өзіңді де емдей аласың, бірақ бір адамды қатарынан екі түн емдей алмайсың.' },
-  civ: { n: 'Бейбіт тұрғын', d: 'Күндіз мафияны іздейді', m: false, long: 'Түнде ұйықтайсың. Күндіз талқылап, мафияны тауып, дауыспен шығар.' },
-  armor: { n: 'Бронды тұрғын', d: 'Түнгі шабуылдан бір рет аман қалады', m: false, long: 'Бейбіт тұрғынсың, бірақ түнгі шабуылдан бір рет аман қаласың. Бұл туралы ешкім білмейді.' }
+  mafia: { n: 'Мафия', m: true, col: '#1C1C1E', tint: '#F2F2F5', d: 'Түнде біреуді өлтіреді', long: 'Түнде мафиямен бірге бір адамды өлтіруге таңдайсың.' },
+  don: { n: 'Дон', m: true, col: '#1C1C1E', tint: '#FFF6DB', d: 'Мафия басшысы, комиссарды іздейді', long: 'Кімді өлтіретінін сен шешесің және комиссарды іздейсің.' },
+  kom: { n: 'Комиссар', m: false, col: '#1D5FB8', tint: '#EAF1FD', d: 'Тексереді немесе атады', long: 'Түнде біреуді тексересің немесе атасың.' },
+  doc: { n: 'Дәрігер', m: false, col: '#E5383B', tint: '#FDECEC', d: 'Бір адамды құтқарады', long: 'Түнде бір адамды құтқарасың.' },
+  civ: { n: 'Бейбіт тұрғын', m: false, col: '#2E9E5B', tint: '#E9F6EE', d: 'Күндіз мафияны іздейді', long: 'Күндіз мафияны тауып, дауыспен шығар.' },
+  armor: { n: 'Бронды тұрғын', m: false, col: '#6B7A8F', tint: '#EEF1F4', d: 'Түнгі шабуылдан бір рет аман қалады', long: 'Түнгі шабуылдан бір рет аман қаласың.' },
+  clean: { n: 'Мафия емес', col: '#2E9E5B', tint: '#E9F6EE' }
 };
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'civ', 'armor'];
-const DEF = {
-  4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 },
-  7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 },
-  9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }
-};
+const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 } };
 const maxMafia = (n) => (n <= 5 ? 1 : n <= 8 ? 2 : 3);
 const BOTNAMES = ['Асқар', 'Айдос', 'Дана', 'Әлия', 'Ерлан', 'Нұрлан', 'Аружан', 'Бекзат', 'Мадина', 'Тимур', 'Әсем', 'Ержан'];
-const EMOJI = ['🦊', '🐺', '🦉', '🐻', '🐱', '🐯', '🦁', '🐼', '🐸', '🐧'];
-const LINES = {
-  acc: ['{t} маған күдікті көрінеді', '{t}, түнде не істедің?', 'Меніңше {t} — мафия', '{t} тым үндемей отыр', '{t} біртүрлі сөйлеп отыр', 'Бүгін {t} үшін дауыс берейік'],
-  def: ['Мен бейбіт тұрғынмын, сеніңдер', 'Мен емес, ант етемін', 'Неге бәрі маған қарап отыр?', 'Мені шығарсаңдар, мафия жеңеді'],
-  gen: ['Кімнен бастаймыз?', 'Асықпайық, ойланайық', 'Мафия арамызда отыр…', 'Кеше кім кімге дауыс бергенін еске түсірейік', 'Дәрігер, жақсы ойна', 'Бүгін қателеспейік'],
-  last: ['Мен бейбіт едім, мафияны табыңдар!', '{t} — күдікті, соны тексеріңдер', 'Сәттілік, қалғандар', 'Мені бекер шығардыңдар', 'Бәрін есте сақтаңдар']
+const PERS = ['calm', 'hot', 'joke', 'quiet'];
+const L = {
+  acc: { calm: ['{t} маған күдікті көрінеді', '{t}, түнде не істедің?', 'Меніңше {t} — мафия'], hot: ['{t} — мафия, бәрі анық!', '{t}, өтірік айтпа!', 'Неге бәрі {t} туралы үндемейді?!'], joke: ['{t} тым тыныш отыр, мафияның стилі ғой', '{t}, сенің жүзің мафияға ұқсайды 😄', 'Интуициям айтады: {t} — мафия'], quiet: ['{t}… күдікті', '{t} үшін дауыс беремін'] },
+  def: { calm: ['Мен бейбіт тұрғынмын, сеніңдер', 'Мені айыптау қате'], hot: ['Мені айыптауды доғар!', 'Мен емес! Өзің күдіктісің!'], joke: ['Мен мафия болсам, сендер әлдеқашан өліп қалар едіңдер 😄', 'Мен бе? Мен тек нан сатамын'], quiet: ['Мен емес', 'Жоқ'] },
+  gen: { calm: ['Асықпайық, ойланайық', 'Кеше кім кімге дауыс бергенін еске түсірейік'], hot: ['Уақыт өтіп жатыр, біреуді таңдаңдар!', 'Мафия арамызда, тезірек!'], joke: ['Бүгін ешкім өлмесе екен, менің көңіл-күйім жақсы 😄', 'Мафия, өзің мойында, оңайырақ болады'], quiet: ['Хм…', 'Білмеймін'] },
+  agree: ['Келісемін', 'Иә, мен де солай ойлаймын', 'Дұрыс айтасың'],
+  dis: ['Жоқ, ол емес сияқты', 'Келіспеймін']
 };
-const say = (tpl, t) => tpl.replace('{t}', t ? t.name : '');
+const say = (tpl, t) => tpl.split('{t}').join(t ? t.name : '');
 
+/* ---------- дыбыс және діріл ---------- */
+let AC = null;
+function tone(f, d, type, v, when) {
+  if (!S.snd) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = AC.currentTime + (when || 0), o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v || 0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + 0.05);
+  } catch (e) {}
+}
+const SND = {
+  night: () => { tone(220, 1.2, 'sine', 0.12); tone(165, 1.6, 'sine', 0.1, 0.3); for (let i = 0; i < 6; i++) tone(4200 + rnd(400), 0.05, 'square', 0.015, 0.8 + i * 0.12); },
+  morning: () => { [523, 659, 784].forEach((f, i) => tone(f, 0.5, 'triangle', 0.12, i * 0.15)); },
+  kill: () => { tone(110, 0.7, 'sawtooth', 0.12); tone(82, 0.9, 'sine', 0.15, 0.1); },
+  beat: () => { tone(60, 0.15, 'sine', 0.3); tone(55, 0.15, 'sine', 0.25, 0.18); },
+  tap: () => tone(880, 0.06, 'sine', 0.06),
+  win: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.4, 'triangle', 0.13, i * 0.12)); },
+  lose: () => { [392, 330, 262].forEach((f, i) => tone(f, 0.5, 'sine', 0.12, i * 0.18)); }
+};
+const buzz = (p) => { if (!S.vib) return; try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+let wake = null;
+async function keepAwake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); }
+    if (!on && wake) { wake.release(); wake = null; }
+  } catch (e) {}
+}
+
+/* ---------- күй ---------- */
 const S = {
-  screen: 'home', name: store.get('name', ''), av: store.get('av', { t: 'l' }), bots: store.get('bots', 6),
-  counts: null, players: [], round: 1, phase: null, t: 0, el: 0, ev: [], journal: [], chat: [], sel: {}, votes: {}, sus: {},
-  botPicks: {}, ready: false, log: false, last: null, deaths: [], out: null, winner: null
+  screen: store.get('name', '') ? 'home' : 'welcome',
+  name: store.get('name', ''), k: store.get('k', 0), c: store.get('c', 0),
+  bots: store.get('bots', 6), snd: store.get('snd', true), vib: store.get('vib', true),
+  counts: null, sheet: false, exit: false, log: false, paused: false,
+  players: [], round: 1, phase: null, t: 0, T: 1, el: 0, ev: [], journal: [], chat: [], sel: {}, votes: {},
+  sus: {}, claims: {}, trusted: null, komTarget: null, ready: false, last: null, deaths: [], out: null, winner: null, checkRes: null, flow: null
 };
 S.counts = Object.assign({}, DEF[S.bots + 1]);
 const me = () => S.players[0];
 const P = (id) => S.players.find((p) => p.id === id);
 const alive = () => S.players.filter((p) => p.alive);
 const isM = (p) => ROLES[p.role].m;
-const fmt = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+const inGame = () => !!S.phase || ['phase', 'lastword', 'checkres'].includes(S.screen);
 
-function avHTML(p, cls) {
-  const c = 'av' + (cls ? ' ' + cls : '') + (p.av.t === 'e' ? ' e' : '');
-  if (p.av.t === 'i') return '<span class="' + c + '"><img alt="" src="' + esc(p.av.v) + '"></span>';
-  if (p.av.t === 'e') return '<span class="' + c + '">' + esc(p.av.v) + '</span>';
-  return '<span class="' + c + '">' + esc((p.name || '?').slice(0, 1).toUpperCase()) + '</span>';
+function avHTML(p, size, dead) {
+  return `<span class="av${dead ? ' dead' : ''}" style="width:${size}px;height:${size}px;background:${COLS[p.c]};font-size:${Math.round(size * 0.56)}px" aria-hidden="true">${STICK[p.k]}</span>`;
 }
-function toast(text) {
-  const d = document.createElement('div'); d.className = 'toast'; d.textContent = text; document.body.appendChild(d);
-  setTimeout(() => d.remove(), 2200);
+function iconSVG(role) {
+  const r = ROLES[role], c = r.col, t = r.tint;
+  const body = {
+    mafia: `<path d="M84 96 C84 84 96 80 112 84 C124 87 132 92 140 92 C148 92 156 87 168 84 C184 80 196 84 196 96 C196 120 182 134 164 134 C152 134 146 124 140 124 C134 124 128 134 116 134 C98 134 84 120 84 96 Z" fill="${c}"/><ellipse cx="114" cy="106" rx="13" ry="9" fill="${t}"/><ellipse cx="166" cy="106" rx="13" ry="9" fill="${t}"/><path d="M84 98 L66 92 M196 98 L214 92" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+    don: `<path d="M108 124 C106 94 112 74 126 72 C133 71 136 80 140 80 C144 80 147 71 154 72 C168 74 174 94 172 124 Z" fill="${c}"/><rect x="108" y="108" width="64" height="11" fill="#E0A800"/><path d="M82 124 Q140 144 198 124 Q200 134 189 139 Q140 156 91 139 Q80 134 82 124 Z" fill="${c}"/>`,
+    kom: `<circle cx="128" cy="100" r="34" fill="none" stroke="${c}" stroke-width="12"/><circle cx="128" cy="100" r="22" fill="${c}" opacity=".15"/><path d="M153 125 L184 156" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`,
+    doc: `<rect x="122" y="68" width="36" height="84" rx="6" fill="${c}"/><rect x="98" y="92" width="84" height="36" rx="6" fill="${c}"/>`,
+    civ: `<path d="M88 150 V118 C88 100 112 84 140 84 C168 84 192 100 192 118 V150 Z" fill="${c}"/><path d="M104 92 L140 70 L176 92" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="120" width="24" height="30" rx="2" fill="${t}"/><path d="M96 112 H184" stroke="${t}" stroke-width="4" stroke-dasharray="6 6"/>`,
+    armor: `<path d="M140 64 L182 79 V112 C182 137 163 151 140 160 C117 151 98 137 98 112 V79 Z" fill="${c}"/><path d="M140 80 L166 89 V112 C166 128 155 138 140 144 Z" fill="#fff" opacity=".3"/>`,
+    clean: `<path d="M98 112 L128 142 L184 82" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+  }[role];
+  return `<svg viewBox="0 0 280 220" width="100%" role="img" aria-label="${r.n}"><circle cx="140" cy="110" r="94" fill="none" stroke="#D1D1D6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="140" cy="110" r="80" fill="${t}"/>${body}</svg>`;
 }
+function cardHTML(role, player, label, lc, w) {
+  w = w || 250;
+  return `<div class="card pop" style="width:${w}px;height:${Math.round(w * 1.38)}px"><span class="cl" style="color:${lc || '#D70015'}">${esc(label || '')}</span><div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span><span class="pn">${esc(player || '')}</span></div>`;
+}
+function toast(text) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = text; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+const fmt = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+function header(title, sub) {
+  return `<div class="bar" id="bar" style="width:${Math.round(S.t / S.T * 100)}%"></div><div class="hd"><div><b>${title}</b><small id="sub">${sub}</small></div><button class="x" data-a="exit" aria-label="Ойыннан шығу">${SVGX}</button></div>`;
+}
+function setTheme(c) { document.body.className = c || ''; }
 
 /* ---------- экрандар ---------- */
 const V = {};
-V.home = () => `<div class="scr home">
-<h1>oina</h1><p class="sub">Достармен ойнайтын ойындар</p>
-<button class="game big" data-a="go" data-v="setup"><span class="gi">${ICON.mafia}</span><span><b>Мафия</b><small>4–10 ойыншы · боттармен ойнауға болады</small></span><span class="tag" style="color:#000;font-weight:600">Ойнау</span></button>
-${[['Өтірікшілер бары', 'Блеф пен карталар'], ['Покер', 'Техас холдем, ойын фишкалары'], ['Блэкджек', '21 ұпай'], ['Уно', 'Түсті карталар']].map((g) => `<button class="game" disabled><span class="gi">${ICON.cards}</span><span><b>${g[0]}</b><small>${g[1]}</small></span><span class="tag">жақында</span></button>`).join('')}
-</div>`;
+V.welcome = () => `<div class="scr scroll" style="gap:26px">
+<div style="padding-top:28px"><h1 class="h1">Танысайық</h1><p class="hint" style="margin-top:8px">Атың, стикерің мен түсің.</p></div>
+<div style="display:flex;align-items:center;gap:16px"><span id="pv">${avHTML(S, 72)}</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label class="lab" for="nm">Атың</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}" placeholder="Мысалы, Мирас" style="height:52px;border-radius:16px;border:none;background:#1C1C1E;font-size:17px;padding:0 16px"></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Стикер</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${STICK.map((e, i) => `<button data-a="stk" data-v="${i}" aria-label="Стикер" style="height:50px;border-radius:14px;border:2px solid ${S.k === i ? '#fff' : 'transparent'};background:#1C1C1E;font-size:26px">${e}</button>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Фон түсі</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${COLS.map((c, i) => `<button data-a="col" data-v="${i}" aria-label="Түс" style="height:44px;border-radius:22px;border:3px solid ${S.c === i ? '#fff' : '#000'};background:${c}"></button>`).join('')}</div></div>
+<button class="btn" data-a="saveProfile" id="savep" style="margin-top:auto" ${S.name.trim() ? '' : 'disabled'}>Сақтау</button></div>`;
 
-function setupRows() {
-  const n = S.bots + 1, c = S.counts, total = ORDER.reduce((a, k) => a + (c[k] || 0), 0), ms = (c.mafia || 0) + (c.don || 0), mx = maxMafia(n);
-  return ORDER.map((k) => {
-    const r = ROLES[k], v = c[k] || 0;
-    const incOff = total >= n || (r.m && ms >= mx) || (k === 'don' && v >= 1);
-    return `<div class="rr"><div><b class="${r.m ? 'm' : ''}">${r.n}</b><small>${r.d}</small></div><div class="step" style="flex:none;flex-direction:row"><button data-a="rc" data-v="${k}:-1" ${v <= 0 ? 'disabled' : ''} aria-label="${r.n} азайту">−</button><span>${v}</span><button data-a="rc" data-v="${k}:1" ${incOff ? 'disabled' : ''} aria-label="${r.n} қосу">+</button></div></div>`;
-  }).join('');
-}
-function setupState() {
+V.home = () => `<div class="scr scroll" style="gap:30px">
+<div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">oina</span><button data-a="go" data-v="welcome" aria-label="Профиль">${avHTML(S, 44)}</button></div>
+<p class="hint" style="margin-top:-18px">Достармен ойнайтын ойындар</p>
+<div style="display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:28px;background:#fff;color:#000">
+<div><div style="font-size:28px;font-weight:800;letter-spacing:-0.02em">Мафия</div><div style="font-size:15px;color:#48484A">4–10 ойыншы · боттармен де ойнауға болады</div></div>
+<div class="two"><button data-a="go" data-v="setup" style="height:52px;border-radius:26px;background:#000;color:#fff;font-size:16px;font-weight:600">Боттармен</button><button data-a="go" data-v="lobby" style="height:52px;border-radius:26px;background:#F2F2F5;color:#000;font-size:16px;font-weight:600">Достармен</button></div></div>
+<div><span class="lab">Жақында</span>${['Өтірікшілер бары', 'Покер', 'Блэкджек', 'Уно'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>`;
+
+function setupInfo() {
   const n = S.bots + 1, c = S.counts, total = ORDER.reduce((a, k) => a + (c[k] || 0), 0), ms = (c.mafia || 0) + (c.don || 0);
-  let msg = n + ' ойыншы · ' + total + ' рөл', ok = total === n && ms >= 1 && S.name.trim().length > 0;
-  if (ms < 1) msg = 'Кемінде бір мафия керек';
-  else if (!S.name.trim()) msg = 'Атыңды жаз';
-  return { ok, msg, ms, mx: maxMafia(n) };
+  const txt = ORDER.filter((k) => c[k]).map((k) => (c[k] > 1 ? c[k] + ' ' : '') + ROLES[k].n.toLowerCase()).join(', ');
+  return { n, total, ms, mx: maxMafia(n), ok: total === n && ms >= 1, txt: txt.charAt(0).toUpperCase() + txt.slice(1) };
 }
 V.setup = () => {
-  const st = setupState();
-  const meP = { name: S.name || 'М', av: S.av };
-  return `<div class="scr">
-<div class="bar"><button class="ib" data-a="go" data-v="home" aria-label="Басты бет" style="justify-content:flex-start">${ICON.back}</button><div class="ttl" style="align-items:center"><b>Мафия</b><small>Боттармен ойын</small></div><span style="width:44px"></span></div>
-<div style="display:flex;flex-direction:column;gap:10px"><label class="lab" for="nm">Сенің атың</label>
-<div style="display:flex;gap:10px;align-items:center"><span id="myav">${avHTML(meP, 'me')}</span><input id="nm" class="fld" maxlength="14" autocomplete="off" placeholder="Мысалы, Мирас" value="${esc(S.name)}"></div>
-<div class="avs" role="group" aria-label="Аватар">
-<button data-a="av" data-v="l" class="${S.av.t === 'l' ? 'on' : ''}" aria-label="Әріп" style="font-size:15px;font-weight:600">${esc((S.name || 'А').slice(0, 1).toUpperCase())}</button>
-${EMOJI.map((e) => `<button data-a="av" data-v="e:${e}" class="${S.av.t === 'e' && S.av.v === e ? 'on' : ''}" aria-label="Эмодзи ${e}">${e}</button>`).join('')}
-<label aria-label="Өз суретің" title="Өз суретің" class="${S.av.t === 'i' ? 'on' : ''}">${ICON.cam}<input id="ph" type="file" accept="image/*" hidden></label>
-</div></div>
-<div class="rr" style="border:none"><div><b>Боттар</b><small id="tot">Барлығы ${S.bots + 1} ойыншы</small></div><div class="step" style="flex:none;flex-direction:row"><button data-a="bots" data-v="-1" ${S.bots <= 3 ? 'disabled' : ''} aria-label="Ботты азайту">−</button><span>${S.bots}</span><button data-a="bots" data-v="1" ${S.bots >= 9 ? 'disabled' : ''} aria-label="Бот қосу">+</button></div></div>
-<div><div style="display:flex;justify-content:space-between" class="lab"><span>Рөлдер</span><span>Мафия жағы ${st.ms} / ${st.mx}</span></div><div id="roles">${setupRows()}</div></div>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><div id="smsg" class="note" style="color:${st.ok ? 'var(--mut)' : '#FF9F0A'}">${st.msg}</div>
-<button id="startb" class="btn" data-a="start" ${st.ok ? '' : 'disabled'}>Бастау</button>
-<div class="note">Достармен онлайн ойнау келесі нұсқада қосылады</div></div>
-</div>`;
+  const f = setupInfo();
+  return `<div class="scr scroll" style="gap:26px">
+<div style="display:flex;align-items:center;justify-content:space-between"><button data-a="go" data-v="home" aria-label="Басты бет" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button><button data-a="go" data-v="rules" style="height:44px;padding:0 16px;border-radius:22px;background:#1C1C1E;font-size:15px;font-weight:600">Ереже</button></div>
+<div><h1 class="h1">Мафия</h1><p class="hint" style="margin-top:6px">Боттармен ойын</p></div>
+<div style="display:flex;flex-direction:column;gap:14px;align-items:center;padding:26px 0;border-radius:28px;background:#111113"><span style="font-size:15px;color:#AEAEB2">Боттар саны</span>
+<div style="display:flex;align-items:center;gap:28px"><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="-1" ${S.bots <= 3 ? 'disabled' : ''} aria-label="Ботты азайту">−</button><span style="font-size:56px;font-weight:800;width:64px;text-align:center">${S.bots}</span><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="1" ${S.bots >= 9 ? 'disabled' : ''} aria-label="Бот қосу">+</button></div>
+<span style="font-size:15px;color:#AEAEB2">Барлығы ${f.n} ойыншы</span></div>
+<div><button class="row" data-a="sheet" style="width:100%;text-align:left;border-color:#1C1C1E"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${f.txt}</span></span><span style="color:#AEAEB2;font-size:15px">Өзгерту</span></button>
+<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px">Дыбыс</span><button class="sw ${S.snd ? 'on' : ''}" role="switch" aria-checked="${S.snd}" aria-label="Дыбыс" data-a="snd"><span></span></button></div>
+<div class="row"><span style="flex:1;font-size:17px">Діріл</span><button class="sw ${S.vib ? 'on' : ''}" role="switch" aria-checked="${S.vib}" aria-label="Діріл" data-a="vib"><span></span></button></div></div>
+<button class="btn" data-a="start" style="margin-top:auto" ${f.ok ? '' : 'disabled'}>${f.ok ? 'Бастау' : (f.ms < 1 ? 'Кемінде бір мафия керек' : 'Рөл саны ' + f.total + ', ойыншы ' + f.n)}</button></div>` + (S.sheet ? roleSheet() : '');
 };
-
-function playersRow() {
-  const showAll = !me().alive || S.screen === 'end';
-  return '<div class="row7">' + S.players.map((p) => {
-    const roleTxt = !p.alive || showAll || (p.id !== 0 && isM(me()) && isM(p)) ? ROLES[p.role].n : (p.id === 0 ? 'Сен' : p.name);
-    const sub = p.id === 0 && p.alive ? 'Сен' : (!p.alive ? roleTxt : (showAll || (isM(me()) && isM(p) && p.id !== 0) ? roleTxt : p.name));
-    const mcls = (!p.alive || showAll || (isM(me()) && isM(p))) && isM(p) ? 'm' : '';
-    return `<div class="pp ${p.alive ? '' : 'x'}">${avHTML(p, p.id === 0 && p.alive ? 'me' : (p.alive ? '' : 'dead'))}<span class="${mcls}">${esc(sub)}</span></div>`;
-  }).join('') + '</div>';
+function roleSheet() {
+  const f = setupInfo(), c = S.counts;
+  return `<div class="sheet" data-a="sheetx"><div data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px"><b style="font-size:20px">Рөлдер</b><span style="font-size:15px;color:${f.total === f.n ? '#30D158' : '#FF9F0A'}">${f.total} / ${f.n} рөл</span></div>
+${ORDER.map((k) => { const v = c[k] || 0, r = ROLES[k], incOff = f.total >= f.n || (r.m && f.ms >= f.mx) || (k === 'don' && v >= 1); return `<div style="display:flex;align-items:center;gap:12px;min-height:56px"><span style="flex:1;font-size:17px">${r.n}</span><button class="step" data-a="rc" data-v="${k}:-1" ${v <= 0 ? 'disabled' : ''} aria-label="${r.n} азайту">−</button><span style="width:24px;text-align:center;font-weight:700;font-size:17px">${v}</span><button class="step" data-a="rc" data-v="${k}:1" ${incOff ? 'disabled' : ''} aria-label="${r.n} қосу">+</button></div>`; }).join('')}
+<button class="btn" data-a="sheetx" style="margin-top:12px">Дайын</button></div></div>`;
 }
+V.lobby = () => `<div class="scr scroll" style="gap:24px">
+<div style="display:flex;align-items:center;justify-content:space-between"><button data-a="go" data-v="home" aria-label="Басты бет" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><span class="lab" style="font-size:15px">Мафия · достармен</span><h1 class="h1" style="margin-top:8px">Онлайн бөлме</h1></div>
+<div class="card" style="width:100%;height:auto;align-items:flex-start;gap:10px;padding:22px"><span style="font-size:17px;font-weight:700">Жақында қосылады</span><span style="font-size:15px;color:#48484A">Бөлме кодымен достарыңды шақырып, бірге ойнайсың. Бөлмеге боттар да қосуға болады.</span></div>
+<button class="btn dark" data-a="go" data-v="setup" style="margin-top:auto">Әзірге боттармен ойнау</button></div>`;
+
+V.rules = () => `<div class="scr scroll" style="gap:22px">
+<div><button data-a="go" data-v="setup" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<h1 class="h1">Ереже</h1>
+<div style="display:flex;flex-direction:column;gap:12px;font-size:15px;color:#D1D1D6"><p style="margin:0"><b style="color:#fff">Мақсат.</b> Тұрғындар мафияны табады, мафия тұрғындарды азайтады.</p><p style="margin:0"><b style="color:#fff">Түн.</b> Рөлі бар адамдар жасырын әрекет жасайды.</p><p style="margin:0"><b style="color:#fff">Күн.</b> Бәрі талқылап, бір адамды дауыспен шығарады. Тең түссе — ешкім шықпайды.</p></div>
+<div style="display:flex;flex-direction:column;gap:10px">${ORDER.map((k) => `<div style="display:flex;align-items:center;gap:14px"><span style="width:64px;background:#fff;border-radius:14px;flex:none">${iconSVG(k)}</span><span style="display:flex;flex-direction:column"><b style="font-size:15px">${ROLES[k].n}</b><span class="lab" style="font-size:13px;color:#AEAEB2">${ROLES[k].d}</span></span></div>`).join('')}</div></div>`;
 
 V.reveal = () => {
-  const r = ROLES[me().role];
-  const mates = S.players.filter((p) => p.id !== 0 && isM(p));
-  return `<div class="scr" style="align-items:stretch">
-<div class="ttl" style="align-items:center;min-height:44px;justify-content:center"><b>Сенің рөлің</b><small>Басқаларға көрсетпе</small></div>
-<div class="rcard" id="rc" role="button" tabindex="0" aria-label="Рөлді көру үшін басып тұр">
-<div class="rback"><span>Басып тұр</span></div>
-<div class="rfront"><span class="sd ${r.m ? 'm' : ''}">${r.m ? 'Мафия жағы' : 'Тұрғындар жағы'}</span><h2>${r.n}</h2><p>${r.long}</p>
-${r.m && mates.length ? `<p><b>Командаң:</b> ${mates.map((p) => esc(p.name) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ')}</p>` : ''}
-<span class="tm2">${esc(S.players.length + ' ойыншы · ' + S.players.filter(isM).length + ' мафия')}</span></div>
-</div>
-<div class="note">Карта тек басып тұрғанда көрінеді</div>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;align-items:center"><span class="note">Түн басталғанша <b id="tm" class="tm" style="font-size:17px;color:#fff">${fmt(S.t)}</b></span>
-<button class="btn" data-a="night">Дайынмын</button></div></div>`;
+  const r = me().role, mates = S.players.filter((p) => p.id !== 0 && isM(p));
+  return `<div class="scr" style="align-items:center;gap:20px">
+<div style="text-align:center;padding-top:20px"><b style="font-size:20px">Сенің рөлің</b><div style="font-size:15px;color:var(--m)">Басып тұр · басқаларға көрсетпе</div></div>
+<div id="rc" role="button" tabindex="0" aria-label="Рөлді көру үшін басып тұр" style="position:relative;width:280px;height:386px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer">
+<div id="rback" style="position:absolute;inset:0;border-radius:26px;background:repeating-linear-gradient(135deg,#10162B 0 16px,#172041 16px 18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><span style="font-size:40px;font-weight:800">oina</span><span style="font-size:15px;font-weight:600;padding:10px 16px;background:#050814;border-radius:14px">Басып тұр</span></div>
+<div id="rfront" style="position:absolute;inset:0;visibility:hidden">${cardHTML(r, S.name, ROLES[r].m ? 'Мафия жағы' : 'Тұрғындар жағы', ROLES[r].m ? '#1C1C1E' : ROLES[r].col, 280)}</div></div>
+<p class="hint" style="text-align:center;font-size:15px">${ROLES[r].long}${mates.length ? '<br>Командаң: ' + mates.map((p) => esc(p.name) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : ''}</p>
+<button class="btn" data-a="toNight" style="margin-top:auto">Дайынмын</button></div>`;
 };
 
 function nightTargets() {
-  const m = me(), r = m.role, s = S.sel;
-  const al = alive().filter((p) => p.id !== 0);
-  if (r === 'mafia') return { key: 'kill', list: al.filter((p) => !isM(p)), cur: s.kill };
-  if (r === 'don') return s.tab === 'check' ? { key: 'check', list: al.filter((p) => !isM(p)), cur: s.check } : { key: 'kill', list: al, cur: s.kill };
-  if (r === 'kom') return { key: 'komT', list: al, cur: s.komT };
-  if (r === 'doc') return { key: 'heal', list: alive(), cur: s.heal };
-  return null;
+  const m = me(), r = m.role, s = S.sel, al = alive().filter((p) => p.id !== 0);
+  if (r === 'mafia') return al.map((p) => ({ p, off: isM(p), tag: isM(p) ? ROLES[p.role].n.toLowerCase() : (S.botPick && S.botPick.id === p.id ? 'команда таңдады' : '') }));
+  if (r === 'don') return al.map((p) => ({ p, off: s.tab === 'check' && isM(p), tag: isM(p) ? ROLES[p.role].n.toLowerCase() : (don_note(p) || '') }));
+  if (r === 'kom') return al.map((p) => ({ p, off: false, tag: kom_note(p) }));
+  if (r === 'doc') return alive().map((p) => ({ p, off: m.lastHeal === p.id, tag: m.lastHeal === p.id ? 'кеше емдедің' : '' }));
+  return [];
 }
+const kom_note = (p) => { const n = me().notes.find((x) => x.id === p.id); return n ? n.txt : ''; };
+const don_note = (p) => { const n = me().notes.find((x) => x.id === p.id); return n ? n.txt : ''; };
+function curSel() { const s = S.sel, r = me().role; return r === 'don' ? (s.tab === 'check' ? s.check : s.kill) : s.pick; }
 V.night = () => {
   const m = me(), r = m.role, s = S.sel;
-  let body = '';
-  if (!m.alive) {
-    body = `<div class="moon"></div><div class="card"><span class="lab">Сен ойыннан шықтың</span><span>Түн өтуде. Енді бәрінің рөлін көресің.</span></div>`;
-  } else if (r === 'civ' || r === 'armor') {
-    body = `<div class="moon"></div><p style="text-align:center;font-size:17px;margin:0">Қала ұйықтап жатыр</p><div class="note">Сен — ${ROLES[r].n.toLowerCase()}. Таңды күт.${r === 'armor' ? (m.armorUsed ? ' Броның жұмсалған.' : ' Броның әлі бар.') : ''}</div>`;
+  let body = '', bottom = '';
+  if (r === 'civ' || r === 'armor') {
+    body = `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:28px">Қала ұйықтап жатыр</b><span class="hint">Сенің түнгі әрекетің жоқ.${r === 'armor' ? (m.armorUsed ? ' Броның жұмсалған.' : ' Броның әлі бар.') : ''}<br>Таңды күт.</span></div>`;
+    bottom = `<button class="btn" data-a="nightReady">Дайынмын</button>`;
   } else {
-    const tg = nightTargets();
-    let head = '';
+    let hint = '', top = '';
     if (r === 'mafia') {
-      const mates = alive().filter((p) => p.id !== 0 && isM(p));
-      head = `<div style="font-size:15px;color:var(--mut2)">Кімді өлтіреміз? ${mates.some((p) => p.role === 'don') ? 'Соңғы шешім — донда.' : ''}</div>` +
-        (mates.length ? `<div class="card"><span class="lab">Командаңның таңдауы</span>${mates.map((p) => { const t = P(S.botPicks[p.id]); return `<div style="display:flex;justify-content:space-between;font-size:15px"><span>${esc(p.name)} · ${ROLES[p.role].n.toLowerCase()}</span><span style="color:var(--red)">${t ? esc(t.name) : '…'}</span></div>`; }).join('')}</div>` : '');
+      hint = 'Кімді өлтіреміз?' + (alive().some((p) => p.role === 'don' && p.id !== 0) ? ' Соңғы шешім — донда.' : '');
+      if (S.botPick) top = `<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--s)">${avHTML(S.botPick.by, 36)}<span style="display:flex;flex-direction:column"><b style="font-size:15px">${esc(S.botPick.by.name)} · ${ROLES[S.botPick.by.role].n.toLowerCase()}</b><span style="font-size:13px;color:var(--t)">«${esc(S.botPick.why)}»</span></span></div>`;
     }
-    if (r === 'don') head = `<div class="seg"><button data-a="tab" data-v="kill" class="${s.tab !== 'check' ? 'on r' : ''}">Өлтіру</button><button data-a="tab" data-v="check" class="${s.tab === 'check' ? 'on' : ''}">Комиссарды іздеу</button></div>`;
-    if (r === 'kom') head = `<div style="font-size:15px;color:var(--mut2)">Бір әрекетті таңда: тексер немесе ат.</div><div class="seg"><button data-a="km" data-v="check" class="${s.kom === 'check' ? 'on' : ''}">Тексеру</button><button data-a="km" data-v="shoot" class="${s.kom === 'shoot' ? 'on r' : ''}">Ату</button></div>`;
-    if (r === 'doc') head = `<div style="font-size:15px;color:var(--mut2)">Кімді құтқарасың?</div>`;
-    const tiles = tg.list.map((p) => {
-      const off = r === 'doc' && m.lastHeal === p.id;
-      return `<button class="tile ${tg.cur === p.id ? 'on' : ''}" data-a="pick" data-v="${p.id}" ${off ? 'disabled' : ''} aria-pressed="${tg.cur === p.id}">${avHTML(p, p.id === 0 ? 'me' : '')}<span>${p.id === 0 ? 'Өзің' : esc(p.name)}${isM(p) && isM(m) ? ' ·м' : ''}</span></button>`;
-    }).join('');
-    const notes = (m.notes || []).map((n) => `<div><span>${n.r}-түн · ${esc(P(n.id).name)}</span><i class="${n.bad ? 'm' : ''}">${n.txt}</i></div>`).join('');
-    let status = 'Әлі таңдамадың';
-    if (r === 'don') status = 'Өлтіру: ' + (s.kill != null ? esc(P(s.kill).name) : '—') + ' · Тексеру: ' + (s.check != null ? esc(P(s.check).name) : '—');
-    else if (tg.cur != null) status = 'Таңдауың: ' + (tg.cur === 0 ? 'өзің' : esc(P(tg.cur).name)) + (r === 'kom' ? (s.kom === 'shoot' ? ' · ату' : ' · тексеру') : '');
-    body = head + `<div class="grid">${tiles}</div>` + (r === 'doc' && m.lastHeal != null && P(m.lastHeal) && P(m.lastHeal).alive ? `<div class="note">${esc(m.lastHeal === 0 ? 'Өзіңді' : P(m.lastHeal).name)} бүгін емдей алмайсың</div>` : '') +
-      (notes ? `<div class="card notes"><span class="lab">${r === 'don' ? 'Комиссар іздеуің' : 'Тексерістерің'}</span>${notes}</div>` : '') +
-      `<div class="note" style="margin-top:auto">${status}. Уақыт біткенде таңдауың орындалады.</div>`;
+    if (r === 'don') { top = `<div class="seg"><button data-a="tab" data-v="kill" class="${s.tab !== 'check' ? 'on r' : ''}">Өлтіру</button><button data-a="tab" data-v="check" class="${s.tab === 'check' ? 'on' : ''}">Комиссарды іздеу</button></div>`; hint = s.tab === 'check' ? 'Кімнің комиссар екенін тексересің?' : 'Кімді өлтіреміз? Өз мафияңды да таңдай аласың.'; }
+    if (r === 'kom') hint = 'Ойыншыны таңда, сосын тексер немесе ат.';
+    if (r === 'doc') hint = 'Кімді құтқарасың? Өзіңді де емдей аласың.';
+    const cur = curSel();
+    const tiles = nightTargets().map(({ p, off, tag }) => `<button class="tile ${cur === p.id ? 'on' : ''}" data-a="pick" data-v="${p.id}" ${off && !(r === 'don' && s.tab !== 'check') ? 'disabled' : ''} aria-pressed="${cur === p.id}">${avHTML(p, 50)}<span>${p.id === 0 ? 'Өзің' : esc(p.name)}</span><i>${esc(tag)}</i></button>`).join('');
+    body = `${top}<p class="hint">${hint}</p><div class="grid">${tiles}</div>`;
+    const has = cur != null;
+    if (r === 'kom') bottom = `<div class="two"><button class="btn red" data-a="kom" data-v="shoot" ${has ? '' : 'disabled'}>Ату</button><button class="btn" data-a="kom" data-v="check" ${has ? '' : 'disabled'}>Тексеру</button></div>`;
+    else if (r === 'mafia') bottom = `<button class="btn red" data-a="confirm" ${has ? '' : 'disabled'}>Растау</button>`;
+    else if (r === 'don') bottom = `<button class="btn" data-a="confirm" ${s.kill != null ? '' : 'disabled'}>Растау</button>`;
+    else bottom = `<button class="btn" data-a="confirm" ${has ? '' : 'disabled'}>Құтқару</button>`;
   }
-  return `<div class="scr"><div class="bar"><div class="ttl"><b>${S.round}-түн</b><small>${m.alive ? 'Сен — ' + ROLES[r].n.toLowerCase() : 'Көрермен'}</small></div><div class="tm" style="display:flex;align-items:center;gap:6px">${ICON.moon}<span id="tm">${fmt(S.t)}</span></div></div>${body}</div>`;
+  return `<div class="scr">${header(S.round + '-түн', 'Сен — ' + ROLES[r].n.toLowerCase() + ' · <span id="tm">' + fmt(S.t) + '</span>')}<div class="scroll" style="flex:1;display:flex;flex-direction:column;gap:20px">${body}</div>${bottom}</div>`;
 };
+V.checkres = () => `<div class="scr">${header(S.round + '-түн', 'Сен — ' + ROLES[me().role].n.toLowerCase() + ' · <span id="tm">' + fmt(S.t) + '</span>')}
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">${cardHTML(S.checkRes.role, S.checkRes.name, S.checkRes.label, ROLES[S.checkRes.role].col, 250)}<span style="display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ok)">✓ Таңдауың қабылданды</span></div>
+<button class="btn" data-a="nightReady">Дайынмын</button></div>`;
 
-function lastWordBox() {
-  return `<div class="card" id="lw"><span class="lab">Соңғы сөзің · <b id="lwt">${S.last.t}</b> сек</span>
-<div class="send"><input id="lwi" maxlength="120" placeholder="Соңғы сөзіңді жаз…" autocomplete="off" aria-label="Соңғы сөз"><button data-a="lw" aria-label="Жіберу">${ICON.send}</button></div></div>`;
-}
+V.phase = () => S.flow.night
+  ? `<div class="phase" style="background:linear-gradient(#0B1330,#050814 70%)"><span class="moon"></span><span style="font-size:15px;color:#8C93AE">${S.round}-түн</span><b style="font-size:44px;font-weight:800">Түн түсті</b><span style="font-size:17px;color:#C9CEE0">Қала ұйықтайды</span></div>`
+  : `<div class="phase" style="background:linear-gradient(#2A1B3D,#C2553B 55%,#F4A259)"><span style="width:130px;height:130px;border-radius:50%;background:#FFE29A;margin-bottom:18px;box-shadow:0 0 80px #FFC56B"></span><span style="font-size:15px;color:#FFD9B0">${S.round}-күн</span><b style="font-size:44px;font-weight:800">Таң атты</b></div>`;
+
+const SKY = `<svg class="sky" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B3D"/><stop offset=".45" stop-color="#C2553B"/><stop offset=".75" stop-color="#F4A259"/><stop offset="1" stop-color="#F6C87A"/></linearGradient></defs><rect width="390" height="844" fill="url(#sk)"/><circle cx="195" cy="640" r="110" fill="#FFE29A" opacity=".9"/><path d="M0 844 V700 C60 660 120 690 180 668 C250 642 320 680 390 650 V844 Z" fill="#7A2E1D" opacity=".85"/><path d="M0 844 V760 C80 730 160 770 240 745 C300 728 350 752 390 740 V844 Z" fill="#3E160F"/></svg>`;
 V.morning = () => {
   const d = S.deaths;
-  const txt = d.length === 0 ? 'Бүгін түнде ешкім өлмеді.' : 'Түнде ' + d.map((p) => esc(p.name)).join(' мен ') + ' өлтірілді.';
-  return `<div class="scr"><div class="bar"><div class="ttl"><b>Таң атты</b><small>${S.round}-күн</small></div><span class="tm" id="tm">${fmt(S.t)}</span></div>
-${playersRow()}
-<div class="card"><span style="font-size:20px;font-weight:700;line-height:1.3">${txt}</span>${d.map((p) => `<span style="color:var(--mut2)">${esc(p.name)} — ${ROLES[p.role].n.toLowerCase()} еді.</span>`).join('')}</div>
-<div id="lws">${d.filter((p) => p.id !== 0 && p.lw).map((p) => `<div class="card"><span class="lab">${esc(p.name)} · соңғы сөз</span><span>«${esc(p.lw)}»</span></div>`).join('')}</div>
-${S.last ? lastWordBox() : ''}
-<div style="margin-top:auto"><button class="btn" data-a="cont" id="cont" ${S.last ? 'disabled' : ''}>Күнге өту</button></div></div>`;
+  const cards = d.length ? d.map((p) => cardHTML(p.role, p.id === 0 ? 'Сен' : p.name, 'Түнде өлтірілді', '#D70015', d.length > 1 ? 160 : 240)).join('') : `<div class="card pop" style="width:240px;height:200px;justify-content:center;gap:8px"><b style="font-size:22px">Ешкім өлмеді</b><span style="font-size:15px;color:#48484A;text-align:center">Түн тыныш өтті</span></div>`;
+  return `${SKY}<div class="scr" style="position:relative;z-index:1"><div style="text-align:center;padding-top:30px"><div style="font-size:15px;color:#FFD9B0">${S.round}-күн</div><b style="font-size:40px;font-weight:800">Таң атты</b></div>
+<div style="display:flex;gap:12px;justify-content:center">${cards}</div>
+<button class="btn" data-a="toDay" style="margin-top:auto">Күнге өту</button></div>`;
 };
+V.lastword = () => `<div class="scr">
+<div style="padding-top:24px"><div style="font-size:15px;color:var(--m)">${S.last.why}</div><b style="font-size:32px;font-weight:800;letter-spacing:-0.02em">Сен ойыннан шықтың</b></div>
+${cardHTML(me().role, 'Сен', S.last.why, '#D70015', 220)}
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><label for="lwi" style="font-size:15px;color:var(--t)">Соңғы сөзің · <span id="lwt">${S.last.t}</span> сек</label>
+<div class="send"><input id="lwi" maxlength="120" placeholder="Мысалы: Әлия — мафия!" autocomplete="off"><button data-a="lw" aria-label="Жіберу">${SVGSEND}</button></div>
+<span class="lab">Жібергеннен кейін ойын нәтижесі бірден көрсетіледі</span></div></div>`;
 
-V.day = () => `<div class="scr" style="gap:14px">
-<div class="bar"><div class="ttl"><b>${S.round}-күн · талқылау</b><small>${alive().length} тірі ойыншы</small></div><div style="display:flex;align-items:center;gap:2px"><span class="tm" id="tm">${fmt(S.t)}</span><button class="ib" data-a="log" aria-label="Оқиғалар журналы" style="justify-content:flex-end">${ICON.list}</button></div></div>
-${playersRow()}
-<div class="chat" id="chat"></div>
-<div style="display:flex;flex-direction:column;gap:10px"><div id="rd"></div>
-<div class="send"><input id="ci" maxlength="200" placeholder="${me().alive ? 'Хабарлама жазу…' : 'Шыққан ойыншы жаза алмайды'}" autocomplete="off" aria-label="Хабарлама" ${me().alive ? '' : 'disabled'}><button data-a="send" aria-label="Жіберу" ${me().alive ? '' : 'disabled'}>${ICON.send}</button></div></div>
-</div>`;
+V.day = () => `<div class="scr" style="gap:16px">${header(S.round + '-күн · талқылау', alive().length + ' тірі ойыншы · <span id="tm">' + fmt(S.t) + '</span>')}
+<div style="display:flex;gap:6px;flex-wrap:wrap">${S.players.map((p) => `<span style="padding:${p.id === 0 ? 1 : 3}px;border-radius:50%;border:${p.id === 0 ? '2px solid #fff' : 'none'};display:flex" title="${esc(p.name)}">${avHTML(p, S.players.length > 8 ? 28 : 32, !p.alive)}</span>`).join('')}</div>
+<div class="chat scroll" id="chat"></div>
+<div class="send"><input id="ci" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"><button data-a="send" aria-label="Жіберу">${SVGSEND}</button></div>
+<button class="btn" data-a="dayReady">Дайынмын</button></div>`;
 
-V.vote = () => `<div class="scr" style="gap:14px">
-<div class="bar"><div class="ttl"><b>${S.round}-күн · дауыс беру</b><small>Кімді шығарамыз?</small></div><span class="tm" id="tm">${fmt(S.t)}</span></div>
-<div style="font-size:13px;color:var(--mut)">Дауыстар бәріне көрінеді. Уақыт біткенше немесе бәрі дайын болғанша дауысты өзгертуге болады.</div>
-<div id="vl" style="display:flex;flex-direction:column;gap:8px"></div>
-<div id="vst" class="note"></div>
-<div style="margin-top:auto" id="rd"></div></div>`;
+V.vote = () => `<div class="scr" style="gap:18px">${header('Дауыс беру', 'Кімді шығарамыз? · <span id="tm">' + fmt(S.t) + '</span>')}
+<p class="hint" style="font-size:15px">Біреуін бас. Уақыт біткенше дауысты өзгертуге болады.</p>
+<div class="scroll" id="vl" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
+<button class="btn" data-a="voteReady" id="vr">Дайынмын</button></div>`;
 
 V.verdict = () => {
   const o = S.out;
-  return `<div class="scr"><div class="bar"><div class="ttl"><b>Дауыс нәтижесі</b><small>${S.round}-күн</small></div><span class="tm" id="tm">${fmt(S.t)}</span></div>
-${playersRow()}
-<div class="card"><span style="font-size:20px;font-weight:700;line-height:1.3">${o ? esc(o.name) + ' шығарылды.' : 'Ешкім шықпады.'}</span><span style="color:var(--mut2)">${o ? esc(o.name) + ' — ' + ROLES[o.role].n.toLowerCase() + ' еді.' : esc(S.whyNone || '')}</span></div>
-${o && o.id !== 0 && o.lw ? `<div class="card"><span class="lab">${esc(o.name)} · соңғы сөз</span><span>«${esc(o.lw)}»</span></div>` : ''}
-${S.last ? lastWordBox() : ''}
-<div style="margin-top:auto"><button class="btn" data-a="cont" id="cont" ${S.last ? 'disabled' : ''}>Түнге өту</button></div></div>`;
+  return `<div class="scr"><div style="text-align:center;padding-top:30px"><div style="font-size:15px;color:var(--m)">${S.round}-күн · дауыс нәтижесі</div><b style="font-size:30px;font-weight:800">${o ? S.outVotes + ' дауыспен шықты' : 'Ешкім шықпады'}</b></div>
+${o ? cardHTML(o.role, o.name, 'Дауыспен шығарылды', '#D70015', 240) : `<div class="card pop" style="width:240px;height:200px;justify-content:center;gap:8px"><b style="font-size:20px">Ешкім шықпады</b><span style="font-size:15px;color:#48484A;text-align:center">${esc(S.whyNone)}</span></div>`}
+<button class="btn" data-a="toNightFromVerdict" style="margin-top:auto">Түнге өту</button></div>`;
 };
-
 V.end = () => {
   const town = S.winner === 'town', iWon = town !== isM(me());
-  return `<div class="scr"><div class="bar" style="justify-content:center"><b style="font-size:17px">Ойын бітті</b></div>
-<div style="display:flex;flex-direction:column;gap:8px"><span class="lab">${S.round}-раунд · ${iWon ? 'Сен жеңдің' : 'Сен жеңілдің'}</span><h1 class="big" style="${town ? '' : 'color:var(--red)'}">${town ? 'Тұрғындар жеңді' : 'Мафия жеңді'}</h1></div>
-<div><div class="lab" style="padding-bottom:6px">Барлық рөлдер</div>
-${S.players.map((p) => `<div class="rr" style="min-height:50px">${avHTML(p, p.id === 0 ? 'me' : '')}<div><b style="font-weight:500">${p.id === 0 ? 'Сен' : esc(p.name)}</b></div><b class="${isM(p) ? 'm' : ''}" style="font-size:15px">${ROLES[p.role].n}</b><small style="width:48px;text-align:right;color:${p.alive ? 'var(--mut)' : 'var(--dim)'}">${p.alive ? 'тірі' : 'шықты'}</small></div>`).join('')}</div>
-<button class="btn2" data-a="log">Оқиғалар журналы</button>
-<div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><button class="btn" data-a="again">Қайта ойнау</button><button class="btn2" data-a="go" data-v="setup">Баптауларға қайту</button></div></div>`;
+  const row = (p) => `<div class="row" style="min-height:52px;${p.alive ? '' : 'opacity:.5'}">${avHTML(p, 36, !p.alive)}<span style="flex:1;font-size:17px">${p.id === 0 ? 'Сен' : esc(p.name)}</span><span style="font-size:15px;font-weight:600;color:${p.alive ? (isM(p) ? '#fff' : ROLES[p.role].col === '#1C1C1E' ? '#fff' : ROLES[p.role].col) : '#AEAEB2'}">${ROLES[p.role].n}</span></div>`;
+  return `<div class="scr scroll" style="gap:22px"><div style="padding-top:28px"><div style="font-size:15px;font-weight:600;color:${iWon ? '#30D158' : '#FF6961'}">${iWon ? 'Сен жеңдің' : 'Сен жеңілдің'} · ${S.round}-раунд</div><h1 class="h1" style="${town ? '' : 'color:#FF6961'}">${town ? 'Тұрғындар жеңді' : 'Мафия жеңді'}</h1></div>
+<div><span class="lab">Тірі қалғандар</span>${S.players.filter((p) => p.alive).map(row).join('')}</div>
+<div><span class="lab">Шыққандар</span>${S.players.filter((p) => !p.alive).map(row).join('')}</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:8px"><button class="btn" data-a="again">Қайта ойнау</button><button class="btn2" data-a="go" data-v="home">Басты бет</button></div></div>`;
 };
-
-function logSheet() {
-  return `<div class="sheet" data-a="logx"><div role="dialog" aria-label="Оқиғалар журналы" data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Оқиғалар журналы</b><button class="ib" data-a="logx" aria-label="Жабу">${ICON.close}</button></div>
-<div class="jl" style="display:flex;flex-direction:column;gap:12px">${S.journal.length ? S.journal.map((j) => `<div><small>${j.h}</small><span>${esc(j.t)}</span></div>`).join('') : '<span class="note">Әзірге оқиға жоқ</span>'}</div></div></div>`;
-}
+function exitDlg() { return `<div class="ov"><div class="dlg" role="dialog" aria-label="Ойыннан шығу"><b style="font-size:22px">Ойыннан шығасың ба?</b><span style="font-size:15px;color:var(--t)">Ойын тоқтайды, нәтиже сақталмайды.</span><div class="two" style="margin-top:12px"><button class="btn dark" style="background:#3A3A3C" data-a="stay">Қалу</button><button class="btn red" data-a="quit">Шығу</button></div></div></div>`; }
 
 function render() {
-  app.innerHTML = V[S.screen]() + (S.log ? logSheet() : '');
-  if (S.screen === 'day') { renderChat(); renderDayReady(); }
+  const thm = { night: 'night', checkres: 'night', reveal: 'night', day: 'day', vote: 'day', verdict: 'day', lastword: 'day', morning: 'day' }[S.screen] || (S.screen === 'phase' ? (S.flow.night ? 'night' : 'day') : '');
+  setTheme(thm);
+  app.innerHTML = V[S.screen]() + (S.exit ? exitDlg() : '');
+  if (S.screen === 'day') { renderChat(); }
   if (S.screen === 'vote') renderVote();
   const rc = document.getElementById('rc');
   if (rc) {
-    const on = (e) => { e.preventDefault(); rc.classList.add('show'); }, off = () => rc.classList.remove('show');
-    rc.addEventListener('pointerdown', on); rc.addEventListener('pointerup', off); rc.addEventListener('pointerleave', off); rc.addEventListener('pointercancel', off);
-    rc.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); rc.classList.add('show'); } });
-    rc.addEventListener('keyup', off);
+    const f = document.getElementById('rfront'), b = document.getElementById('rback');
+    const on = (e) => { e.preventDefault(); f.style.visibility = 'visible'; b.style.visibility = 'hidden'; }, off = () => { f.style.visibility = 'hidden'; b.style.visibility = 'visible'; };
+    rc.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => rc.addEventListener(ev, off));
+    rc.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') on(e); }); rc.addEventListener('keyup', off);
   }
-  const lwi = document.getElementById('lwi'); if (lwi) lwi.focus();
 }
-const setT = () => { const e = document.getElementById('tm'); if (e) e.textContent = fmt(S.t); const l = document.getElementById('lwt'); if (l && S.last) l.textContent = S.last.t; };
+function tickUI() {
+  const e = document.getElementById('tm'); if (e) e.textContent = fmt(S.t);
+  const b = document.getElementById('bar'); if (b) { b.style.width = Math.round(S.t / S.T * 100) + '%'; b.classList.toggle('hot', S.t <= 5); }
+  const l = document.getElementById('lwt'); if (l && S.last) l.textContent = S.last.t;
+}
 
-/* ---------- чат ---------- */
+/* ---------- чат және боттардың ойы ---------- */
 function renderChat() {
   const c = document.getElementById('chat'); if (!c) return;
-  c.innerHTML = S.chat.slice().reverse().map((m) => m.sys ? `<div class="sys">${esc(m.text)}</div>` :
-    `<div class="msg ${m.id === 0 ? 'me' : ''}">${m.id === 0 ? '' : `<small>${esc(P(m.id).name)}</small>`}<span>${esc(m.text)}</span></div>`).join('');
+  c.innerHTML = S.chat.slice().reverse().map((m) => {
+    if (m.sys) return `<div class="sys">${esc(m.text)}</div>`;
+    const p = P(m.id);
+    if (m.id === 0 && !m.last) return `<div class="m me"><span class="bb">${esc(m.text)}</span></div>`;
+    return `<div class="m${m.last ? ' dead' : ''}">${avHTML(p, 28, m.last)}<span class="bb"><b>${esc(p.id === 0 ? 'Сен' : p.name)}${m.last ? ' · соңғы сөз' : ''}</b>${esc(m.text)}</span></div>`;
+  }).join('');
 }
-function post(id, text) { S.chat.push({ id, text }); if (S.screen === 'day') renderChat(); }
-function sys(text) { S.chat.push({ sys: true, text }); if (S.screen === 'day') renderChat(); }
-function renderDayReady() {
-  const r = document.getElementById('rd'); if (!r) return;
-  const bots = alive().filter((p) => p.id !== 0), rb = bots.filter((p) => p.ready).length + (me().alive && S.ready ? 1 : 0);
-  if (!me().alive) { r.innerHTML = `<div class="note">Сен көрермен. Дайын: ${rb}/${alive().length}</div>`; return; }
-  r.innerHTML = `<button class="btn2 ${S.ready ? 'on' : ''}" data-a="ready" aria-pressed="${S.ready}">Дайынмын · ${rb}/${alive().length}</button>`;
+function post(id, text, last) { S.chat.push({ id, text, last: !!last }); analyze(id, text, !!last); if (S.screen === 'day') renderChat(); }
+const lc = (s) => s.toLocaleLowerCase('kk');
+const trusted = (id) => S.trusted === id;
+function analyze(by, text, last) {
+  const t = lc(text), from = P(by);
+  const claim = /мен\s*[—–-]?\s*комиссар/.test(t) ? 'kom' : /мен\s*[—–-]?\s*дәрігер/.test(t) ? 'doc' : /мен\s*[—–-]?\s*(бейбіт|тұрғын)/.test(t) ? 'civ' : null;
+  if (claim) addClaim(by, claim);
+  S.players.forEach((p) => {
+    if (p.id === by) return;
+    const nm = lc(p.name), i = t.indexOf(nm);
+    if (i < 0) return;
+    const after = t.slice(i + nm.length, i + nm.length + 22);
+    const w = (trusted(by) ? 4 : 1) * (last ? 2 : 1);
+    if (/мафия\s*емес|бейбіт|сенімді/.test(after)) S.sus[p.id] = (S.sus[p.id] || 0) - w;
+    else if (/мафия|күдікті|дауыс|өтірік|шығар/.test(after) || /мафия/.test(t)) {
+      S.sus[p.id] = (S.sus[p.id] || 0) + w;
+      if (trusted(by)) S.komTarget = p.id;
+      if (p.bot && p.alive && S.screen === 'day' && !last) schedule(S.el + 2 + rnd(3), () => botDefend(p, from));
+    }
+  });
+}
+function addClaim(by, role) {
+  S.claims[by] = role;
+  if (role !== 'kom') { S.sus[by] = (S.sus[by] || 0) - 1; return; }
+  const koms = Object.keys(S.claims).filter((k) => S.claims[k] === 'kom' && P(Number(k)).alive).map(Number);
+  const realKom = alive().find((p) => p.role === 'kom' && p.bot);
+  if (koms.length === 1) S.trusted = by;
+  else {
+    const real = koms.find((k) => P(k).role === 'kom');
+    S.trusted = real != null && P(real).bot && chance(0.7) ? real : (chance(0.5) ? koms[0] : koms[koms.length - 1]);
+    koms.forEach((k) => { if (k !== S.trusted) S.sus[k] = (S.sus[k] || 0) + 4; });
+  }
+  if (realKom && realKom.id !== by && !realKom.countered && S.screen === 'day') {
+    realKom.countered = true;
+    schedule(S.el + 2 + rnd(2), () => {
+      if (!realKom.alive) return;
+      const bad = realKom.notes.find((n) => n.bad && P(n.id).alive);
+      post(realKom.id, 'Мен шын комиссармын! ' + P(by).name + ' өтірік айтып тұр.' + (bad ? ' ' + P(bad.id).name + ' — мафия.' : ''));
+      if (P(by).role !== 'kom') { S.trusted = realKom.id; S.sus[by] = (S.sus[by] || 0) + 5; }
+    });
+  }
+}
+function botDefend(p, accuser) {
+  if (!p.alive || S.screen !== 'day') return;
+  post(p.id, pick(L.def[p.pers]));
+  const others = alive().filter((x) => x.bot && x.id !== p.id && x.id !== (accuser && accuser.id));
+  if (others.length && chance(0.5)) { const o = pick(others); schedule(S.el + 2 + rnd(3), () => { if (o.alive && S.screen === 'day') post(o.id, isM(o) && isM(p) ? pick(L.dis) : (S.sus[p.id] > 1 ? pick(L.agree) : pick(L.dis))); }); }
+}
+function suspectFor(p) {
+  const cand = alive().filter((x) => x.id !== p.id && !(isM(p) && isM(x)) && !(!isM(p) && trusted(x.id)));
+  if (!cand.length) return null;
+  if (p.role === 'kom') { const kn = p.notes.find((n) => n.bad && P(n.id).alive); if (kn) return P(kn.id); }
+  if (isM(p)) {
+    const tk = S.trusted != null && P(S.trusted).alive && !isM(P(S.trusted)) ? P(S.trusted) : null;
+    if (tk && chance(0.5)) return tk;
+    return cand.slice().sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0))[0] && chance(0.6) ? cand.slice().sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0))[0] : pick(cand);
+  }
+  if (S.komTarget != null && P(S.komTarget).alive && S.komTarget !== p.id) return P(S.komTarget);
+  const top = cand.slice().sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0));
+  return (S.sus[top[0].id] || 0) > 0 && chance(0.75) ? top[0] : pick(cand);
+}
+function botTalk(p) {
+  if (!p.alive || S.screen !== 'day') return;
+  if (chance(0.72)) { const t = suspectFor(p); if (t) return post(p.id, say(pick(L.acc[p.pers]), t)); }
+  post(p.id, pick(L.gen[p.pers]));
 }
 
 /* ---------- фазалар ---------- */
 function schedule(at, fn) { S.ev.push({ at, fn }); }
-function enter(screen, t, keep) { S.screen = screen; S.t = t; S.el = 0; if (!keep) S.ev = []; S.phase = screen; render(); }
+function enter(screen, t) { S.screen = screen; S.t = t; S.T = t || 1; S.el = 0; S.phase = screen; render(); }
+function showPhase(night, next) { S.flow = { night, next }; S.phase = null; S.screen = 'phase'; render(); (night ? SND.night : SND.morning)(); buzz(night ? 200 : [80, 60, 80]); setTimeout(() => { if (S.screen === 'phase') next(); }, 1700); }
 
 function startGame() {
-  const n = S.bots + 1;
-  const roles = shuffle(ORDER.flatMap((k) => Array(S.counts[k] || 0).fill(k)));
-  const names = shuffle(BOTNAMES);
-  S.players = Array.from({ length: n }, (_, i) => ({
-    id: i, name: i === 0 ? S.name.trim() : names[i - 1], av: i === 0 ? S.av : { t: 'l' }, bot: i !== 0,
-    role: roles[i], alive: true, armorUsed: false, lastHeal: null, notes: [], ready: false, lw: ''
-  }));
-  S.round = 1; S.journal = []; S.chat = []; S.sus = {}; S.winner = null; S.log = false;
-  enter('reveal', 10);
+  const n = S.bots + 1, roles = shuffle(ORDER.flatMap((k) => Array(S.counts[k] || 0).fill(k))), names = shuffle(BOTNAMES);
+  const stk = shuffle([...Array(12).keys()].filter((i) => i !== S.k)), cols = shuffle([...Array(12).keys()].filter((i) => i !== S.c));
+  S.players = Array.from({ length: n }, (_, i) => ({ id: i, name: i === 0 ? S.name.trim() : names[i - 1], k: i === 0 ? S.k : stk[i - 1], c: i === 0 ? S.c : cols[i - 1], bot: i !== 0, role: roles[i], alive: true, armorUsed: false, lastHeal: null, notes: [], pers: pick(PERS), countered: false }));
+  Object.assign(S, { round: 1, journal: [], chat: [], sus: {}, claims: {}, trusted: null, komTarget: null, winner: null, exit: false, sheet: false });
+  try { history.pushState({ g: 1 }, ''); } catch (e) {}
+  keepAwake(true);
+  enter('reveal', 0); S.phase = null;
 }
 function startNight() {
-  S.sel = { kill: null, check: null, komT: null, kom: 'check', heal: null, tab: 'kill' };
-  S.botPicks = {};
-  const targets = alive().filter((p) => !isM(p));
-  alive().filter((p) => p.bot && isM(p)).forEach((p) => {
-    const kn = p.role === 'don' && p.notes.find((n) => n.bad && P(n.id).alive);
-    S.botPicks[p.id] = kn ? kn.id : pick(targets).id;
-  });
-  buzz(200);
-  enter('night', 20);
+  S.sel = { pick: null, kill: null, check: null, tab: 'kill' }; S.nightDone = false; S.checkRes = null; S.botPick = null;
+  const m = me();
+  if (m.alive && m.role === 'mafia') { const mate = alive().find((p) => p.bot && isM(p)); if (mate) { const t = mafiaTarget(); S.botPick = { by: mate, id: t.id, why: t.why }; } }
+  showPhase(true, () => enter('night', 20));
 }
-function botDocHeal(p) {
-  const opts = alive().filter((x) => x.id !== p.lastHeal);
-  if (p.lastHeal !== p.id && Math.random() < 0.3) return p.id;
-  return opts.length ? pick(opts).id : null;
+function mafiaTarget() {
+  const town = alive().filter((p) => !isM(p));
+  const don = alive().find((p) => p.role === 'don' && p.bot), kn = don && don.notes.find((n) => n.bad && P(n.id).alive);
+  if (kn) return { id: kn.id, why: P(kn.id).name + ' — комиссар, тексеріп білдім' };
+  const tk = S.trusted != null && P(S.trusted).alive && !isM(P(S.trusted)) ? P(S.trusted) : null;
+  if (tk && chance(0.7)) return { id: tk.id, why: tk.name + ' өзін комиссар деді, соны өлтірейік' };
+  const acc = town.slice().sort((a, b) => (S.sus[a.id] || 0) - (S.sus[b.id] || 0))[0];
+  if (acc && chance(0.5)) return { id: acc.id, why: acc.name + ' бізге күдіктеніп жүр' };
+  const p = pick(town); return { id: p.id, why: p.name + ' қауіпті сияқты' };
+}
+function nightAuto() {
+  const m = me(), s = S.sel;
+  if (!m.alive || S.nightDone) return;
+  if (m.role === 'kom' && s.pick != null) { s.komAct = s.komAct || 'check'; }
+  S.nightDone = true;
 }
 function resolveNight() {
-  const al = alive(), mafia = al.filter(isM), don = mafia.find((p) => p.role === 'don'), m = me();
+  const m = me(), s = S.sel, al = alive(), mafia = al.filter(isM), don = mafia.find((p) => p.role === 'don');
   let kill = null;
-  if (don) {
-    if (don.id === 0) kill = S.sel.kill;
-    else { const hp = m.alive && m.role === 'mafia' ? S.sel.kill : null; kill = hp != null && Math.random() < 0.7 ? hp : S.botPicks[don.id]; }
-  } else {
-    const picks = mafia.map((p) => (p.id === 0 ? S.sel.kill : S.botPicks[p.id])).filter((x) => x != null);
-    if (picks.length) kill = picks.every((x) => x === picks[0]) ? picks[0] : pick(picks);
-  }
-  if (don) {
-    let ct = don.id === 0 ? S.sel.check : null;
-    if (don.id !== 0) { const opt = al.filter((p) => !isM(p) && !don.notes.some((n) => n.id === p.id)); if (opt.length) ct = pick(opt).id; }
-    if (ct != null) { const isK = P(ct).role === 'kom'; don.notes.push({ r: S.round, id: ct, bad: isK, txt: isK ? 'комиссар' : 'комиссар емес' }); }
-  }
+  const humanKill = m.alive && isM(m) ? (m.role === 'don' ? s.kill : s.pick) : null;
+  if (don && don.id === 0) kill = s.kill;
+  else if (don) kill = humanKill != null && chance(0.75) ? humanKill : mafiaTarget().id;
+  else if (mafia.length) { const picks = mafia.map((p) => (p.id === 0 ? humanKill : (S.botPick && S.botPick.by.id === p.id ? S.botPick.id : mafiaTarget().id))).filter((x) => x != null); if (picks.length) kill = picks.every((x) => x === picks[0]) ? picks[0] : pick(picks); }
+  if (don && don.bot) { const opt = al.filter((p) => !isM(p) && !don.notes.some((n) => n.id === p.id)); const ct = S.claims && Object.keys(S.claims).map(Number).find((k) => P(k).alive && !isM(P(k)) && !don.notes.some((n) => n.id === k)) ; const c = ct != null ? ct : (opt.length ? pick(opt).id : null); if (c != null) { const isK = P(c).role === 'kom'; don.notes.push({ r: S.round, id: c, bad: isK, txt: isK ? 'комиссар' : 'комиссар емес' }); } }
   let shot = null;
   const kom = al.find((p) => p.role === 'kom');
-  const komCheck = (id) => { const t = P(id), bad = t.role === 'mafia'; kom.notes.push({ r: S.round, id, bad, txt: bad ? 'мафия' : 'мафия емес' }); };
-  if (kom) {
-    if (kom.id === 0) { if (S.sel.komT != null) { if (S.sel.kom === 'shoot') shot = S.sel.komT; else komCheck(S.sel.komT); } }
-    else {
-      const known = kom.notes.find((n) => n.bad && P(n.id).alive);
-      if (known) shot = known.id;
-      else { const opt = al.filter((p) => p.id !== kom.id && !kom.notes.some((n) => n.id === p.id)); if (opt.length) komCheck(pick(opt).id); }
-    }
-  }
+  if (kom && kom.bot) {
+    const known = kom.notes.find((n) => n.bad && P(n.id).alive);
+    if (known && S.round > 1) shot = known.id;
+    else { const opt = al.filter((p) => p.id !== kom.id && !kom.notes.some((n) => n.id === p.id)).sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0)); if (opt.length) komCheck(kom, (chance(0.6) ? opt[0] : pick(opt)).id); }
+  } else if (kom && kom.id === 0 && s.komAct === 'shoot') shot = s.pick;
+  else if (kom && kom.id === 0 && s.komAct === 'check' && !S.checkRes && s.pick != null) komCheck(kom, s.pick);
   const doc = al.find((p) => p.role === 'doc');
   let heal = null;
-  if (doc) { heal = doc.id === 0 ? S.sel.heal : botDocHeal(doc); doc.lastHeal = heal; }
+  if (doc) {
+    if (doc.id === 0) heal = s.pick;
+    else { const tk = S.trusted != null && P(S.trusted).alive && S.trusted !== doc.lastHeal ? S.trusted : null; heal = tk != null && chance(0.7) ? tk : (doc.lastHeal !== doc.id && chance(0.3) ? doc.id : (pick(al.filter((p) => p.id !== doc.lastHeal)) || {}).id); }
+    doc.lastHeal = heal == null ? null : heal;
+  }
   const deaths = [];
   [...new Set([kill, shot].filter((x) => x != null))].forEach((id) => {
     const p = P(id); if (!p || !p.alive) return;
-    const armor = p.role === 'armor' && !p.armorUsed;
-    if (armor) p.armorUsed = true;
+    const armor = p.role === 'armor' && !p.armorUsed; if (armor) p.armorUsed = true;
     if (heal === id || armor) return;
     p.alive = false; deaths.push(p);
   });
   S.deaths = deaths;
-  S.journal.push({ h: S.round + '-түн', t: deaths.length ? deaths.map((p) => p.name + ' өлтірілді (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'Ешкім өлмеді' });
+  S.journal.push(S.round + '-түн: ' + (deaths.length ? deaths.map((p) => p.name + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'ешкім өлмеді'));
   S.chat = [];
-  deaths.forEach((p) => { if (p.bot) { p.lw = say(pick(LINES.last), pick(al.filter((x) => x.alive && x.id !== p.id)) || p); } });
-  S.last = deaths.includes(m) ? { t: 15, where: 'morning' } : null;
-  buzz([100, 80, 100]);
-  enter('morning', S.last ? 15 : 8);
+  deaths.forEach((p) => { if (p.bot) post(p.id, botLastWord(p), true); });
+  return deaths;
 }
-function winner() {
-  const al = alive(), mm = al.filter(isM).length, o = al.length - mm;
-  if (mm === 0) return 'town';
-  if (mm >= o) return 'mafia';
-  return null;
+function komCheck(kom, id) { const t = P(id), bad = t.role === 'mafia'; kom.notes.push({ r: S.round, id, bad, txt: bad ? 'мафия' : 'мафия емес' }); return bad; }
+function botLastWord(p) {
+  if (p.role === 'kom' && p.notes.length) return 'Мен комиссар едім. ' + p.notes.map((n) => P(n.id).name + ' — ' + n.txt).join(', ') + '.';
+  if (isM(p)) { const t = pick(alive().filter((x) => !isM(x))); return t ? t.name + ' — күдікті, соны тексеріңдер' : 'Сәттілік'; }
+  const t = suspectFor(p); return t ? t.name + ' — мафия сияқты, соны тексеріңдер' : 'Мафияны табыңдар!';
 }
-function afterMorning() {
-  S.deaths.forEach((p) => { if (p.lw) S.chat.push({ sys: true, text: p.name + ' · соңғы сөз: «' + p.lw + '»' }); });
-  const w = winner(); if (w) return finish(w);
+function afterNight() {
+  const deaths = resolveNight();
+  if (deaths.length) SND.kill();
+  const w = winner();
+  showPhase(false, () => {
+    S.phase = null; S.screen = 'morning'; render();
+    if (deaths.includes(me())) { S.pendingDeath = 'Түнде өлтірілді'; }
+    if (w) S.pendingWin = w;
+  });
+}
+function toDay() {
+  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why); }
+  if (S.pendingWin) { const w = S.pendingWin; S.pendingWin = null; return finish(w); }
   startDay();
 }
 function startDay() {
   S.ready = false; S.ev = [];
+  enter('day', 180);
   const bots = alive().filter((p) => p.bot);
-  bots.forEach((p) => { p.ready = false; });
-  bots.forEach((p) => {
-    const readyAt = 14 + rnd(28);
-    const msgs = 1 + rnd(3);
-    for (let i = 0; i < msgs; i++) schedule(2 + rnd(Math.max(3, readyAt - 2)), () => botTalk(p));
-    schedule(readyAt, () => { if (p.alive) { p.ready = true; renderDayReady(); } });
-  });
   const kom = bots.find((p) => p.role === 'kom');
-  const known = kom && kom.notes.find((n) => n.bad && P(n.id).alive);
-  if (known && Math.random() < 0.7) schedule(4 + rnd(6), () => { post(kom.id, 'Мен комиссармын. ' + P(known.id).name + ' — мафия!'); S.sus[known.id] = (S.sus[known.id] || 0) + 4; });
-  if (S.round === 1) S.chat.push({ sys: true, text: 'Талқылау басталды. 3 минут бар.' });
-  enter('day', 180, true);
-}
-function suspectFor(p) {
-  const cand = alive().filter((x) => x.id !== p.id && !(isM(p) && isM(x)));
-  if (!cand.length) return null;
-  if (!isM(p)) { const w = cand.map((x) => 1 + (S.sus[x.id] || 0)); let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < cand.length; i++) { r -= w[i]; if (r <= 0) return cand[i]; } }
-  return pick(cand);
-}
-function botTalk(p) {
-  if (!p.alive || S.screen !== 'day') return;
-  const accusedMe = S.chat.slice(-4).some((m) => !m.sys && m.text.includes(p.name));
-  if (accusedMe && Math.random() < 0.6) return post(p.id, pick(LINES.def));
-  if (Math.random() < 0.65) { const t = suspectFor(p); if (t) { S.sus[t.id] = (S.sus[t.id] || 0) + 1; return post(p.id, say(pick(LINES.acc), t)); } }
-  post(p.id, pick(LINES.gen));
+  if (kom && !S.claims[kom.id]) { const bad = kom.notes.find((n) => n.bad && P(n.id).alive), any = kom.notes[kom.notes.length - 1]; if (bad && chance(0.85)) schedule(3 + rnd(4), () => post(kom.id, 'Мен — комиссар. ' + P(bad.id).name + ' — мафия!')); else if (any && chance(0.35)) schedule(5 + rnd(5), () => post(kom.id, 'Мен — комиссар. ' + P(any.id).name + ' — ' + any.txt + '.')); }
+  const mb = bots.filter((p) => isM(p));
+  if (mb.length && chance(0.3)) { const liar = pick(mb); schedule(9 + rnd(8), () => { if (liar.alive && !Object.values(S.claims).includes('kom')) { const t = pick(alive().filter((x) => !isM(x) && x.id !== liar.id)); if (t) post(liar.id, 'Мен — комиссар. ' + t.name + ' — мафия!'); } }); }
+  const cnt = { calm: 2, hot: 3, joke: 2, quiet: 1 };
+  bots.forEach((p) => { for (let i = 0; i < cnt[p.pers]; i++) schedule(2 + rnd(26), () => botTalk(p)); });
+  if (S.round === 1) S.chat.push({ sys: true, text: 'Талқыла да, «Дайынмын» бас' });
+  renderChat();
 }
 function startVote() {
   S.votes = {}; S.ready = false; S.ev = [];
-  alive().filter((p) => p.bot).forEach((p) => schedule(2 + rnd(12), () => botVote(p)));
+  enter('vote', 30);
+  alive().filter((p) => p.bot).forEach((p) => schedule(1 + rnd(6), () => botVote(p)));
   buzz(150);
-  enter('vote', 30, true);
 }
-function botVote(p) {
-  if (!p.alive || S.screen !== 'vote') return;
-  let v = null;
+function botVoteChoice(p) {
+  const opts = alive().filter((x) => x.id !== p.id);
   const kn = p.role === 'kom' && p.notes.find((n) => n.bad && P(n.id).alive);
-  if (kn) v = kn.id;
-  else if (isM(p)) {
-    const opts = alive().filter((x) => !isM(x));
-    const tally = {}; Object.values(S.votes).forEach((x) => { if (x !== 'skip' && opts.some((o) => o.id === x)) tally[x] = (tally[x] || 0) + 1; });
+  if (kn) return kn.id;
+  if (isM(p)) {
+    const town = opts.filter((x) => !isM(x));
+    const tally = {}; Object.values(S.votes).forEach((v) => { if (v !== 'skip' && town.some((o) => o.id === v)) tally[v] = (tally[v] || 0) + 1; });
     const best = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
-    v = best != null && Math.random() < 0.6 ? Number(best) : (opts.length ? pick(opts).id : 'skip');
-  } else v = Math.random() < 0.15 ? 'skip' : (suspectFor(p) || { id: 'skip' }).id;
-  S.votes[p.id] = v; renderVote();
+    if (best != null && chance(0.6)) return Number(best);
+    const top = town.sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0))[0];
+    return top ? top.id : 'skip';
+  }
+  if (S.komTarget != null && P(S.komTarget).alive && S.komTarget !== p.id) return S.komTarget;
+  const c = opts.filter((x) => !trusted(x.id)).sort((a, b) => (S.sus[b.id] || 0) - (S.sus[a.id] || 0));
+  if (!c.length || (S.sus[c[0].id] || 0) <= 0) return chance(0.4) ? 'skip' : (c.length ? pick(c).id : 'skip');
+  return c[0].id;
 }
+function botVote(p) { if (!p.alive || S.screen !== 'vote' || S.votes[p.id] !== undefined) return; S.votes[p.id] = botVoteChoice(p); renderVote(); }
 function renderVote() {
   const vl = document.getElementById('vl'); if (!vl) return;
-  const m = me(), opts = alive().filter((p) => p.id !== 0), half = Math.floor(alive().length / 2) + 1;
+  const n = alive().length, half = Math.floor(n / 2) + 1, lock = S.ready;
   const voters = (t) => Object.keys(S.votes).filter((k) => S.votes[k] === t).map(Number);
-  const chip = (id) => { const p = P(id); return `<i class="${id === 0 ? 'me' : ''}">${p.av.t === 'e' && id === 0 ? esc(p.av.v) : esc(p.name.slice(0, 1).toUpperCase())}</i>`; };
-  const lock = !m.alive || S.ready;
-  vl.innerHTML = opts.map((p) => { const vs = voters(p.id), on = S.votes[0] === p.id; return `<button class="vrow ${on ? 'on' : ''}" data-a="vote" data-v="${p.id}" ${lock ? 'disabled' : ''} aria-pressed="${on}">${avHTML(p)}<span class="nm"><span style="font-weight:${on ? 600 : 400}">${esc(p.name)}</span></span><span class="vs">${vs.map(chip).join('')}</span><span class="vc" style="color:${vs.length ? '#fff' : 'var(--dim)'}">${vs.length}</span></button>`; }).join('') +
-    (() => { const vs = voters('skip'), on = S.votes[0] === 'skip'; return `<button class="vrow sk ${on ? 'on' : ''}" data-a="vote" data-v="skip" ${lock ? 'disabled' : ''} aria-pressed="${on}"><span class="nm"><b style="font-size:15px">Өткізу</b><small>${half} және одан көп дауыс алса, ешкім шықпайды</small></span><span class="vs">${vs.map(chip).join('')}</span><span class="vc" style="color:${vs.length ? '#fff' : 'var(--dim)'}">${vs.length}</span></button>`; })();
-  const waiting = alive().filter((p) => S.votes[p.id] === undefined && p.id !== 0).map((p) => p.name);
-  document.getElementById('vst').textContent = waiting.length ? 'Дауыс бермегендер: ' + waiting.join(', ') : 'Боттардың бәрі дауыс берді';
-  const rd = document.getElementById('rd');
-  if (!m.alive) rd.innerHTML = '<div class="note">Сен көрермен</div>';
-  else rd.innerHTML = `<button class="btn" data-a="vready" ${S.votes[0] === undefined || S.ready ? 'disabled' : ''}>${S.ready ? 'Дайынсың · басқаларды күтеміз' : (S.votes[0] === undefined ? 'Алдымен дауыс бер' : 'Дайынмын')}</button>`;
+  const row = (t, label, avp) => { const vs = voters(t), on = S.votes[0] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}" data-a="vote" data-v="${t}" ${lock ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : ''}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="who">${vs.map((id) => id === 0 ? 'Сен' : esc(P(id).name)).join(', ')}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span></button>`; };
+  vl.innerHTML = alive().filter((p) => p.id !== 0).sort((a, b) => voters(b.id).length - voters(a.id).length).map((p) => row(p.id, esc(p.name), p)).join('') + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
+  const b = document.getElementById('vr'); if (b) { b.disabled = S.votes[0] === undefined; b.textContent = S.votes[0] === undefined ? 'Алдымен дауыс бер' : 'Дайынмын'; }
 }
 function resolveVote() {
   const al = alive(), n = al.length;
+  al.filter((p) => p.bot && S.votes[p.id] === undefined).forEach((p) => { S.votes[p.id] = botVoteChoice(p); });
   al.forEach((p) => { if (S.votes[p.id] === undefined) S.votes[p.id] = 'skip'; });
-  const skip = Object.values(S.votes).filter((v) => v === 'skip').length;
-  const tally = {}; Object.values(S.votes).forEach((v) => { if (v !== 'skip') tally[v] = (tally[v] || 0) + 1; });
-  const top = Math.max(0, ...Object.values(tally));
-  const leaders = Object.keys(tally).filter((k) => tally[k] === top);
+  const skip = Object.values(S.votes).filter((v) => v === 'skip').length, tally = {};
+  Object.values(S.votes).forEach((v) => { if (v !== 'skip') tally[v] = (tally[v] || 0) + 1; });
+  const top = Math.max(0, ...Object.values(tally)), leaders = Object.keys(tally).filter((k) => tally[k] === top);
   let out = null; S.whyNone = '';
-  if (skip > n / 2) S.whyNone = 'Көпшілік «Өткізуді» таңдады.';
+  if (skip > n / 2) S.whyNone = 'Көпшілік «Өткізуді» таңдады';
   else if (leaders.length === 1 && top > 0) out = P(Number(leaders[0]));
-  else S.whyNone = 'Дауыс тең түсті.';
-  S.out = out;
+  else S.whyNone = 'Дауыс тең түсті';
+  S.out = out; S.outVotes = top;
   if (out) {
     out.alive = false;
-    if (out.bot) out.lw = say(pick(LINES.last), pick(alive().filter((x) => x.id !== out.id)) || out);
+    Object.keys(S.votes).forEach((v) => { if (S.votes[v] === out.id) S.sus[v] = (S.sus[v] || 0) + (isM(out) ? -1 : 1); });
+    if (S.trusted === out.id) { S.trusted = null; S.komTarget = null; }
   }
-  S.journal.push({ h: S.round + '-күн', t: out ? out.name + ' дауыспен шығарылды (' + ROLES[out.role].n.toLowerCase() + ')' : 'Ешкім шықпады. ' + S.whyNone });
-  S.last = out && out.id === 0 ? { t: 15, where: 'verdict' } : null;
-  enter('verdict', S.last ? 15 : 8);
+  S.journal.push(S.round + '-күн: ' + (out ? out.name + ' шығарылды (' + ROLES[out.role].n.toLowerCase() + ')' : 'ешкім шықпады'));
+  return out;
 }
-function afterVerdict() {
+function afterVote() {
+  const out = resolveVote();
+  S.phase = null; S.screen = 'verdict'; render();
+  if (out) SND.kill();
+  if (out === me()) S.pendingDeath = 'Дауыспен шығарылды';
+}
+function fromVerdict() {
+  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why); }
   const w = winner(); if (w) return finish(w);
   S.round++; startNight();
 }
-function finish(w) { S.winner = w; S.phase = null; S.ev = []; S.screen = 'end'; buzz([200, 100, 200]); render(); }
+function winner() { const al = alive(), mm = al.filter(isM).length; if (mm === 0) return 'town'; if (mm >= al.length - mm) return 'mafia'; return null; }
+function humanDied(why) { S.last = { t: 10, why }; enter('lastword', 10); setTimeout(() => { const i = document.getElementById('lwi'); if (i) i.focus(); }, 300); }
 function submitLast() {
-  const i = document.getElementById('lwi'); const txt = i ? i.value.trim() : '';
-  me().lw = txt || '…';
-  const box = document.getElementById('lw'); if (box) box.outerHTML = `<div class="card"><span class="lab">Сенің соңғы сөзің</span><span>«${esc(me().lw)}»</span></div>`;
-  S.last = null; S.t = Math.min(S.t, 5);
-  if (S.screen === 'verdict') S.chat.push({ sys: true, text: me().name + ' · соңғы сөз: «' + me().lw + '»' });
-  const c = document.getElementById('cont'); if (c) c.disabled = false;
+  if (!S.last) return;
+  const i = document.getElementById('lwi'), txt = i ? i.value.trim() : '';
+  if (txt) post(0, txt, true);
+  S.last = null; simulateToEnd();
 }
-function cont() {
-  if (S.last) submitLast();
-  if (S.screen === 'morning') afterMorning(); else if (S.screen === 'verdict') afterVerdict();
+function simulateToEnd() {
+  let guard = 0, w = winner();
+  while (!w && guard++ < 40) {
+    S.votes = {}; alive().forEach((p) => { S.votes[p.id] = botVoteChoice(p); }); resolveVote(); w = winner(); if (w) break;
+    S.round++; S.sel = {}; S.botPick = null; resolveNight(); w = winner();
+  }
+  finish(w || 'town');
+}
+function finish(w) {
+  S.winner = w; S.phase = null; S.ev = []; S.screen = 'end'; S.exit = false; keepAwake(false); render();
+  const won = (w === 'town') !== isM(me()); (won ? SND.win : SND.lose)(); buzz([200, 100, 200]);
 }
 
 setInterval(() => {
-  if (!S.phase) return;
+  if (!S.phase || S.paused || S.exit) return;
   S.el++; S.t = Math.max(0, S.t - 1);
-  if (S.last) { S.last.t = Math.max(0, S.last.t - 1); if (S.last.t === 0) submitLast(); }
+  if (S.last) { S.last.t = Math.max(0, S.last.t - 1); if (S.last.t === 0) return submitLast(); }
   S.ev.filter((e) => e.at === S.el).forEach((e) => e.fn());
-  setT();
-  if (S.screen === 'reveal' && S.t === 0) return startNight();
-  if (S.screen === 'night' && S.t === 0) return resolveNight();
-  if ((S.screen === 'morning' || S.screen === 'verdict') && S.t === 0) return cont();
-  if (S.screen === 'day') {
-    const botsReady = alive().filter((p) => p.bot).every((p) => p.ready);
-    if (S.t === 0 || (botsReady && (S.ready || !me().alive))) return startVote();
-  }
-  if (S.screen === 'vote') {
-    const botsDone = alive().filter((p) => p.bot).every((p) => S.votes[p.id] !== undefined);
-    if (S.t === 0 || (botsDone && (S.ready || !me().alive))) return resolveVote();
-  }
+  tickUI();
+  if (S.t <= 5 && S.t > 0 && ['night', 'vote', 'day'].includes(S.screen)) { SND.beat(); if (S.t === 5) buzz(80); }
+  if ((S.screen === 'night' || S.screen === 'checkres') && S.t === 0) { nightAuto(); return afterNight(); }
+  if (S.screen === 'day' && S.t === 0) return startVote();
+  if (S.screen === 'vote' && S.t === 0) return afterVote();
 }, 1000);
+document.addEventListener('visibilitychange', () => { S.paused = document.hidden; if (!document.hidden && inGame()) keepAwake(true); });
+window.addEventListener('popstate', () => { if (inGame() && S.screen !== 'end') { S.exit = true; render(); try { history.pushState({ g: 1 }, ''); } catch (e) {} } });
+if (window.visualViewport) { const vv = window.visualViewport, fit = () => { app.style.height = vv.height + 'px'; window.scrollTo(0, 0); }; vv.addEventListener('resize', fit); fit(); }
 
 /* ---------- әрекеттер ---------- */
 function act(a, v) {
-  if (a === 'go') { S.phase = null; S.screen = v; return render(); }
-  if (a === 'bots') { S.bots = Math.min(9, Math.max(3, S.bots + Number(v))); S.counts = Object.assign({}, DEF[S.bots + 1]); store.set('bots', S.bots); return render(); }
-  if (a === 'rc') { const [k, d] = v.split(':'); S.counts[k] = (S.counts[k] || 0) + Number(d); return render(); }
-  if (a === 'av') { S.av = v === 'l' ? { t: 'l' } : { t: 'e', v: v.slice(2) }; store.set('av', S.av); return render(); }
-  if (a === 'start') return startGame();
-  if (a === 'night') return startNight();
-  if (a === 'tab') { S.sel.tab = v; return render(); }
-  if (a === 'km') { S.sel.kom = v; return render(); }
-  if (a === 'pick') { const tg = nightTargets(); if (tg) S.sel[tg.key] = Number(v); return render(); }
-  if (a === 'log') { S.log = true; return render(); }
-  if (a === 'logx') { S.log = false; const s = document.querySelector('.sheet'); if (s) s.remove(); return; }
-  if (a === 'send') return sendChat();
-  if (a === 'ready') { S.ready = !S.ready; return renderDayReady(); }
-  if (a === 'vote') { if (!S.ready && me().alive) { S.votes[0] = v === 'skip' ? 'skip' : Number(v); renderVote(); } return; }
-  if (a === 'vready') { S.ready = true; return renderVote(); }
-  if (a === 'lw') return submitLast();
-  if (a === 'cont') return cont();
-  if (a === 'again') return startGame();
+  SND.tap();
+  switch (a) {
+    case 'go': S.phase = null; S.screen = v; S.sheet = false; keepAwake(false); return render();
+    case 'stk': S.k = Number(v); return render();
+    case 'col': S.c = Number(v); return render();
+    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); S.screen = 'home'; return render();
+    case 'bots': S.bots = Math.min(9, Math.max(3, S.bots + Number(v))); S.counts = Object.assign({}, DEF[S.bots + 1]); store.set('bots', S.bots); return render();
+    case 'sheet': S.sheet = true; return render();
+    case 'sheetx': S.sheet = false; return render();
+    case 'rc': { const [k, d] = v.split(':'); S.counts[k] = (S.counts[k] || 0) + Number(d); return render(); }
+    case 'snd': S.snd = !S.snd; store.set('snd', S.snd); return render();
+    case 'vib': S.vib = !S.vib; store.set('vib', S.vib); return render();
+    case 'start': case 'again': return startGame();
+    case 'toNight': return startNight();
+    case 'tab': S.sel.tab = v; return render();
+    case 'pick': { const id = Number(v), r = me().role; if (r === 'don') S.sel[S.sel.tab === 'check' ? 'check' : 'kill'] = id; else S.sel.pick = id; return render(); }
+    case 'kom': {
+      S.sel.komAct = v; S.nightDone = true;
+      if (v === 'check') { const bad = komCheck(me(), S.sel.pick), t = P(S.sel.pick); S.checkRes = { role: bad ? 'mafia' : 'clean', name: t.name, label: 'Тексеру нәтижесі' }; S.screen = 'checkres'; return render(); }
+      return afterNight();
+    }
+    case 'confirm': {
+      S.nightDone = true;
+      if (me().role === 'don' && S.sel.check != null) { const t = P(S.sel.check), isK = t.role === 'kom'; me().notes.push({ r: S.round, id: t.id, bad: isK, txt: isK ? 'комиссар' : 'комиссар емес' }); toast(t.name + ' — ' + (isK ? 'комиссар!' : 'комиссар емес')); }
+      return afterNight();
+    }
+    case 'nightReady': S.nightDone = true; return afterNight();
+    case 'toDay': return toDay();
+    case 'send': return sendChat();
+    case 'dayReady': S.ready = true; return startVote();
+    case 'vote': if (!S.ready) { S.votes[0] = v === 'skip' ? 'skip' : Number(v); renderVote(); } return;
+    case 'voteReady': S.ready = true; return afterVote();
+    case 'toNightFromVerdict': return fromVerdict();
+    case 'lw': return submitLast();
+    case 'exit': S.exit = true; return render();
+    case 'stay': S.exit = false; return render();
+    case 'quit': S.exit = false; S.phase = null; S.ev = []; S.last = null; keepAwake(false); S.screen = 'home'; return render();
+  }
 }
-function sendChat() {
-  const i = document.getElementById('ci'); if (!i || !me().alive) return;
-  const t = i.value.trim(); if (!t) return;
-  i.value = ''; post(0, t);
-  alive().filter((p) => p.bot && t.includes(p.name)).forEach((p) => { S.sus[p.id] = (S.sus[p.id] || 0) + 1; schedule(S.el + 2 + rnd(3), () => botTalk(p)); });
-  i.focus();
-}
+function sendChat() { const i = document.getElementById('ci'); if (!i) return; const t = i.value.trim(); if (!t) return; i.value = ''; post(0, t); i.focus(); }
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   if (b.classList.contains('sheet') && e.target.closest('[data-stop]')) return;
   act(b.dataset.a, b.dataset.v);
 });
 app.addEventListener('input', (e) => {
-  if (e.target.id === 'nm') {
-    S.name = e.target.value; store.set('name', S.name);
-    const st = setupState(), b = document.getElementById('startb'), m = document.getElementById('smsg');
-    if (b) b.disabled = !st.ok; if (m) { m.textContent = st.msg; m.style.color = st.ok ? 'var(--mut)' : '#FF9F0A'; }
-    const a = document.getElementById('myav'); if (a) a.innerHTML = avHTML({ name: S.name || 'М', av: S.av }, 'me');
-  }
+  if (e.target.id === 'nm') { S.name = e.target.value; const b = document.getElementById('savep'); if (b) b.disabled = !S.name.trim(); const pv = document.getElementById('pv'); if (pv) pv.innerHTML = avHTML(S, 72); }
 });
 app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'ci') { e.preventDefault(); sendChat(); }
   if (e.target.id === 'lwi') { e.preventDefault(); submitLast(); }
 });
-app.addEventListener('change', (e) => {
-  if (e.target.id !== 'ph' || !e.target.files[0]) return;
-  const f = e.target.files[0], r = new FileReader();
-  r.onload = () => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = c.height = 96;
-      const s = Math.min(img.width, img.height), x = c.getContext('2d');
-      x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 96, 96);
-      S.av = { t: 'i', v: c.toDataURL('image/jpeg', 0.85) }; store.set('av', S.av); render();
-    };
-    img.src = r.result;
-  };
-  r.readAsDataURL(f);
-});
+window.__oina = { S, act };
 render();
 }
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
