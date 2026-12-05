@@ -37,7 +37,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .bar{position:fixed;left:0;top:0;height:4px;background:var(--m);transition:width 1s linear;z-index:3}
 .bar.hot{background:var(--red)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px}
-.hd b{display:block;font-size:20px;font-weight:700}.hd small{display:block;font-size:15px;color:var(--m)}
+.hd b{display:block;font-size:20px;font-weight:700;white-space:nowrap}.hd small{display:block;font-size:15px;color:var(--m)}
 .x{width:44px;height:44px;border-radius:22px;background:var(--s);display:flex;align-items:center;justify-content:center;flex:none}
 .btn{height:56px;border-radius:28px;background:#fff;color:#000;font-size:17px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;flex:none}
 .btn:disabled{background:var(--s);color:var(--m)}
@@ -47,7 +47,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .hint{margin:0;font-size:17px;color:var(--t)}
 .h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-0.02em;line-height:1.08}
 .lab{font-size:13px;color:var(--m)}
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;flex:none;overflow:hidden}
+.av{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;flex:none;overflow:hidden}
 .av.dead{filter:grayscale(1);opacity:.4}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .tile{height:112px;border:2px solid transparent;border-radius:20px;background:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:15px}
@@ -60,6 +60,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .card{background:#fff;color:#000;border-radius:26px;padding:18px 14px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 18px 40px rgba(0,0,0,.35);margin:0 auto;flex:none}
 .card .cl{font-size:13px;font-weight:600;min-height:16px}
 .card .rn{font-size:24px;font-weight:800;letter-spacing:-0.02em}
+.card .cd{font-size:14px;line-height:1.35;color:#48484A;text-align:center;padding:0 8px}
 .card .pn{margin-top:auto;font-size:17px;font-weight:600;color:#3A3A3C}
 .pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.6) rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
@@ -109,17 +110,17 @@ const chance = (p) => Math.random() < p;
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const store = { get(k, d) { try { const v = localStorage.getItem('oina_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('oina_' + k, JSON.stringify(v)); } catch (e) {} } };
 const STICK = ['🦊', '🐻', '🐼', '🐯', '🦁', '🐸', '🐵', '🐨', '🐰', '🐶', '🐱', '🦉'];
-const COLS = ['#FF5A1F', '#FFB800', '#00B4A6', '#2F6BFF', '#7B3FF2', '#FF2E7E', '#00C46A', '#E5383B', '#0096C7', '#FF7A00', '#B5179E', '#2B9348'];
+const COLS = ['#FF5A1F', '#FFB800', '#00B4A6', '#2F6BFF', '#7B3FF2', '#FF2E7E', '#00C46A', '#E5383B', '#0096C7', '#FFFFFF', '#8E8E93', '#000000'];
 const SVGX = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const SVGBACK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>';
 const SVGSEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 const ROLES = {
-  mafia: { n: 'Мафия', m: true, col: '#1C1C1E', tint: '#F2F2F5', d: 'Түнде біреуді өлтіреді', long: 'Түнде мафиямен бірге бір адамды өлтіруге таңдайсың.' },
+  mafia: { n: 'Мафия', m: true, col: '#8E1B26', tint: '#F2F2F5', d: 'Түнде біреуді өлтіреді', long: 'Түнде мафиямен бірге бір адамды өлтіруге таңдайсың.' },
   don: { n: 'Дон', m: true, col: '#1C1C1E', tint: '#FFF6DB', d: 'Мафия басшысы, комиссарды іздейді', long: 'Кімді өлтіретінін сен шешесің және комиссарды іздейсің.' },
-  kom: { n: 'Комиссар', m: false, col: '#1D5FB8', tint: '#EAF1FD', d: 'Тексереді немесе атады', long: 'Түнде біреуді тексересің немесе атасың.' },
+  kom: { n: 'Комиссар', m: false, col: '#B8860B', tint: '#EAF1FD', d: 'Тексереді немесе атады', long: 'Түнде біреуді тексересің немесе атасың.' },
   doc: { n: 'Дәрігер', m: false, col: '#E5383B', tint: '#FDECEC', d: 'Бір адамды құтқарады', long: 'Түнде бір адамды құтқарасың.' },
-  civ: { n: 'Бейбіт тұрғын', m: false, col: '#2E9E5B', tint: '#E9F6EE', d: 'Күндіз мафияны іздейді', long: 'Күндіз мафияны тауып, дауыспен шығар.' },
-  armor: { n: 'Бронды тұрғын', m: false, col: '#6B7A8F', tint: '#EEF1F4', d: 'Түнгі шабуылдан бір рет аман қалады', long: 'Түнгі шабуылдан бір рет аман қаласың.' },
+  civ: { n: 'Бейбіт тұрғын', m: false, col: '#6E6E73', tint: '#E9F6EE', d: 'Күндіз мафияны іздейді', long: 'Күндіз мафияны тауып, дауыспен шығар.' },
+  armor: { n: 'Бронды тұрғын', m: false, col: '#6E6E73', tint: '#EEF1F4', d: 'Түнгі шабуылдан бір рет аман қалады', long: 'Түнгі шабуылдан бір рет аман қаласың.' },
   clean: { n: 'Мафия емес', col: '#2E9E5B', tint: '#E9F6EE' }
 };
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'civ', 'armor'];
@@ -169,7 +170,7 @@ async function keepAwake(on) {
 /* ---------- күй ---------- */
 const S = {
   screen: store.get('name', '') ? 'home' : 'welcome',
-  name: store.get('name', ''), k: store.get('k', 0), c: store.get('c', 0),
+  name: store.get('name', ''), k: store.get('k', 0), c: store.get('c', 0), ph: store.get('ph', ''), crop: null,
   bots: store.get('bots', 6), snd: store.get('snd', true), vib: store.get('vib', true),
   counts: null, sheet: false, exit: false, log: false, paused: false,
   players: [], round: 1, phase: null, t: 0, T: 1, el: 0, ev: [], journal: [], chat: [], sel: {}, votes: {},
@@ -183,40 +184,67 @@ const isM = (p) => ROLES[p.role].m;
 const inGame = () => !!S.phase || ['phase', 'lastword', 'checkres'].includes(S.screen);
 
 function avHTML(p, size, dead) {
+  if (p.ph) return `<span class="av${dead ? ' dead' : ''}" style="width:${size}px;height:${size}px;background:#1C1C1E url(${p.ph}) center/cover" aria-hidden="true"></span>`;
   return `<span class="av${dead ? ' dead' : ''}" style="width:${size}px;height:${size}px;background:${COLS[p.c]};font-size:${Math.round(size * 0.56)}px" aria-hidden="true">${STICK[p.k]}</span>`;
 }
 function iconSVG(role) {
-  const r = ROLES[role], c = r.col, t = r.tint;
   const body = {
-    mafia: `<path d="M84 96 C84 84 96 80 112 84 C124 87 132 92 140 92 C148 92 156 87 168 84 C184 80 196 84 196 96 C196 120 182 134 164 134 C152 134 146 124 140 124 C134 124 128 134 116 134 C98 134 84 120 84 96 Z" fill="${c}"/><ellipse cx="114" cy="106" rx="13" ry="9" fill="${t}"/><ellipse cx="166" cy="106" rx="13" ry="9" fill="${t}"/><path d="M84 98 L66 92 M196 98 L214 92" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
-    don: `<path d="M108 124 C106 94 112 74 126 72 C133 71 136 80 140 80 C144 80 147 71 154 72 C168 74 174 94 172 124 Z" fill="${c}"/><rect x="108" y="108" width="64" height="11" fill="#E0A800"/><path d="M82 124 Q140 144 198 124 Q200 134 189 139 Q140 156 91 139 Q80 134 82 124 Z" fill="${c}"/>`,
-    kom: `<circle cx="128" cy="100" r="34" fill="none" stroke="${c}" stroke-width="12"/><circle cx="128" cy="100" r="22" fill="${c}" opacity=".15"/><path d="M153 125 L184 156" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`,
-    doc: `<rect x="122" y="68" width="36" height="84" rx="6" fill="${c}"/><rect x="98" y="92" width="84" height="36" rx="6" fill="${c}"/>`,
-    civ: `<path d="M88 150 V118 C88 100 112 84 140 84 C168 84 192 100 192 118 V150 Z" fill="${c}"/><path d="M104 92 L140 70 L176 92" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="128" y="120" width="24" height="30" rx="2" fill="${t}"/><path d="M96 112 H184" stroke="${t}" stroke-width="4" stroke-dasharray="6 6"/>`,
-    armor: `<path d="M140 64 L182 79 V112 C182 137 163 151 140 160 C117 151 98 137 98 112 V79 Z" fill="${c}"/><path d="M140 80 L166 89 V112 C166 128 155 138 140 144 Z" fill="#fff" opacity=".3"/>`,
-    clean: `<path d="M98 112 L128 142 L184 82" stroke="${c}" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    mafia: `<circle cx="140" cy="104" r="28" fill="#8E1B26"/><path d="M84 184 C84 146 110 134 140 134 C170 134 196 146 196 184 Z" fill="#8E1B26"/><path d="M112 84 C112 58 119 50 140 50 C161 50 168 58 168 84 Z" fill="#8E1B26"/><ellipse cx="140" cy="84" rx="48" ry="9" fill="#8E1B26"/><rect x="112" y="72" width="56" height="7" fill="#fff" opacity=".45"/>`,
+    don: `<circle cx="140" cy="104" r="28" fill="#1C1C1E"/><path d="M84 184 C84 146 110 134 140 134 C170 134 196 146 196 184 Z" fill="#1C1C1E"/><path d="M112 84 C112 58 119 50 140 50 C161 50 168 58 168 84 Z" fill="#1C1C1E"/><ellipse cx="140" cy="84" rx="48" ry="9" fill="#1C1C1E"/><rect x="112" y="72" width="56" height="7" fill="#fff" opacity=".45"/>`,
+    kom: `<path d="M140 46 L156.5 89.4 L202.8 91.6 L166.6 120.7 L178.8 165.4 L140 140 L101.2 165.4 L113.4 120.7 L77.2 91.6 L123.5 89.4 Z" fill="#D4A017" stroke="#D4A017" stroke-width="8" stroke-linejoin="round"/><circle cx="140" cy="46" r="11" fill="#D4A017"/><circle cx="202.8" cy="91.6" r="11" fill="#D4A017"/><circle cx="178.8" cy="165.4" r="11" fill="#D4A017"/><circle cx="101.2" cy="165.4" r="11" fill="#D4A017"/><circle cx="77.2" cy="91.6" r="11" fill="#D4A017"/><circle cx="140" cy="112" r="15" fill="#fff" opacity=".4"/>`,
+    doc: `<rect x="122" y="56" width="36" height="104" rx="7" fill="#E5383B"/><rect x="88" y="90" width="104" height="36" rx="7" fill="#E5383B"/>`,
+    civ: `<circle cx="140" cy="88" r="32" fill="#8E8E93"/><path d="M82 184 C82 142 110 128 140 128 C170 128 198 142 198 184 Z" fill="#8E8E93"/>`,
+    armor: `<circle cx="140" cy="88" r="32" fill="#8E8E93"/><path d="M82 184 C82 142 110 128 140 128 C170 128 198 142 198 184 Z" fill="#8E8E93"/><path d="M196 132 L222 141 V160 C222 175 210 184 196 190 C182 184 170 175 170 160 V141 Z" fill="#4A6A8A" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>`,
+    clean: `<path d="M92 112 L126 146 L190 76" stroke="#2E9E5B" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
   }[role];
-  return `<svg viewBox="0 0 280 220" width="100%" role="img" aria-label="${r.n}"><circle cx="140" cy="110" r="94" fill="none" stroke="#D1D1D6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="140" cy="110" r="80" fill="${t}"/>${body}</svg>`;
+  return `<svg viewBox="0 0 280 220" width="100%" role="img" aria-label="${ROLES[role].n}">${body}</svg>`;
 }
-function cardHTML(role, player, label, lc, w) {
+function cardHTML(role, player, label, lc, w, desc) {
   w = w || 250;
-  return `<div class="card pop" style="width:${w}px;height:${Math.round(w * 1.38)}px"><span class="cl" style="color:${lc || '#D70015'}">${esc(label || '')}</span><div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span><span class="pn">${esc(player || '')}</span></div>`;
+  return `<div class="card pop" style="width:${w}px;min-height:${Math.round(w * 1.38)}px"><span class="cl" style="color:${lc || '#D70015'}">${esc(label || '')}</span><div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span>${desc ? `<span class="cd">${desc}</span>` : ''}<span class="pn">${esc(player || '')}</span></div>`;
 }
 function toast(text) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = text; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
 const fmt = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
-function header(title, sub) {
-  return `<div class="bar" id="bar" style="width:${Math.round(S.t / S.T * 100)}%"></div><div class="hd"><div><b>${title}</b><small id="sub">${sub}</small></div><button class="x" data-a="exit" aria-label="Ойыннан шығу">${SVGX}</button></div>`;
+function header(title, sub, extra) {
+  return `<div class="bar" id="bar" style="width:${Math.round(S.t / S.T * 100)}%"></div><div class="hd"><div><b>${title}</b><small id="sub">${sub}</small></div><div style="display:flex;gap:8px;align-items:center">${extra || ''}<button class="x" data-a="exit" aria-label="Ойыннан шығу">${SVGX}</button></div></div>`;
 }
 function setTheme(c) { document.body.className = c || ''; }
 
 /* ---------- экрандар ---------- */
 const V = {};
 V.welcome = () => `<div class="scr scroll" style="gap:26px">
-<div style="padding-top:28px"><h1 class="h1">Танысайық</h1><p class="hint" style="margin-top:8px">Атың, стикерің мен түсің.</p></div>
-<div style="display:flex;align-items:center;gap:16px"><span id="pv">${avHTML(S, 72)}</span><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label class="lab" for="nm">Атың</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}" placeholder="Мысалы, Мирас" style="height:52px;border-radius:16px;border:none;background:#1C1C1E;font-size:17px;padding:0 16px"></div></div>
-<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Стикер</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${STICK.map((e, i) => `<button data-a="stk" data-v="${i}" aria-label="Стикер" style="height:50px;border-radius:14px;border:2px solid ${S.k === i ? '#fff' : 'transparent'};background:#1C1C1E;font-size:26px">${e}</button>`).join('')}</div></div>
-<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Фон түсі</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${COLS.map((c, i) => `<button data-a="col" data-v="${i}" aria-label="Түс" style="height:44px;border-radius:22px;border:3px solid ${S.c === i ? '#fff' : '#000'};background:${c}"></button>`).join('')}</div></div>
+<div><button data-a="welcomeBack" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div style="margin-top:-14px"><h1 class="h1">Танысайық</h1><p class="hint" style="margin-top:8px">Атың, стикерің мен түсің.</p></div>
+<div style="display:flex;align-items:center;gap:16px"><label for="phf" aria-label="Галереядан сурет таңдау" style="position:relative;display:flex;flex:none;cursor:pointer"><span id="pv">${avHTML(S, 72)}</span><span style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:14px;background:#fff;color:#000;border:3px solid #000;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><input type="file" id="phf" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label class="lab" for="nm">Атың</label><input id="nm" maxlength="14" autocomplete="off" value="${esc(S.name)}" placeholder="Мысалы, Мирас" style="height:52px;border-radius:16px;border:none;background:#1C1C1E;font-size:17px;padding:0 16px"></div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Стикер</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${STICK.map((e, i) => `<button data-a="stk" data-v="${i}" aria-label="Стикер" style="height:50px;border-radius:14px;border:2px solid ${S.k === i && !S.ph ? '#fff' : 'transparent'};background:#1C1C1E;font-size:26px">${e}</button>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Фон түсі</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${COLS.map((c, i) => `<button data-a="col" data-v="${i}" aria-label="Түс" style="height:44px;border-radius:22px;border:3px solid ${S.c === i ? '#30D158' : '#2C2C2E'};background:${c}"></button>`).join('')}</div></div>
 <button class="btn" data-a="saveProfile" id="savep" style="margin-top:auto" ${S.name.trim() ? '' : 'disabled'}>Сақтау</button></div>`;
+
+V.crop = () => `<div class="scr" style="gap:22px">
+<div style="display:flex;align-items:center;justify-content:space-between;height:44px"><button data-a="cropx" style="font-size:17px;color:#AEAEB2">Болдырмау</button><b style="font-size:17px">Суретті орналастыр</b><button data-a="cropok" style="font-size:17px;font-weight:600;color:#30D158">Дайын</button></div>
+<div id="cst" style="position:relative;align-self:center;width:300px;height:300px;margin-top:20px;border-radius:24px;overflow:hidden;background:#1C1C1E;touch-action:none;cursor:grab"><img id="cimg" src="${S.crop.src}" alt="" draggable="false" style="position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-select:none;pointer-events:none"><svg width="300" height="300" viewBox="0 0 300 300" style="position:absolute;inset:0;pointer-events:none" aria-hidden="true"><path d="M0 0H300V300H0Z M150 20 A130 130 0 1 0 150.01 20 Z" fill="rgba(0,0,0,.6)" fill-rule="evenodd"/><circle cx="150" cy="150" r="130" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
+<p class="hint" style="text-align:center;font-size:15px">Суретті саусақпен жылжыт</p>
+<div style="display:flex;align-items:center;gap:14px"><span class="lab">Кіші</span><input type="range" id="cz" min="100" max="400" value="${Math.round(S.crop.z * 100)}" aria-label="Үлкейту" style="flex:1;accent-color:#fff"><span class="lab">Үлкен</span></div></div>`;
+function cropDraw() {
+  const c = S.crop, im = document.getElementById('cimg'); if (!c || !im) return;
+  const sc = c.base * c.z, w = c.w * sc, h = c.h * sc;
+  c.x = Math.min(20, Math.max(280 - w, c.x)); c.y = Math.min(20, Math.max(280 - h, c.y));
+  im.style.width = c.w + 'px'; im.style.height = c.h + 'px'; im.style.transform = `translate(${c.x}px,${c.y}px) scale(${sc})`;
+}
+function cropZoom(z) { const c = S.crop, old = c.base * c.z; c.z = z; const nw = c.base * c.z; c.x = 150 - (150 - c.x) * nw / old; c.y = 150 - (150 - c.y) * nw / old; cropDraw(); }
+function cropSave() {
+  const c = S.crop, im = document.getElementById('cimg'), cv = document.createElement('canvas'); cv.width = cv.height = 256;
+  const sc = c.base * c.z, x = (20 - c.x) / sc, y = (20 - c.y) / sc, sz = 260 / sc;
+  try { cv.getContext('2d').drawImage(im, x, y, sz, sz, 0, 0, 256, 256); S.ph = cv.toDataURL('image/jpeg', 0.85); } catch (e) { toast('Суретті ашу мүмкін болмады'); }
+  S.crop = null; S.screen = 'welcome'; render();
+}
+function openPhoto(f) {
+  if (!f || !/^image\//.test(f.type)) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { const base = 260 / Math.min(im.naturalWidth, im.naturalHeight); S.crop = { src: url, w: im.naturalWidth, h: im.naturalHeight, base, z: 1, x: 150 - im.naturalWidth * base / 2, y: 150 - im.naturalHeight * base / 2 }; S.screen = 'crop'; render(); };
+  im.onerror = () => toast('Бұл суретті ашу мүмкін болмады');
+  im.src = url;
+}
 
 V.home = () => `<div class="scr scroll" style="gap:30px">
 <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">oina</span><button data-a="go" data-v="welcome" aria-label="Профиль">${avHTML(S, 44)}</button></div>
@@ -239,15 +267,15 @@ V.setup = () => {
 <div style="display:flex;flex-direction:column;gap:14px;align-items:center;padding:26px 0;border-radius:28px;background:#111113"><span style="font-size:15px;color:#AEAEB2">Боттар саны</span>
 <div style="display:flex;align-items:center;gap:28px"><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="-1" ${S.bots <= 3 ? 'disabled' : ''} aria-label="Ботты азайту">−</button><span style="font-size:56px;font-weight:800;width:64px;text-align:center">${S.bots}</span><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="1" ${S.bots >= 9 ? 'disabled' : ''} aria-label="Бот қосу">+</button></div>
 <span style="font-size:15px;color:#AEAEB2">Барлығы ${f.n} ойыншы</span></div>
-<div><button class="row" data-a="sheet" style="width:100%;text-align:left;border-color:#1C1C1E"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${f.txt}</span></span><span style="color:#AEAEB2;font-size:15px">Өзгерту</span></button>
+<div><button class="row" data-a="sheet" style="width:100%;text-align:left;border-color:#1C1C1E"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${f.txt}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px">Дыбыс</span><button class="sw ${S.snd ? 'on' : ''}" role="switch" aria-checked="${S.snd}" aria-label="Дыбыс" data-a="snd"><span></span></button></div>
 <div class="row"><span style="flex:1;font-size:17px">Діріл</span><button class="sw ${S.vib ? 'on' : ''}" role="switch" aria-checked="${S.vib}" aria-label="Діріл" data-a="vib"><span></span></button></div></div>
 <button class="btn" data-a="start" style="margin-top:auto" ${f.ok ? '' : 'disabled'}>${f.ok ? 'Бастау' : (f.ms < 1 ? 'Кемінде бір мафия керек' : 'Рөл саны ' + f.total + ', ойыншы ' + f.n)}</button></div>` + (S.sheet ? roleSheet() : '');
 };
 function roleSheet() {
   const f = setupInfo(), c = S.counts;
-  return `<div class="sheet" data-a="sheetx"><div data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px"><b style="font-size:20px">Рөлдер</b><span style="font-size:15px;color:${f.total === f.n ? '#30D158' : '#FF9F0A'}">${f.total} / ${f.n} рөл</span></div>
-${ORDER.map((k) => { const v = c[k] || 0, r = ROLES[k], incOff = f.total >= f.n || (r.m && f.ms >= f.mx) || (k === 'don' && v >= 1); return `<div style="display:flex;align-items:center;gap:12px;min-height:56px"><span style="flex:1;font-size:17px">${r.n}</span><button class="step" data-a="rc" data-v="${k}:-1" ${v <= 0 ? 'disabled' : ''} aria-label="${r.n} азайту">−</button><span style="width:24px;text-align:center;font-weight:700;font-size:17px">${v}</span><button class="step" data-a="rc" data-v="${k}:1" ${incOff ? 'disabled' : ''} aria-label="${r.n} қосу">+</button></div>`; }).join('')}
+  return `<div class="sheet" data-a="sheetx"><div data-stop="1"><div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px"><b style="font-size:20px">Рөлдер</b><span style="font-size:15px;color:${f.total === f.n ? '#30D158' : '#FF9F0A'}">${f.total} рөл · ${f.n} ойыншы${f.total === f.n ? ' ✓' : ''}</span></div>
+${ORDER.map((k) => { const v = c[k] || 0, r = ROLES[k], incOff = f.total >= f.n || (r.m && f.ms >= f.mx) || (k === 'don' && v >= 1); return `<div style="display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid #2C2C2E"><span style="width:48px;background:#fff;border-radius:12px;flex:none;display:flex">${iconSVG(k)}</span><span style="flex:1;font-size:17px">${r.n}</span><span style="display:flex;align-items:center;background:#2C2C2E;border-radius:22px;height:44px"><button data-a="rc" data-v="${k}:-1" ${v <= 0 ? 'disabled' : ''} aria-label="${r.n} азайту" style="width:44px;height:44px;font-size:22px;color:${v <= 0 ? '#48484A' : '#fff'}">−</button><span style="min-width:28px;text-align:center;font-weight:800;font-size:20px">${v}</span><button data-a="rc" data-v="${k}:1" ${incOff ? 'disabled' : ''} aria-label="${r.n} қосу" style="width:44px;height:44px;font-size:22px;color:${incOff ? '#48484A' : '#fff'}">+</button></span></div>`; }).join('')}
 <button class="btn" data-a="sheetx" style="margin-top:12px">Дайын</button></div></div>`;
 }
 V.lobby = () => `<div class="scr scroll" style="gap:24px">
@@ -263,13 +291,13 @@ V.rules = () => `<div class="scr scroll" style="gap:22px">
 <div style="display:flex;flex-direction:column;gap:10px">${ORDER.map((k) => `<div style="display:flex;align-items:center;gap:14px"><span style="width:64px;background:#fff;border-radius:14px;flex:none">${iconSVG(k)}</span><span style="display:flex;flex-direction:column"><b style="font-size:15px">${ROLES[k].n}</b><span class="lab" style="font-size:13px;color:#AEAEB2">${ROLES[k].d}</span></span></div>`).join('')}</div></div>`;
 
 V.reveal = () => {
-  const r = me().role, mates = S.players.filter((p) => p.id !== 0 && isM(p));
+  const r = me().role, mates = isM(me()) ? S.players.filter((p) => p.id !== 0 && isM(p)) : [];
   return `<div class="scr" style="align-items:center;gap:20px">
 <div style="text-align:center;padding-top:20px"><b style="font-size:20px">Сенің рөлің</b><div style="font-size:15px;color:var(--m)">Басып тұр · басқаларға көрсетпе</div></div>
 <div id="rc" role="button" tabindex="0" aria-label="Рөлді көру үшін басып тұр" style="position:relative;width:280px;height:386px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer">
 <div id="rback" style="position:absolute;inset:0;border-radius:26px;background:repeating-linear-gradient(135deg,#10162B 0 16px,#172041 16px 18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px"><span style="font-size:40px;font-weight:800">oina</span><span style="font-size:15px;font-weight:600;padding:10px 16px;background:#050814;border-radius:14px">Басып тұр</span></div>
-<div id="rfront" style="position:absolute;inset:0;visibility:hidden">${cardHTML(r, S.name, ROLES[r].m ? 'Мафия жағы' : 'Тұрғындар жағы', ROLES[r].m ? '#1C1C1E' : ROLES[r].col, 280)}</div></div>
-<p class="hint" style="text-align:center;font-size:15px">${ROLES[r].long}${mates.length ? '<br>Командаң: ' + mates.map((p) => esc(p.name) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : ''}</p>
+<div id="rfront" style="position:absolute;inset:0;visibility:hidden">${cardHTML(r, S.name, ROLES[r].m ? 'Мафия жағы' : 'Тұрғындар жағы', ROLES[r].m ? '#8E1B26' : '#8C93AE', 280, ROLES[r].long)}</div></div>
+${mates.length ? '<p class="hint" style="text-align:center;font-size:15px">Командаң: ' + mates.map((p) => esc(p.name) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') + '</p>' : ''}
 <button class="btn" data-a="toNight" style="margin-top:auto">Дайынмын</button></div>`;
 };
 
@@ -333,11 +361,10 @@ ${cardHTML(me().role, 'Сен', S.last.why, '#D70015', 220)}
 <div class="send"><input id="lwi" maxlength="120" placeholder="Мысалы: Әлия — мафия!" autocomplete="off"><button data-a="lw" aria-label="Жіберу">${SVGSEND}</button></div>
 <span class="lab">Жібергеннен кейін ойын нәтижесі бірден көрсетіледі</span></div></div>`;
 
-V.day = () => `<div class="scr" style="gap:16px">${header(S.round + '-күн · талқылау', alive().length + ' тірі ойыншы · <span id="tm">' + fmt(S.t) + '</span>')}
-<div style="display:flex;gap:6px;flex-wrap:wrap">${S.players.map((p) => `<span style="padding:${p.id === 0 ? 1 : 3}px;border-radius:50%;border:${p.id === 0 ? '2px solid #fff' : 'none'};display:flex" title="${esc(p.name)}">${avHTML(p, S.players.length > 8 ? 28 : 32, !p.alive)}</span>`).join('')}</div>
+V.day = () => `<div class="scr" style="gap:16px">${header(S.round + '-күн · талқылау', alive().length + ' тірі ойыншы · <span id="tm">' + fmt(S.t) + '</span>', '<button data-a="dayReady" style="height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#000;font-size:15px;font-weight:600">Дайынмын</button>')}
+<div style="display:flex;gap:6px;flex-wrap:wrap">${S.players.slice().sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0)).map((p) => `<span style="padding:${p.id === 0 ? 1 : 3}px;border-radius:50%;border:${p.id === 0 ? '2px solid #fff' : 'none'};display:flex" title="${esc(p.name)}">${avHTML(p, S.players.length > 8 ? 28 : 32, !p.alive)}</span>`).join('')}</div>
 <div class="chat scroll" id="chat"></div>
-<div class="send"><input id="ci" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"><button data-a="send" aria-label="Жіберу">${SVGSEND}</button></div>
-<button class="btn" data-a="dayReady">Дайынмын</button></div>`;
+<div class="send"><input id="ci" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"><button data-a="send" aria-label="Жіберу">${SVGSEND}</button></div></div>`;
 
 V.vote = () => `<div class="scr" style="gap:18px">${header('Дауыс беру', 'Кімді шығарамыз? · <span id="tm">' + fmt(S.t) + '</span>')}
 <p class="hint" style="font-size:15px">Біреуін бас. Уақыт біткенше дауысты өзгертуге болады.</p>
@@ -366,6 +393,7 @@ function render() {
   app.innerHTML = V[S.screen]() + (S.exit ? exitDlg() : '');
   if (S.screen === 'day') { renderChat(); }
   if (S.screen === 'vote') renderVote();
+  if (S.screen === 'crop') cropDraw();
   const rc = document.getElementById('rc');
   if (rc) {
     const f = document.getElementById('rfront'), b = document.getElementById('rback');
@@ -464,8 +492,8 @@ function showPhase(night, next) { S.flow = { night, next }; S.phase = null; S.sc
 
 function startGame() {
   const n = S.bots + 1, roles = shuffle(ORDER.flatMap((k) => Array(S.counts[k] || 0).fill(k))), names = shuffle(BOTNAMES);
-  const stk = shuffle([...Array(12).keys()].filter((i) => i !== S.k)), cols = shuffle([...Array(12).keys()].filter((i) => i !== S.c));
-  S.players = Array.from({ length: n }, (_, i) => ({ id: i, name: i === 0 ? S.name.trim() : names[i - 1], k: i === 0 ? S.k : stk[i - 1], c: i === 0 ? S.c : cols[i - 1], bot: i !== 0, role: roles[i], alive: true, armorUsed: false, lastHeal: null, notes: [], pers: pick(PERS), countered: false }));
+  const stk = shuffle([...Array(12).keys()].filter((i) => i !== S.k)), cols = shuffle([...Array(9).keys()].filter((i) => i !== S.c).concat(shuffle([9, 10, 11]).filter((i) => i !== S.c)));
+  S.players = Array.from({ length: n }, (_, i) => ({ id: i, name: i === 0 ? S.name.trim() : names[i - 1], k: i === 0 ? S.k : stk[i - 1], c: i === 0 ? S.c : cols[i - 1], ph: i === 0 ? S.ph : '', bot: i !== 0, role: roles[i], alive: true, armorUsed: false, lastHeal: null, notes: [], pers: pick(PERS), countered: false }));
   Object.assign(S, { round: 1, journal: [], chat: [], sus: {}, claims: {}, trusted: null, komTarget: null, winner: null, exit: false, sheet: false });
   try { history.pushState({ g: 1 }, ''); } catch (e) {}
   keepAwake(true);
@@ -592,7 +620,7 @@ function renderVote() {
   const n = alive().length, half = Math.floor(n / 2) + 1, lock = S.ready;
   const voters = (t) => Object.keys(S.votes).filter((k) => S.votes[k] === t).map(Number);
   const row = (t, label, avp) => { const vs = voters(t), on = S.votes[0] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}" data-a="vote" data-v="${t}" ${lock ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : ''}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="who">${vs.map((id) => id === 0 ? 'Сен' : esc(P(id).name)).join(', ')}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span></button>`; };
-  vl.innerHTML = alive().filter((p) => p.id !== 0).sort((a, b) => voters(b.id).length - voters(a.id).length).map((p) => row(p.id, esc(p.name), p)).join('') + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
+  vl.innerHTML = alive().filter((p) => p.id !== 0).map((p) => row(p.id, esc(p.name), p)).join('') + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
   const b = document.getElementById('vr'); if (b) { b.disabled = S.votes[0] === undefined; b.textContent = S.votes[0] === undefined ? 'Алдымен дауыс бер' : 'Дайынмын'; }
 }
 function resolveVote() {
@@ -667,9 +695,12 @@ function act(a, v) {
   SND.tap();
   switch (a) {
     case 'go': S.phase = null; S.screen = v; S.sheet = false; keepAwake(false); return render();
-    case 'stk': S.k = Number(v); return render();
+    case 'stk': S.k = Number(v); S.ph = ''; return render();
+    case 'welcomeBack': if (store.get('name', '')) { S.name = store.get('name', ''); S.k = store.get('k', 0); S.c = store.get('c', 0); S.ph = store.get('ph', ''); } S.screen = 'home'; return render();
+    case 'cropx': S.crop = null; S.screen = 'welcome'; return render();
+    case 'cropok': return cropSave();
     case 'col': S.c = Number(v); return render();
-    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); S.screen = 'home'; return render();
+    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph); S.screen = 'home'; return render();
     case 'bots': S.bots = Math.min(9, Math.max(3, S.bots + Number(v))); S.counts = Object.assign({}, DEF[S.bots + 1]); store.set('bots', S.bots); return render();
     case 'sheet': S.sheet = true; return render();
     case 'sheetx': S.sheet = false; return render();
@@ -710,8 +741,14 @@ app.addEventListener('click', (e) => {
   act(b.dataset.a, b.dataset.v);
 });
 app.addEventListener('input', (e) => {
+  if (e.target.id === 'cz') { cropZoom(e.target.value / 100); return; }
   if (e.target.id === 'nm') { S.name = e.target.value; const b = document.getElementById('savep'); if (b) b.disabled = !S.name.trim(); const pv = document.getElementById('pv'); if (pv) pv.innerHTML = avHTML(S, 72); }
 });
+app.addEventListener('change', (e) => { if (e.target.id === 'phf') { openPhoto(e.target.files && e.target.files[0]); e.target.value = ''; } });
+let drag = null;
+app.addEventListener('pointerdown', (e) => { if (S.screen !== 'crop' || !e.target.closest('#cst')) return; drag = { x: e.clientX, y: e.clientY, ox: S.crop.x, oy: S.crop.y }; e.target.closest('#cst').setPointerCapture(e.pointerId); });
+app.addEventListener('pointermove', (e) => { if (!drag || !S.crop) return; S.crop.x = drag.ox + e.clientX - drag.x; S.crop.y = drag.oy + e.clientY - drag.y; cropDraw(); });
+['pointerup', 'pointercancel'].forEach((t) => app.addEventListener(t, () => { drag = null; }));
 app.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter') return;
   if (e.target.id === 'ci') { e.preventDefault(); sendChat(); }
