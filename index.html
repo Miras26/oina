@@ -171,7 +171,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v29';
+const VER = 'v30';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'guard', 'putana', 'maniac', 'civ', 'armor'];
 const SINGLE = ['don', 'kom', 'doc', 'guard', 'putana', 'maniac'];
 const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5, armor: 1 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7, armor: 1 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8, armor: 1 } };
@@ -1647,18 +1647,18 @@ const PL = (id) => B().pl.find((p) => p.id === id);
 const aliveB = () => B().pl.filter((p) => !p.out);
 const seatsFor = (n) => (n >= 9 ? 3 : 2);
 let IV = null;
-function newGame() {
-  const nb = Math.min(9, Math.max(3, S.bkBots || 6)), n = nb + 1;
+function newGame(roster) {
+  const nb = roster ? 0 : Math.min(9, Math.max(3, S.bkBots || 6)), n = roster ? roster.length : nb + 1;
   const used = new Set(), ks = new Set([S.k]);
-  const USED = store.get('bkUsed', {}) || {};
+  const USED = (roster && S.bkOn && S.bkOn.room && S.bkOn.room.used) || store.get('bkUsed', {}) || {};
   const fresh = (key, pool, need) => { let u = USED[key] || []; let av = pool.filter((v) => !u.includes(v)); if (av.length < need) { u = []; av = pool.slice(); } const got = shuffle(av).slice(0, need); USED[key] = u.concat(got); return got; };
   const deck = {}; CAT.forEach((c) => { deck[c] = fresh(c, POOL[c], n); });
-  const pl = [{ id: 0, name: S.name || 'Сен', k: S.k, c: S.c, ph: S.ph, bot: false }];
+  const pl = roster ? roster.map((r, i) => ({ id: i, uid: r.uid, name: r.name, k: r.k, c: r.c, ph: r.ph || '', bot: false })) : [{ id: 0, name: S.name || 'Сен', k: S.k, c: S.c, ph: S.ph, bot: false }];
   shuffle(BOTNAMES).filter((x) => x !== S.name).slice(0, nb).forEach((nm, i) => {
     let k = rnd(STICK.length); for (let t = 0; t < 30 && ks.has(k); t++) k = rnd(STICK.length); ks.add(k);
     pl.push({ id: i + 1, name: nm, k, c: rnd(9), ph: '', bot: true });
   });
-  pl.forEach((p) => { p.cards = {}; CAT.forEach((c) => { p.cards[c] = deck[c].pop(); }); p.open = []; p.out = false; p.actUsed = false; p.known = {}; });
+  pl.forEach((p) => { p.cards = {}; CAT.forEach((c) => { p.cards[c] = deck[c].pop(); }); p.open = []; p.out = false; p.actUsed = false; p.known = {}; p.peeks = {}; });
   const dfn = fresh('defects', BKD.defects.map((d) => d[0]), 1)[0], apn = fresh('apat', BKD.apat.map((a) => a[0]), 1)[0], ap = BKD.apat.find((a) => a[0] === apn), opt = (i) => BKD.bopts[i][1].split(' / ');
   const loc = pick(opt(3));
   S.bk = {
@@ -1668,12 +1668,13 @@ function newGame() {
     gal: null, info: false, sel: null, done: false, ev: [], lastOut: null, flash: null, endChat: [], winners: []
   };
   store.set('bkUsed', USED);
+  if (roster && S.bkOn) bRef(S.bkOn.code).child('used').set(USED).catch(() => {});
 }
 // ---- timers / events
 function at(sec, fn) { const g = B().gno, ph = B().phase + B().round + ':' + B().ti; const run = () => { if (S.bk && S.bk.gno === g && S.bk.pause) return setTimeout(run, 250); if (!S.bk || S.bk.gno !== g || !S.screen.startsWith('bk_')) return; if (B().phase + B().round + ':' + B().ti !== ph) return; fn(); }; setTimeout(run, sec * 1000); }
 function startTimer(T) { const b = B(); b.t = T; b.T = T; }
 function tick() {
-  if (!S.bk || !S.screen.startsWith('bk_') || document.hidden || S.exit) return;
+  if (!S.bk || !S.screen.startsWith('bk_') || (document.hidden && !ON()) || (S.exit && !ON()) || GUEST()) return;
   const b = B(); if (!['turn', 'talk', 'vote', 'def'].includes(b.phase) || b.pause) return;
   b.t = Math.max(0, b.t - 1);
   const e = document.getElementById('bkt'); if (e) e.textContent = fmt(b.t);
@@ -1717,7 +1718,7 @@ function endTurn(auto) {
 }
 function reveal(p, c) {
   const b = B(); if (p.open.includes(c)) return; p.open.push(c); b.done = true;
-  sys((p.id === 0 ? 'Сен аштың' : p.name + ' ашты') + ' · ' + c + ':', short(p.cards[c]));
+  sys((p.id === 0 && !ON() ? 'Сен аштың' : p.name + ' ашты') + ' · ' + c + ':', short(p.cards[c]));
   updTable(); updHand(); showCard(p, c, p.id === 0 ? 'Сен аштың' : p.name + ' ашты');
 }
 // ---- show an opened card big for 4 s, then send it to the owner's stack
@@ -1772,7 +1773,7 @@ function botAct(p) {
 }
 function checkReady() {
   const b = B(); updReady();
-  if (b.phase === 'talk' && aliveB().every((p) => b.ready[p.id])) endTalk();
+  if (b.phase === 'talk' && aliveB().every((p) => b.ready[p.id] || offline(p))) endTalk();
 }
 function endTalk() { const b = B(); if (b.phase !== 'talk') return; if (b.round === 1) return startRound(); startVote(false); }
 function startVote(revote) {
@@ -1782,7 +1783,7 @@ function startVote(revote) {
   aliveB().filter((p) => p.bot).forEach((p) => at(2 + Math.random() * 10, () => { b.votes[p.id] = botVote(p); b.vr[p.id] = true; updVote(); checkVotes(); }));
 }
 function candidates() { const b = B(); return aliveB().filter((p) => !b.tied || b.tied.includes(p.id)); }
-function checkVotes() { const b = B(); if (aliveB().every((p) => b.vr[p.id])) resolveVote(); }
+function checkVotes() { const b = B(); if (aliveB().every((p) => b.vr[p.id] || offline(p))) resolveVote(); }
 function resolveVote() {
   const b = B(); if (b.phase !== 'vote') return;
   const cnt = {}; Object.values(b.votes).forEach((v) => { cnt[v] = (cnt[v] || 0) + 1; });
@@ -1793,13 +1794,14 @@ function resolveVote() {
 }
 function startDef() {
   const b = B(); b.phase = 'def'; startTimer(T_DEF);
-  sys('Тең дауыс: ' + b.tied.map((id) => id === 0 ? 'сен' : PL(id).name).join(', ') + '. 1 минут ақталу, бәрі жаза алады.');
+  sys('Тең дауыс: ' + b.tied.map((id) => id === 0 && !ON() ? 'сен' : PL(id).name).join(', ') + '. 1 минут ақталу, бәрі жаза алады.');
   goScreen('bk_table');
   b.tied.map(PL).filter((p) => p.bot).forEach((p, i) => { at(2 + i * 3 + Math.random() * 2, () => say(p.id, botDefLine(p))); at(14 + i * 4 + Math.random() * 4, () => say(p.id, botTalkLine(p))); });
 }
 function exile(id, n) {
   const b = B(); const p = PL(id); p.out = true; b.lastOut = { id, n }; CAT.forEach((c) => { if (!p.open.includes(c)) p.open.push(c); });
   b.phase = 'exiled'; goScreen('bk_exiled');
+  if (ON()) { const g = b.gno, r = b.round; setTimeout(() => { if (S.bk && S.bk.gno === g && S.bk.round === r && S.bk.phase === 'exiled' && HOSTO()) afterExile(); }, 8000); }
 }
 function afterExile() {
   const b = B(); if (aliveB().length <= b.seats) return endGame();
@@ -1882,7 +1884,7 @@ function galleryHTML(p, w, h, anim) {
   return `<div class="bkgal" style="grid-template-columns:repeat(3,${w}px)">${CAT.map((c, i) => { d += steps[i]; return cardBox(c, p.cards[c], w, h, { fs: w > 100 ? 14 : 13, style: (anim ? `animation:bcin .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:${d}ms;` : '') + (i === 9 ? 'grid-column:2' : '') }); }).join('')}</div>`;
 }
 const gw = () => Math.min(110, Math.floor(((app.clientWidth || 390) - 44 - 16) / 3));
-V.bk_cards = () => { const w = gw(); return `<div class="scr bk" style="gap:12px"><div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:20px">Сенің карталарың</b>${X_BTN}</div><span style="color:${MU};font-size:15px;margin-top:-6px">Мұны тек сен көресің</span><div class="scroll" style="flex:1;min-height:0">${galleryHTML(PL(0), w, Math.round(w * 1.36), true)}</div><button class="btn" data-a="bkready0">Дайынмын</button></div>`; };
+V.bk_cards = () => { const w = gw(); return `<div class="scr bk" style="gap:12px"><div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:20px">Сенің карталарың</b>${X_BTN}</div><span style="color:${MU};font-size:15px;margin-top:-6px">Мұны тек сен көресің</span><div class="scroll" style="flex:1;min-height:0">${galleryHTML(PL(0), w, Math.round(w * 1.36), true)}</div><button class="btn" id="bkr0" data-a="bkready0">${rdy0Txt()}</button></div>`; };
 // table
 const CW = 56, CH = 66, PT = 12;
 function stackH(n, ns) { if (!n) return 0; return Math.min(n - 1, ns) * PT + CH; }
@@ -1992,7 +1994,7 @@ function voteTiles() {
 }
 V.bk_exiled = () => { const b = B(), p = PL(b.lastOut.id), w = gw();
   return `<div class="scr bk" style="gap:12px"><div class="bkstripe"></div><div style="display:flex;align-items:center;gap:14px;padding-top:12px">${avHTML(p, 56, true)}<span style="flex:1;display:flex;flex-direction:column;gap:3px"><b style="font-size:24px">${p.id === 0 ? 'Сен' : esc(p.name)}</b><span style="color:${Y};font-weight:400;font-size:14px">Шығарылды · ${b.lastOut.n} дауыс</span></span>${X_BTN}</div>
-<span style="color:${MU};font-size:14px">${p.id === 0 ? 'Сенің' : 'Оның'} барлық карталары ашылды</span><div class="scroll" style="flex:1;min-height:0">${galleryHTML(p, w, Math.round(w * 1.2), false)}</div><button class="btn" data-a="bknext">Әрі қарай</button></div>`; };
+<span style="color:${MU};font-size:14px">${p.id === 0 ? 'Сенің' : 'Оның'} барлық карталары ашылды</span><div class="scroll" style="flex:1;min-height:0">${galleryHTML(p, w, Math.round(w * 1.2), false)}</div>${GUEST() ? '<div class="specbar">Келесі раунд басталады…</div>' : '<button class="btn" data-a="bknext">Әрі қарай</button>'}</div>`; };
 V.bk_end = () => { const b = B(), win = b.winners.map(PL);
   return `<div class="scr bk" style="gap:16px"><div class="bkstripe"></div><div style="display:flex;justify-content:flex-end;padding-top:12px">${X_BTN}</div><div style="display:flex;flex-direction:column;gap:8px"><span class="bkk">ОЙЫН БІТТІ</span><span style="font-size:40px;font-weight:200;letter-spacing:-0.03em;line-height:1.05">Бункерге кірді</span></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap">${win.map((p) => `<div class="sq bkwin">${avHTML(p, 64)}<b>${p.id === 0 ? 'Сен' : esc(p.name)}</b><span>${esc(short(p.cards['Мамандық']))}</span></div>`).join('')}</div>
@@ -2068,16 +2070,26 @@ function actOv() {
 ${AS.res ? `<button class="btn" data-a="bkacx">Жабу</button>` : `<button class="btn" data-a="bkacgo" style="background:${ok ? Y : SF};color:${ok ? '#000' : MU}" ${ok ? '' : 'disabled'}>Қолдану</button><button class="btn" data-a="bkacx" style="background:${SF};color:#fff">Бас тарту</button>`}</div>`);
 }
 function pickPl(list) { if (!list.length) return `<span style="color:${MU}">Қолайлы ойыншы жоқ.</span>`; return `<span class="bkl">Кімге?</span><div class="bkgal" style="grid-template-columns:repeat(3,1fr)">${list.map((p) => `<button data-keep="1" data-a="bkat" data-v="${p.id}" class="sq bkpk${AS.t === p.id ? ' on' : ''}"><svg class="bkring" aria-hidden="true"><path/></svg>${avHTML(p, 36)}<span>${esc(p.name)}</span></button>`).join('')}</div>`; }
-function applyAct() {
-  const me0 = PL(0), b = B(), name = me0.cards['Әрекет картасы'], k = ACTK[name] || ['peek'];
+function applyActFor(pid, tid, cat) {
+  const me0 = PL(pid), b = B(); if (!me0 || me0.actUsed || me0.out) return; if (!(b.phase === 'talk' || (b.phase === 'turn' && b.speaker === pid))) return;
+  const name = me0.cards['Әрекет картасы'], k = ACTK[name] || ['peek'], loc = pid === 0 && !ON(), p = tid != null ? PL(tid) : null;
+  const T = (you, they) => (loc ? 'Сен ' + you : me0.name + ' ' + they);
   const done = (txt, bold) => { me0.actUsed = true; if (!me0.open.includes('Әрекет картасы')) me0.open.push('Әрекет картасы'); sys(txt, bold); updTable(); updHand(); };
-  if (k[0] === 'swap') { const p = PL(AS.t); const a = me0.cards[k[1]]; me0.cards[k[1]] = p.cards[k[1]]; p.cards[k[1]] = a; done(`Сен ${p.name}-мен ${k[1].toLowerCase()} карталарыңды ауыстырдың`); }
-  else if (k[0] === 'reveal') { const p = PL(AS.t); if (!p.open.includes(AS.c)) p.open.push(AS.c); done(`Сен ${p.name}-ның картасын аштың · ${AS.c}:`, short(p.cards[AS.c])); showCard(p, AS.c, 'Сен ' + p.name + '-ның картасын аштың'); }
-  else if (k[0] === 'peek') { const p = PL(AS.t); p.known[AS.c] = p.cards[AS.c]; AS.res = [p.name + ' · ' + AS.c + ' · тек сен көресің', p.cards[AS.c]]; me0.actUsed = true; if (!me0.open.includes('Әрекет картасы')) me0.open.push('Әрекет картасы'); sys('Сен жасырын қарау картасын қолдандың'); updTable(); updHand(); return actOv(); }
-  else if (k[0] === 'new') { const used = new Set(b.pl.map((p) => p.cards[k[1]])); const v = shuffle(POOL[k[1]]).find((x) => !used.has(x)) || me0.cards[k[1]]; me0.cards[k[1]] = v; done(`Сенің ${k[1].toLowerCase()} картаң жаңасына ауысты`, me0.open.includes(k[1]) ? short(v) : ''); }
-  else if (k[0] === 'nophobia') { me0.cards['Фобия'] = 'Фобиясы жоқ'; done('Сен фобияңнан құтылдың'); }
-  else if (k[0] === 'shuffle') { const ps = aliveB().filter((p) => p.open.includes(k[1])); const vals = shuffle(ps.map((p) => p.cards[k[1]])); ps.forEach((p, i) => { p.cards[k[1]] = vals[i]; }); done(`Ашылған ${k[1].toLowerCase()} карталары араласты`); }
-  AS = null; closeOv();
+  const okT = p && p.id !== pid && !p.out;
+  if (k[0] === 'swap') { if (!okT || (k[2] && !(p.open.includes(k[1]) && me0.open.includes(k[1])))) return; const a = me0.cards[k[1]]; me0.cards[k[1]] = p.cards[k[1]]; p.cards[k[1]] = a; done(T(`${p.name}-мен ${k[1].toLowerCase()} карталарыңды ауыстырдың`, `${p.name}-мен ${k[1].toLowerCase()} карталарын ауыстырды`)); }
+  else if (k[0] === 'reveal') { if (!okT || !cat || p.open.includes(cat) || !CAT.slice(0, 9).includes(cat)) return; p.open.push(cat); done(T(`${p.name}-ның картасын аштың · ${cat}:`, `${p.name}-ның картасын ашты · ${cat}:`), short(p.cards[cat])); showCard(p, cat, loc ? 'Сен ' + p.name + '-ның картасын аштың' : me0.name + ' ' + p.name + '-ның картасын ашты'); }
+  else if (k[0] === 'peek') { if (!okT || !cat || p.open.includes(cat)) return; me0.actUsed = true; if (!me0.open.includes('Әрекет картасы')) me0.open.push('Әрекет картасы');
+    const res = [p.name + ' · ' + cat + ' · тек сен көресің', p.cards[cat]];
+    if (pid === 0) { p.known[cat] = p.cards[cat]; if (AS) AS.res = res; } else { me0.peeks = me0.peeks || {}; me0.peeks[p.id] = Object.assign(me0.peeks[p.id] || {}, { [cat]: p.cards[cat] }); me0.peek = { seq: Date.now(), who: res[0], val: res[1] }; }
+    sys(loc ? 'Сен жасырын қарау картасын қолдандың' : me0.name + ' жасырын қарау картасын қолданды'); updTable(); updHand(); return 'peek'; }
+  else if (k[0] === 'new') { const used = new Set(b.pl.map((x) => x.cards[k[1]])); const v = shuffle(POOL[k[1]]).find((x) => !used.has(x)) || me0.cards[k[1]]; me0.cards[k[1]] = v; done(T(`${k[1].toLowerCase()} картаң жаңасына ауысты`, `${k[1].toLowerCase()} картасын жаңасына ауыстырды`), me0.open.includes(k[1]) ? short(v) : ''); }
+  else if (k[0] === 'nophobia') { me0.cards['Фобия'] = 'Фобиясы жоқ'; done(T('фобияңнан құтылдың', 'фобиясынан құтылды')); }
+  else if (k[0] === 'shuffle') { const ps = aliveB().filter((x) => x.open.includes(k[1])); const vals = shuffle(ps.map((x) => x.cards[k[1]])); ps.forEach((x, i) => { x.cards[k[1]] = vals[i]; }); done(`Ашылған ${k[1].toLowerCase()} карталары араласты`); }
+  return 'ok';
+}
+function applyAct() {
+  if (GUEST()) { const k = ACTK[PL(0).cards['Әрекет картасы']] || ['peek']; bkSend('act', [AS.t != null ? mapBack(AS.t) : null, AS.c]); if (k[0] === 'peek') { AS.res = ['Күтеміз…', '…']; return actOv(); } AS = null; return closeOv(); }
+  const r = applyActFor(0, AS.t, AS.c); if (r === 'peek') return actOv(); AS = null; closeOv();
 }
 // ---- hand: fling up
 let HD = null;
@@ -2101,7 +2113,7 @@ function bindHand() {
       const tg = document.getElementById('bkcenter').getBoundingClientRect(), hr = h.getBoundingClientRect(), cw = el.offsetWidth, ch = el.offsetHeight, s0 = 0.5;
       const bx = hr.left + el.offsetLeft + cw / 2, by = hr.top + el.offsetTop + ch, tx = tg.left + tg.width / 2, ty = tg.top + tg.height / 2;
       el.style.zIndex = 80; el.style.transition = 'transform .5s cubic-bezier(.2,.7,.3,1), opacity .18s .42s'; el.style.transform = `translate(${Math.round(tx - bx)}px,${Math.round(ty + ch * s0 / 2 - by)}px) rotate(-8deg) scale(${s0})`; el.style.opacity = '0';
-      SND.tap(); setTimeout(() => reveal(PL(0), c), 600); return;
+      SND.tap(); setTimeout(() => (GUEST() ? bkSend('reveal', [c]) : reveal(PL(0), c)), 600); return;
     }
     back();
   };
@@ -2118,12 +2130,15 @@ function bindTyping() {
 }
 function sendMine() {
   const i = document.getElementById('bkci'); if (!i) return; const t = i.value.trim(); if (!t || !canWrite()) return; i.value = ''; i.style.height = '';
+  if (ON()) return bkSend('say', [t]);
   say(0, t);
   const b = B(); if (chance(0.55)) { const bots = aliveB().filter((p) => p.bot && (b.phase !== 'turn')); if (bots.length) { const p = pick(bots); at(2 + Math.random() * 3, () => say(p.id, chance(0.5) ? pick(REPLY) : botTalkLine(p))); } }
 }
 // ---- actions
 const _act = act;
 act = function (a, v) {
+  if (a === 'quit' && S.bkOn) { S.exit = false; return bkLeave(); }
+  if (a === 'bksoon') { S.bkErr = ''; S.screen = 'bk_lobby'; return render(); }
   if (!a.startsWith('bk')) return _act(a, v);
   SND.tap(); const b = S.bk;
   switch (a) {
@@ -2132,19 +2147,27 @@ act = function (a, v) {
     case 'bkrules': S.screen = 'bk_rules'; return render();
     case 'bkbots': S.bkBots = Math.min(9, Math.max(3, (S.bkBots || 6) + Number(v))); store.set('bkBots', S.bkBots); return render();
     case 'bkgo': newGame(); keepAwake(true); S.screen = 'bk_apat'; return render();
-    case 'bkagain': newGame(); keepAwake(true); S.screen = 'bk_apat'; return render();
-    case 'bkready0': if (!store.get('bktips', false)) { b.phase = 'intro'; S.screen = 'bk_table'; render(); return tipsOv(0); } return startRound();
+    case 'bkagain': if (ON()) return bkSend('again'); newGame(); keepAwake(true); S.screen = 'bk_apat'; return render();
+    case 'bkmk': return bkMake();
+    case 'bkjoin': { const i = document.getElementById('bkcode'); const c = ((i && i.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 4) { S.bkErr = 'Кодты 4 таңбамен жаз'; return render(); } S.bkCode = c; S.bkBusy = 'join'; S.bkErr = ''; render(); return joinRoom(c).finally(() => { S.bkBusy = null; }); }
+    case 'bkleave': return bkLeave();
+    case 'bkshare': return bkShare();
+    case 'bkrdy': { const O = S.bkOn; if (!O || !O.room) return; const me = O.room.players[S.uid]; return bRef(O.code).child('players/' + S.uid + '/rd').set(!(me && me.rd)); }
+    case 'bkstartO': return bkStart();
+    case 'bkrsend': { const i = document.getElementById('bkrci'); const t = i && i.value.trim(); if (!t) return; i.value = ''; return bkSend('rchat', [t]); }
+    case 'bkready0': if (ON()) { if (HOSTO()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; bkIntroCheck(); } else bkSend('rdy0'); { const r = document.getElementById('bkr0'); if (r) { if (GUEST()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; } r.innerHTML = rdy0Txt(); } } return; }
+      if (!store.get('bktips', false)) { b.phase = 'intro'; S.screen = 'bk_table'; render(); return tipsOv(0); } return startRound();
     case 'bktip': if (Number(v) < 3) return tipsOv(Number(v)); store.set('bktips', true); closeOv(); return startRound();
-    case 'bkfin': if (b.phase === 'turn' && b.speaker === 0) return endTurn(); return;
+    case 'bkfin': if (b.phase === 'turn' && b.speaker === 0) return GUEST() ? bkSend('fin') : endTurn(); return;
     case 'bkinfo': return infoOv();
     case 'bkgal': if (Date.now() - HOLDSUP < 350) return; return galOv(Number(v));
     case 'bksend': return sendMine();
-    case 'bkrd': if (b.phase !== 'talk' || PL(0).out) return; b.ready[0] = !b.ready[0]; if (!b.ready[0]) delete b.ready[0]; updTm(); return checkReady();
-    case 'bkvote': if (b.vr[0] || PL(0).out) return; b.votes[0] = Number(v); return updVote();
-    case 'bkvr': if (b.votes[0] == null) return; b.vr[0] = true; updVote(); return checkVotes();
-    case 'bknext': return afterExile();
+    case 'bkrd': if (b.phase !== 'talk' || PL(0).out) return; if (GUEST()) { bkSend('ready'); b.ready[0] = !b.ready[0]; if (!b.ready[0]) delete b.ready[0]; return updTm(); } b.ready[0] = !b.ready[0]; if (!b.ready[0]) delete b.ready[0]; updTm(); return checkReady();
+    case 'bkvote': if (b.vr[0] || PL(0).out) return; b.votes[0] = Number(v); if (GUEST()) bkSend('vote', [mapBack(Number(v))]); return updVote();
+    case 'bkvr': if (b.votes[0] == null) return; b.vr[0] = true; updVote(); if (GUEST()) return bkSend('vr'); return checkVotes();
+    case 'bknext': if (GUEST()) return; return afterExile();
     case 'bkec': b.ec = Number(v); return render();
-    case 'bkesend': { const i = document.getElementById('bkec'); const t = i && i.value.trim(); if (!t) return; i.value = ''; b.endChat.push({ id: 0, text: t }); updEndChat(); if (chance(0.6)) { const p = pick(b.pl.filter((x) => x.bot)); setTimeout(() => { b.endChat.push({ id: p.id, text: pick(REPLY) }); updEndChat(); }, 1800 + rnd(2500)); } return i.focus(); }
+    case 'bkesend': { const i = document.getElementById('bkec'); const t = i && i.value.trim(); if (!t) return; i.value = ''; if (ON()) { bkSend('esay', [t]); return i.focus(); } b.endChat.push({ id: 0, text: t }); updEndChat(); if (chance(0.6)) { const p = pick(b.pl.filter((x) => x.bot)); setTimeout(() => { b.endChat.push({ id: p.id, text: pick(REPLY) }); updEndChat(); }, 1800 + rnd(2500)); } return i.focus(); }
     case 'bkact': AS = null; return actOv();
     case 'bkat': AS.t = Number(v); AS.c = null; return actOv();
     case 'bkac': AS.c = v; return actOv();
@@ -2170,17 +2193,229 @@ render = function () {
   fitTable(); bindHand(); bindTyping();
 };
 window.addEventListener('resize', () => { if (S.screen === 'bk_table') fitTable(); });
-app.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey) return; if (e.target.id === 'bkci') { e.preventDefault(); sendMine(); } if (e.target.id === 'bkec') { e.preventDefault(); act('bkesend'); } });
+app.addEventListener('keydown', (e) => { if (e.key !== 'Enter' || e.shiftKey) return; if (e.target.id === 'bkci') { e.preventDefault(); sendMine(); } if (e.target.id === 'bkec') { e.preventDefault(); act('bkesend'); } if (e.target.id === 'bkrci') { e.preventDefault(); act('bkrsend'); } if (e.target.id === 'bkcode') { e.preventDefault(); act('bkjoin'); } });
 S.bkBots = store.get('bkBots', 6);
-const bkGame = () => S.screen.startsWith('bk_') && !['bk_start', 'bk_rules'].includes(S.screen);
+const bkGame = () => S.screen.startsWith('bk_') && !['bk_start', 'bk_rules', 'bk_lobby', 'bk_room'].includes(S.screen);
 const guard = () => { try { if (!history.state || !history.state.bk) history.pushState({ g: 1, bk: 1 }, ''); } catch (e) {} };
 window.addEventListener('popstate', () => {
   if (!S.screen || !S.screen.startsWith('bk_')) return;
   if (bkGame()) { if (S.bk && ['end'].includes(S.bk.phase) && ['bk_endchat', 'bk_endcards', 'bk_end'].includes(S.screen)) { S.screen = 'home'; keepAwake(false); return render(); } S.exit = true; render(); guard(); return; }
+  if (S.screen === 'bk_room') return bkLeave();
   S.screen = S.screen === 'bk_rules' ? 'bk_start' : 'home'; render(); if (S.screen !== 'home') guard();
 });
 setInterval(tick, 1000);
-window.__bk = { botAct, ACTK, B: () => S.bk, newGame, startRound, nextTurn, endTurn, startTalk, startVote, resolveVote, reveal, PL, score };
+// ================= Bunker online (host runs the game, guests send actions) =================
+const ON = () => !!(S.bkOn && S.bkOn.code);
+const GUEST = () => ON() && !S.bkOn.host;
+const HOSTO = () => ON() && S.bkOn.host;
+const bRef = (c) => FB.db.ref('rooms/' + c + '/pub'), bRoot = (c) => FB.db.ref('rooms/' + c);
+const bMe = () => ({ name: S.name.trim() || 'Ойыншы', k: S.k, c: S.c, ph: S.ph || '', at: Date.now(), on: true, rd: false });
+const offline = (p) => { const r = S.bkOn && S.bkOn.room; if (!ON() || !p || !p.uid || !r) return false; const x = (r.players || {})[p.uid]; return !x || x.on === false; };
+// ---- id swap: makes the local player id 0 on every phone
+function swapIds(o, a) {
+  if (!a) return o; const f = (x) => (x === a ? 0 : x === 0 ? a : x), fk = (m) => { if (!m) return m; const r = {}; Object.keys(m).forEach((k) => { r[f(Number(k))] = m[k]; }); return r; };
+  o.pl.forEach((p) => { p.id = f(p.id); }); o.pl.sort((x, y) => x.id - y.id);
+  (o.chat || []).forEach((m) => { if (m.id != null) m.id = f(m.id); }); (o.endChat || []).forEach((m) => { if (m.id != null) m.id = f(m.id); });
+  o.ready = fk(o.ready); o.vr = fk(o.vr); o.rdy0 = fk(o.rdy0); const v = {}; Object.keys(o.votes || {}).forEach((k) => { v[f(Number(k))] = f(o.votes[k]); }); o.votes = v;
+  if (o.tied) o.tied = o.tied.map(f); if (o.order) o.order = o.order.map(f); if (o.speaker != null) o.speaker = f(o.speaker);
+  if (o.lastOut) o.lastOut.id = f(o.lastOut.id); if (o.winners) o.winners = o.winners.map(f); if (o.flash) o.flash.id = f(o.flash.id);
+  return o;
+}
+// ---- lobby / room
+async function bkMake() {
+  S.bkBusy = 'mk'; S.bkErr = ''; render();
+  try {
+    await fb(); const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let code = '';
+    for (let t = 0; t < 8; t++) { code = Array.from({ length: 4 }, () => A[rnd(A.length)]).join(''); if (!(await bRef(code).child('host').get()).exists()) break; }
+    await bRef(code).set({ kind: 'bunker', host: S.uid, state: 'lobby', created: Date.now(), players: { [S.uid]: bMe() }, used: store.get('bkUsed', {}) || {} });
+    bkWatch(code, true); S.bkBusy = null; S.screen = 'bk_room'; render();
+  } catch (e) { S.bkBusy = null; S.bkErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('bkMake', e && e.message); render(); }
+}
+async function bkJoin(code, v) {
+  try {
+    await fb(); if (!v) v = (await bRef(code).get()).val();
+    if (!v || !v.players) { S.bkErr = 'Мұндай бөлме табылмады'; S.screen = 'bk_lobby'; return render(); }
+    if (!v.players[S.uid]) {
+      if (v.state !== 'lobby') { S.bkErr = 'Бұл бөлмеде ойын басталып кеткен'; S.screen = 'bk_lobby'; return render(); }
+      if (Object.keys(v.players).length >= 10) { S.bkErr = 'Бөлме толы (10 ойыншы)'; S.screen = 'bk_lobby'; return render(); }
+      const me = bMe(), used = Object.entries(v.players).map(([, p]) => p.name); let nm0 = me.name, i = 2; while (used.includes(nm0)) nm0 = me.name + ' ' + i++; me.name = nm0;
+      await bRef(code).child('players/' + S.uid).set(me);
+    }
+    bkWatch(code, v.host === S.uid); S.bkBusy = null; S.bkErr = '';
+    if (v.state !== 'game') { S.screen = 'bk_room'; render(); }
+  } catch (e) { S.bkBusy = null; S.bkErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('bkJoin', e && e.message); S.screen = 'bk_lobby'; render(); }
+}
+function bkPresence() {
+  const O = S.bkOn; if (!O || !FB) return; const pr = bRef(O.code).child('players/' + S.uid), g = O.room && O.room.state === 'game';
+  pr.onDisconnect().cancel(); if (g) { pr.child('on').onDisconnect().set(false); if (O.room.players[S.uid] && O.room.players[S.uid].on === false) pr.child('on').set(true); } else pr.onDisconnect().remove();
+  O.presG = g;
+}
+function bkWatch(code, host) {
+  bkUnwatch(); store.set('bkLastRoom', code);
+  const O = S.bkOn = { code, host: !!host, room: null, lastPub: '', lastEng: '', lastPriv: {}, prevOpen: null, gno: 0 };
+  const ref = bRef(code), cb = ref.on('value', (sn) => {
+    const v = sn.val(); if (S.bkOn !== O) return;
+    if (!v || !v.players || !v.players[S.uid]) { const was = S.screen; bkUnwatch(); store.set('bkLastRoom', null); S.bk = null; if (was.startsWith('bk_')) { toast(v ? 'Сен бөлмеден шықтың' : 'Бөлме жабылды'); S.screen = 'bk_lobby'; render(); } return; }
+    const prevState = O.room && O.room.state; O.room = v;
+    if (prevState !== v.state || !!O.presG !== (v.state === 'game')) bkPresence();
+    if (v.state !== 'game' && v.host && !v.players[v.host]) { const first = Object.keys(v.players).sort()[0]; if (first === S.uid) ref.child('host').set(S.uid); }
+    const nowHost = v.host === S.uid;
+    if (nowHost && !O.host) { if (v.state === 'game') return bkTakeOver(); O.host = true; bkActs(); }
+    if (!nowHost && O.host) { O.host = false; if (O.actsOff) O.actsOff(); O.actsOff = null; }
+    if (v.state === 'lobby') { if (['bk_table', 'bk_vote', 'bk_exiled', 'bk_apat', 'bk_cards', 'bk_end', 'bk_endcards', 'bk_endchat'].includes(S.screen)) { S.bk = null; closeOv(); S.screen = 'bk_room'; keepAwake(false); render(); return; } if (S.screen === 'bk_room') return render(); return; }
+    if (v.state === 'game' && !O.host && v.game && v.game.s) bkApply(v.game.s);
+    if (O.host) bkOffCheck();
+  });
+  O.off = () => ref.off('value', cb);
+  if (O.host) bkActs();
+  const pref = bRoot(code).child('priv/' + S.uid), pcb = pref.on('value', (sn) => { if (S.bkOn !== O) return; try { O.priv = sn.val() ? JSON.parse(sn.val()) : null; } catch (e) {} if (!O.host && O.room && O.room.game) bkApply(O.room.game.s, true); }, () => {});
+  O.poff = () => pref.off('value', pcb);
+}
+function bkUnwatch() { const O = S.bkOn; if (!O) return; if (O.off) O.off(); if (O.poff) O.poff(); if (O.actsOff) O.actsOff(); S.bkOn = null; }
+async function bkLeave() {
+  const O = S.bkOn; if (!O) return; const code = O.code, wasHost = O.host; bkUnwatch(); store.set('bkLastRoom', null); S.bk = null; S.exit = false; keepAwake(false); closeOv();
+  S.screen = 'bk_lobby'; render();
+  try { const ref = bRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await bRoot(code).remove(); else if (wasHost) { const on = Object.keys(v.players).filter((u) => v.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v.players).sort()[0]); } } catch (e) {}
+}
+async function bkShare() {
+  const code = S.bkOn && S.bkOn.code; if (!code) return; const url = location.origin + location.pathname + '?room=' + code, text = 'oina — Бункер ойнайық! Бөлме коды: ' + code;
+  try { if (navigator.share) return await navigator.share({ title: 'oina', text, url }); } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Сілтеме көшірілді'); } catch (e) { toast(url); }
+}
+function bkSend(a, args) { const O = S.bkOn; if (!O) return; if (O.host) return bkDo(S.uid, a, args); bRoot(O.code).child('acts').push({ uid: S.uid, a, p: JSON.stringify(args || []) }); }
+function bkActs() {
+  const O = S.bkOn; if (!O || O.actsOff) return; const ref = bRoot(O.code).child('acts'); ref.remove().catch(() => {});
+  const cb = ref.on('child_added', (sn) => { const x = sn.val(); sn.ref.remove().catch(() => {}); if (!x || !S.bkOn || !S.bkOn.host) return; let args = []; try { args = JSON.parse(x.p) || []; } catch (e) {} try { bkDo(x.uid, x.a, args); } catch (e) { logErr('bkact ' + x.a, e && e.stack); } }, () => {});
+  O.actsOff = () => ref.off('child_added', cb);
+}
+// ---- host: what remote players may do
+function bkDo(uid, a, args) {
+  const O = S.bkOn, r = O.room || {};
+  if (a === 'rchat') { const t = String(args[0] || '').slice(0, 200); if (!t) return; const pl = (r.players || {})[uid]; const ch = (r.rchat || []).concat([{ uid, name: pl ? pl.name : '', text: t }]).slice(-60); return bRef(O.code).child('rchat').set(ch); }
+  if (a === 'again') return bkBackToRoom();
+  const b = S.bk; if (!b) return; const p = b.pl.find((x) => x.uid === uid); if (!p) return;
+  switch (a) {
+    case 'say': { const t = String(args[0] || '').slice(0, 200); if (!t) return; const can = p.out ? ['turn', 'talk', 'def'].includes(b.phase) : b.phase === 'turn' ? b.speaker === p.id : ['talk', 'def'].includes(b.phase); if (can) say(p.id, t); return; }
+    case 'reveal': { const c = args[0]; if (b.phase !== 'turn' || b.speaker !== p.id || b.done || p.out || !CAT.slice(0, 9).includes(c)) return; if (b.round === 1 && c !== 'Мамандық') return; return reveal(p, c); }
+    case 'fin': if (b.phase === 'turn' && b.speaker === p.id) endTurn(); return;
+    case 'ready': if (b.phase !== 'talk' || p.out) return; if (b.ready[p.id]) delete b.ready[p.id]; else b.ready[p.id] = true; updTm(); return checkReady();
+    case 'vote': { const t = Number(args[0]); if (b.phase !== 'vote' || p.out || b.vr[p.id] || t === p.id || !candidates().some((x) => x.id === t)) return; b.votes[p.id] = t; return updVote(); }
+    case 'vr': if (b.phase !== 'vote' || p.out || b.votes[p.id] == null) return; b.vr[p.id] = true; updVote(); return checkVotes();
+    case 'rdy0': if (b.phase !== 'intro') return; b.rdy0 = b.rdy0 || {}; b.rdy0[p.id] = true; return bkIntroCheck();
+    case 'act': return applyActFor(p.id, Number(args[0]), args[1] || null);
+    case 'esay': { const t = String(args[0] || '').slice(0, 200); if (!t) return; b.endChat.push({ id: p.id, text: t }); return updEndChat(); }
+  }
+}
+function bkIntroCheck() { const b = S.bk; if (!b || b.phase !== 'intro') return; b.rdy0 = b.rdy0 || {}; if (b.pl.every((p) => b.rdy0[p.id] || offline(p))) { b.phase = 'pre'; startRound(); } }
+function bkOffCheck() { const b = S.bk; if (!b) return; if (b.phase === 'intro') bkIntroCheck(); if (b.phase === 'talk') checkReady(); if (b.phase === 'vote') checkVotes(); }
+async function bkStart() {
+  const O = S.bkOn, r = O.room || {}, ids = Object.keys(r.players || {}); if (!O.host || ids.length < 4) return;
+  const roster = [S.uid].concat(ids.filter((u) => u !== S.uid)).map((u) => Object.assign({ uid: u }, r.players[u]));
+  bkActs(); newGame(roster); S.bk.rdy0 = {}; O.lastPub = ''; O.lastEng = ''; O.lastPriv = {};
+  await bRef(O.code).update({ state: 'game', game: null, rchat: null, hb: firebase.database.ServerValue.TIMESTAMP });
+  Object.keys(r.players).forEach((u) => bRef(O.code).child('players/' + u + '/rd').set(false));
+  keepAwake(true); S.screen = 'bk_apat'; render();
+  setTimeout(() => { const b = S.bk; if (b && b.phase === 'intro' && b.gno === S.bk.gno) { b.phase = 'pre'; startRound(); } }, 75000);
+}
+async function bkBackToRoom() {
+  const O = S.bkOn; if (!O || !O.host) return; S.bk = null; closeOv();
+  try { await bRef(O.code).update({ state: 'lobby', game: null }); await bRoot(O.code).child('priv').remove(); await bRoot(O.code).child('eng').remove(); } catch (e) {}
+  S.screen = 'bk_room'; keepAwake(false); render();
+}
+// ---- host publishes the game
+function pubView() {
+  const b = S.bk, all = b.phase === 'end';
+  return { gno: b.gno, n: b.n, seats: b.seats, apat: b.apat, bunker: b.bunker, round: b.round, phase: b.phase, order: b.order, ti: b.ti, speaker: b.speaker, t: b.t, T: b.T, pause: !!b.pause,
+    chat: b.chat.slice(-120), ready: b.ready, votes: b.votes, vr: b.vr, tied: b.tied, revote: b.revote, lastOut: b.lastOut, winners: b.winners, endChat: b.endChat, done: b.done, rdy0: b.rdy0 || {},
+    pl: b.pl.map((p) => ({ id: p.id, uid: p.uid, name: p.name, k: p.k, c: p.c, ph: p.ph || '', bot: false, out: p.out, open: p.open.slice(), actUsed: p.actUsed,
+      cards: all || p.out ? Object.assign({}, p.cards) : Object.fromEntries(p.open.map((c) => [c, p.cards[c]])), known: {} })) };
+}
+setInterval(() => {
+  const O = S.bkOn; if (!HOSTO() || !S.bk || !FB || (O.room && O.room.host !== S.uid) || O.room.state !== 'game') return;
+  let s = ''; try { s = JSON.stringify(pubView()); } catch (e) { return; }
+  if (s !== O.lastPub) { O.lastPub = s; bRef(O.code).child('game').set({ s, at: Date.now() }).catch(() => {}); }
+  const e = JSON.stringify({ bk: S.bk, used: store.get('bkUsed', {}) }); if (e !== O.lastEng) { O.lastEng = e; bRoot(O.code).child('eng').set(e).catch(() => {}); }
+  S.bk.pl.forEach((p) => { if (!p.uid || p.uid === S.uid) return; const ps = JSON.stringify({ gno: S.bk.gno, id: p.id, cards: p.cards, peeks: p.peeks || {}, peek: p.peek || null }); if (ps !== O.lastPriv[p.uid]) { O.lastPriv[p.uid] = ps; bRoot(O.code).child('priv/' + p.uid).set(ps).catch(() => {}); } });
+  if (Date.now() - (O.hb || 0) > 4000) { O.hb = Date.now(); bRef(O.code).child('hb').set(firebase.database.ServerValue.TIMESTAMP).catch(() => {}); }
+}, 400);
+// ---- guest applies the host's view
+function bkApply(str, fromPriv) {
+  const O = S.bkOn; if (!O || !str) return; let o; try { o = JSON.parse(str); } catch (e) { return; }
+  const mine = o.pl.find((p) => p.uid === S.uid); if (!mine) return; const myId = mine.id, pv = O.priv && O.priv.gno === o.gno ? O.priv : null;
+  o.pl.forEach((p) => { p.known = {}; });
+  if (pv) { mine.cards = Object.assign({}, pv.cards); Object.keys(pv.peeks || {}).forEach((pid) => { const x = o.pl.find((p) => String(p.id) === pid); if (x) x.known = pv.peeks[pid]; }); }
+  O.myId = myId;
+  swapIds(o, myId);
+  const prev = S.bk && S.bk.gno === o.gno ? S.bk : null, keep = prev ? { gal: prev.gal, info: prev.info, sel: prev.sel, ec: prev.ec } : { gal: null, info: false, sel: null, ec: null };
+  const prevOpen = prev ? Object.fromEntries(prev.pl.map((p) => [p.uid, p.open.slice()])) : null;
+  const oldPhase = prev && prev.phase, oldKey = prev && [prev.phase, prev.round, prev.speaker, prev.revote].join('|');
+  S.bk = Object.assign({ ev: [], flash: null }, o, keep); const b = S.bk;
+  if (pv && pv.peek && pv.peek.seq !== O.peekSeq) { O.peekSeq = pv.peek.seq; if (AS) { AS.res = [pv.peek.who, pv.peek.val]; actOv(); } else toast(pv.peek.who + ': ' + pv.peek.val); }
+  const want = b.phase === 'intro' || b.phase === 'pre' ? (['bk_apat', 'bk_cards'].includes(S.screen) ? S.screen : 'bk_apat') : b.phase === 'vote' ? 'bk_vote' : b.phase === 'exiled' ? 'bk_exiled' : b.phase === 'end' ? (['bk_end', 'bk_endcards', 'bk_endchat'].includes(S.screen) ? S.screen : 'bk_end') : 'bk_table';
+  const key = [b.phase, b.round, b.speaker, b.revote].join('|');
+  if (S.screen !== want || key !== oldKey) { if (S.screen !== want || ['bk_table', 'bk_vote'].includes(want)) { S.screen = want; S.exit = S.exit && true; render(); } }
+  else { updTable(); updChat(); updTm(); updVote(); updEndChat(); updHand(); if (S.screen === 'bk_cards') { const r = document.getElementById('bkr0'); if (r) r.innerHTML = rdy0Txt(); } }
+  if (prevOpen && !fromPriv) b.pl.forEach((p) => { const was = prevOpen[p.uid] || []; p.open.filter((c) => !was.includes(c) && c !== 'Әрекет картасы').forEach((c) => { if (b.phase !== 'exiled' && b.phase !== 'end') showCard(p, c, p.id === 0 ? 'Сен аштың' : p.name + ' ашты'); }); });
+  if (!oldPhase && b.phase !== 'end') keepAwake(true);
+}
+const rdy0Txt = () => { const b = S.bk; if (!ON() || !b) return 'Дайынмын'; const r = b.rdy0 || {}, n = b.pl.filter((p) => r[p.id]).length; return r[0] ? 'Күтеміз · ' + n + '/' + b.pl.length : 'Дайынмын'; };
+// ---- host gone: next player continues the game
+setInterval(() => {
+  const O = S.bkOn; if (!ON() || O.host || !O.room || O.room.state !== 'game' || O.taking) return;
+  const v = O.room, h = v.host, ph = v.players || {}, gone = !h || !ph[h] || ph[h].on === false || (v.hb && srvNow() - v.hb > 12000);
+  if (!gone) return; const succ = Object.keys(ph).filter((u) => u !== h && ph[u].on !== false).sort()[0];
+  if (succ === S.uid) { O.taking = true; bRef(O.code).child('host').set(S.uid).catch(() => { O.taking = false; }); }
+}, 2000);
+async function bkTakeOver() {
+  const O = S.bkOn; O.taking = true;
+  try {
+    const e = (await bRoot(O.code).child('eng').get()).val(); if (!e) { O.taking = false; return; }
+    const st = JSON.parse(e), bk = st.bk, me = bk.pl.find((p) => p.uid === S.uid); if (!me) { O.taking = false; return; }
+    const a = me.id; bk.pl.forEach((p) => { p.known = {}; }); Object.keys(me.peeks || {}).forEach((pid) => { const x = bk.pl.find((p) => String(p.id) === pid); if (x) x.known = me.peeks[pid]; });
+    swapIds(bk, a); if (st.used) store.set('bkUsed', st.used);
+    S.bk = Object.assign(bk, { gal: null, info: false, sel: null, pause: false }); O.host = true; O.taking = false; O.lastPub = ''; O.lastEng = ''; O.lastPriv = {}; bkActs();
+    toast('Хост шығып кетті — ойынды енді сен жүргізесің');
+    const b = S.bk; if (b.phase === 'exiled') setTimeout(() => { if (S.bk === b && b.phase === 'exiled') afterExile(); }, 5000);
+    if (b.phase === 'intro' || b.phase === 'pre') { b.phase = 'intro'; bkIntroCheck(); }
+    bkOffCheck(); render();
+  } catch (er) { O.taking = false; logErr('bkTakeOver', er && er.message); }
+}
+// ---- views: lobby and room
+V.bk_lobby = () => `<div class="scr bk scroll" style="gap:16px"><div class="bkstripe"></div><div style="padding-top:10px"><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><div style="font-size:34px;font-weight:200;letter-spacing:-0.02em">Достармен</div><div style="font-size:15px;color:${MU};margin-top:4px">Бункер · онлайн бөлме</div></div>
+<button class="sq" data-a="bkmk" ${S.bkBusy ? 'disabled' : ''} style="padding:22px 24px;background:${Y};color:#000;display:flex;flex-direction:column;gap:6px;text-align:left"><span style="font-size:20px;font-weight:400">${S.bkBusy === 'mk' ? 'Ашылып жатыр…' : 'Бөлме ашу'}</span><span style="font-size:14px;color:#4A3B00">Код пен сілтеме шығады, достарыңды шақырасың</span></button>
+<div class="sq" style="padding:22px 20px;background:${SF};display:flex;flex-direction:column;gap:14px"><span style="font-size:20px;font-weight:400">Кодпен кіру</span>
+<input id="bkcode" class="sq" maxlength="4" placeholder="K7QX" aria-label="Бөлме коды" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.bkCode || '')}" style="height:64px;border:none;background:#0C0C0D;color:#fff;font-size:32px;font-weight:300;letter-spacing:.3em;text-align:center;text-transform:uppercase">
+${S.bkErr ? `<span style="font-size:14px;color:#E5484D">${esc(S.bkErr)}</span>` : ''}
+<button class="btn" data-a="bkjoin" style="height:52px" ${S.bkBusy ? 'disabled' : ''}>${S.bkBusy === 'join' ? 'Кіріп жатыр…' : 'Кіру'}</button></div>
+<span style="font-size:13px;color:${MU}">Досың сілтеме жіберсе, оны басқанда бөлмеге бірден кіресің.</span></div>`;
+V.bk_room = () => {
+  const O = S.bkOn || {}, r = O.room || {}, ids = Object.keys(r.players || {}), host = r.host === S.uid, hostName = (r.players && r.players[r.host] && r.players[r.host].name) || '';
+  const guests = ids.filter((u) => u !== r.host), nrd = guests.filter((u) => r.players[u].rd).length, me = (r.players || {})[S.uid] || {};
+  const row = (u) => { const p = r.players[u], st = u === r.host ? 'хост' : p.rd ? 'дайын' : 'күтуде'; return `<div style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #1E2023">${avHTML(p, 36)}<span style="flex:1;font-size:16px">${u === S.uid ? 'Сен' : esc(p.name)}</span><span style="font-size:13px;color:${st === 'күтуде' ? MU : Y}">${st}</span></div>`; };
+  const chat = (r.rchat || []).map((m) => m.uid === S.uid ? `<div class="bkm me"><span>${esc(m.text)}</span></div>` : `<div class="bkm"><span><b style="color:${Y}">${esc(m.name)}</b>${esc(m.text)}</span></div>`).join('');
+  const can = host && ids.length >= 4 && nrd === guests.length;
+  const btn = host ? `<button class="btn" data-a="bkstartO" style="background:${can ? Y : SF};color:${can ? '#000' : MU}" ${can ? '' : 'disabled'}>${ids.length < 4 ? 'Кемінде 4 ойыншы керек · ' + ids.length + '/4' : nrd < guests.length ? 'Бәрі дайын емес · ' + nrd + '/' + guests.length : 'Бастау · ' + ids.length + ' ойыншы'}</button>`
+    : `<button class="btn" data-a="bkrdy" style="background:${me.rd ? Y : '#fff'};color:#000">${me.rd ? 'Дайынсың · хост бастайды' : 'Дайынмын'}</button>`;
+  return `<div class="scr bk" style="gap:14px"><div class="bkstripe"></div><div style="padding-top:10px"><button data-a="bkleave" aria-label="Бөлмеден шығу" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div style="margin-top:-6px"><div style="font-size:30px;font-weight:200">Бөлме ${esc(O.code || '')}</div><div style="font-size:14px;color:${MU};margin-top:2px">Бункер · хост: ${host ? 'сен' : esc(hostName)} · 4–10 ойыншы</div></div>
+<div class="sq" style="padding:16px 18px;background:${SF};display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:${MU}">Бөлме коды</span><span style="font-size:30px;font-weight:300;letter-spacing:.18em">${esc(O.code || '')}</span></span><button data-a="bkshare" style="height:40px;padding:0 16px;border-radius:20px;background:${Y};color:#000;font-size:14px;font-weight:400">Сілтеме</button></div>
+<div class="scroll" id="bkrch" style="flex:1;min-height:0;display:flex;flex-direction:column"><span style="font-size:13px;color:${MU}">Ойыншылар · ${ids.length}/10</span>${ids.map(row).join('')}<span style="font-size:13px;color:${MU};padding:14px 0 6px">Чат</span><div style="display:flex;flex-direction:column;gap:6px">${chat || `<span style="font-size:13px;color:${MU}">Әзірге бос</span>`}</div></div>
+<div class="send"><textarea id="bkrci" rows="1" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"></textarea><button data-a="bkrsend" aria-label="Жіберу">${SVGSEND}</button></div>
+${btn}</div>`;
+};
+// joining by link or code: Bunker rooms use the same code space as Mafia rooms
+const _joinRoom = joinRoom;
+joinRoom = async function (code) {
+  code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); if (code.length !== 4) return;
+  try { await fb(); const v = (await bRef(code).get()).val(); if (v && v.kind === 'bunker') { S.bkCode = code; return bkJoin(code, v); } } catch (e) {}
+  return _joinRoom(code);
+};
+setTimeout(() => { const c = store.get('bkLastRoom', null); if (c && !S.bkOn && store.get('name', '')) fb().then(async () => { const v = (await bRef(c).get()).val(); if (v && v.kind === 'bunker' && v.players && v.players[S.uid]) bkJoin(c, v); else store.set('bkLastRoom', null); }).catch(() => {}); }, 1500);
+
+const mapBack = (id) => { const a = (S.bkOn && S.bkOn.myId) || 0; return id === 0 ? a : id === a ? 0 : id; };
+
+window.__bk = { swapIds, bkApply, pubView, applyActFor,  botAct, ACTK, B: () => S.bk, newGame, startRound, nextTurn, endTurn, startTalk, startVote, resolveVote, reveal, PL, score };
 })();
 
 /* BUNKER:END */
