@@ -44,7 +44,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .hd b{display:block;font-size:20px;font-weight:700;white-space:nowrap}.hd small{display:block;font-size:15px;color:var(--m)}
 .x{width:44px;height:44px;border-radius:22px;background:var(--s);display:flex;align-items:center;justify-content:center;flex:none}
 .btn{height:56px;border-radius:28px;background:#fff;color:#000;font-size:17px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;flex:none}
-.btn:disabled{background:var(--s);color:var(--m)}.rvw{position:relative;flex:none;padding:5px;width:100%;box-sizing:border-box}.rvr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}.rvr rect{fill:none;stroke-width:3}.rvr .tr{stroke:#2A3150}.rvr .pr{stroke:#fff;stroke-dasharray:100 100;stroke-linecap:round}@keyframes rvring{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}.rvn{color:#8E8E93;margin-right:8px;font-variant-numeric:tabular-nums}.btn:disabled .rvn{color:var(--m)}
+.btn:disabled{background:var(--s);color:var(--m)}.rvw{position:relative;flex:none;padding:5px;width:100%;box-sizing:border-box}.rvr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scaleX(-1);pointer-events:none}.rvw .btn{position:relative}.rvr rect{fill:none;stroke-width:3}.rvr .tr{stroke:#2A3150}.rvr .pr{stroke:#fff;stroke-dasharray:100 100;stroke-linecap:round}@keyframes rvring{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}.rvn{color:#8E8E93;margin-right:8px;font-variant-numeric:tabular-nums}.btn:disabled .rvn{color:var(--m)}
 .btn.red{background:var(--redbg);color:#fff}.btn.dark{background:var(--s);color:#fff}
 .btn.red:disabled,.btn.dark:disabled{background:var(--s);color:var(--m)}
 .btn2{height:52px;border-radius:26px;border:1px solid #3A3A3C;font-size:17px;font-weight:600;width:100%;flex:none}
@@ -66,7 +66,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .card .cl{font-size:13px;font-weight:600;min-height:16px}
 .card .rn{font-size:26px;font-weight:800;letter-spacing:-0.02em}
 .card .cd{font-size:15px;line-height:1.35;color:#48484A;text-align:center;padding:0 8px}
-.card .pn{position:absolute;bottom:20px;font-size:17px;font-weight:600;color:#3A3A3C}
+.card .pn{font-weight:800;letter-spacing:-0.02em;color:#1C1C1E;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
 .pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.6) rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
 .row{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--line)}
@@ -257,7 +257,7 @@ function iconSVG(role) {
 }
 function cardHTML(role, player, label, lc, w, desc, nopop, h) {
   w = w || 250; h = h || Math.round(w * 1.4);
-  return `<div class="card${nopop ? '' : ' pop'}" style="width:${w}px;height:${h}px;justify-content:center"><span class="cl" style="color:${lc || '#D70015'};position:absolute;top:18px">${esc(label || '')}</span><div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span>${desc ? `<span class="cd">${desc}</span>` : ''}<span class="pn">${esc(player || '')}</span></div>`;
+  return `<div class="card${nopop ? '' : ' pop'}" style="width:${w}px;height:${h}px;justify-content:center"><span class="cl" style="color:${lc || '#D70015'};position:absolute;top:18px">${esc(label || '')}</span>${player ? `<span class="pn" style="font-size:${Math.max(18, Math.round(w * 0.09))}px">${esc(player)}</span>` : ''}<div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span>${desc ? `<span class="cd">${desc}</span>` : ''}</div>`;
 }
 const bigW = () => Math.min(380, (app.clientWidth || 390) - 44), bigH = (k) => Math.round((window.innerHeight || 844) * (k || 0.7));
 function toast(text) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = text; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
@@ -655,6 +655,7 @@ function fillChat(id, list) {
 function chatHTML(list) {
   return list.map((m, i) => {
     if (m.sys) return `<div class="sys">${esc(m.text)}</div>`;
+    if (m.mod) return `<div class="m"><span class="av" style="width:24px;height:24px;background:#fff" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="bb"><b style="color:#fff">Жүргізуші</b>${esc(m.text)}</span></div>`;
     const p = P(m.id), prev = list[i - 1], cont = prev && !prev.sys && prev.id === m.id && !!prev.last === !!m.last;
     const q = m.q ? `<span class="qt" style="color:${m.q.id === S.myId ? '#fff' : nameCol(P(m.q.id))}"><b>${m.q.id === S.myId ? 'Сен' : esc(P(m.q.id).name)}</b><span>${esc(m.q.text.slice(0, 80))}</span></span>` : '';
     if (m.id === S.myId && !m.last) return `<div class="m me" data-mi="${i}"><span class="bb">${q.replace('color:#fff', 'color:#000')}${esc(m.text)}</span></div>`;
@@ -995,7 +996,7 @@ function endPostX() {}
 function endPost(id, text) { S.endChat.push({ id, text }); if (S.screen === 'endchat') renderEndChat(); }
 function toEndChat() { if (S.screen !== 'end') return; S.localChat = S.gameNo; S.screen = 'endchat'; render(); renderEndChat(true); }
 function finish(w) {
-  S.endChat = []; S.replay = {}; S.endT = 120; S.sumT = 10; S.sumDl = srvNow() + 10000; S.endDl = srvNow() + 130000;
+  S.endChat = [{ mod: true, text: 'Ойын аяқталды! Енді бәрінің рөлі ашық. Кім кім болғанын, кім қалай ойнағанын осында жазып талқылаңдар 🙂' }]; S.replay = {}; S.endT = 120; S.sumT = 10; S.sumDl = srvNow() + 10000; S.endDl = srvNow() + 130000;
   const g = S.gameNo = (S.gameNo || 0) + 1;
   if (!S.online) S.players.filter((p) => p.bot).forEach((p) => { if (chance(0.7)) setTimeout(() => { if (S.gameNo === g) replayPress(p.id); }, (20 + rnd(90)) * 1000); });
   clearInterval(S.endIv); S.endIv = setInterval(() => { if (!['end', 'endchat'].includes(S.screen) || S.gameNo !== g) return clearInterval(S.endIv); if (S.paused) return; if (S.screen === 'end') { S.sumT--; const e = document.getElementById('esec'); if (e) e.textContent = S.sumT + ' сек'; if (S.sumT <= 0) toEndChat(); return; } S.endT = Math.max(0, S.endT - 1); const t = document.getElementById('ect'); if (t) t.textContent = fmt(S.endT); if (S.endT === 0) { clearInterval(S.endIv); const i = document.getElementById('ec'); if (i) { i.disabled = true; i.placeholder = 'Чат жабылды'; } } }, 1000);
