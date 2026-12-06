@@ -78,8 +78,11 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .step:disabled{color:#48484A}
 .chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
 .chat>:first-child{margin-top:auto}
-.m{display:flex;align-items:flex-end;gap:8px;max-width:88%}
-.m .bb{display:flex;flex-direction:column;gap:1px;padding:6px 11px 7px;background:var(--s);border-radius:16px 16px 16px 5px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.m{display:flex;align-items:flex-start;gap:8px;max-width:88%;touch-action:pan-y;transition:transform .15s}.m.sw{transition:none}
+.specbar{height:52px;border-radius:26px;background:var(--s);color:var(--m);font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.qt{display:block;margin-bottom:4px;padding:4px 8px;border-left:3px solid currentColor;background:rgba(127,127,127,.18);border-radius:6px;font-size:12px;line-height:1.3}.qt b{display:block}.qt span{color:var(--t)}.m.me .qt span{color:#48484A}
+.rbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-left:3px solid #fff;background:var(--s);border-radius:12px;flex:none}
+.m .bb{display:flex;flex-direction:column;gap:1px;padding:6px 11px 7px;background:var(--s);border-radius:5px 16px 16px 16px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .m .bb b{font-size:12px;color:#E0B66C}
 .m.dead .bb{background:none;border:1px dashed #4A4037}.m.dead .bb b{color:var(--m)}
 .m.me{align-self:flex-end}.m.me .bb{background:#fff;color:#000;border-radius:16px 16px 5px 16px}
@@ -214,7 +217,7 @@ const S = {
   bots: store.get('bots', 6), snd: store.get('snd', true), vib: store.get('vib', true),
   counts: null, sheet: false, exit: false, log: false, paused: false,
   players: [], round: 1, phase: null, t: 0, T: 1, el: 0, ev: [], journal: [], chat: [], sel: {}, votes: {},
-  sus: {}, claims: {}, trusted: null, komTarget: null, ready: false, readyBots: 0, tip: null, pv: {}, hist: [], endChat: [], bn: {}, last: null, deaths: [], out: null, winner: null, checkRes: null, flow: null
+  sus: {}, claims: {}, trusted: null, komTarget: null, ready: false, readyBots: 0, tip: null, reply: null, carry: null, pv: {}, hist: [], endChat: [], bn: {}, last: null, deaths: [], out: null, winner: null, checkRes: null, flow: null
 };
 S.counts = Object.assign({}, DEF[S.bots + 1]);
 const me = () => S.players[0];
@@ -321,11 +324,31 @@ function roleSheet() {
 ${ORDER.map((k) => { const v = c[k] || 0, r = ROLES[k], incOff = f.total >= f.n || (r.m && f.ms >= f.mx) || (SINGLE.includes(k) && v >= 1); return `<div style="display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid #2C2C2E"><span class="sq" style="width:48px;background:#fff;border-radius:12px;flex:none;display:flex">${iconSVG(k)}</span><span style="flex:1;font-size:17px">${r.n}</span><span style="display:flex;align-items:center;background:#2C2C2E;border-radius:22px;height:44px"><button data-a="rc" data-v="${k}:-1" ${v <= 0 ? 'disabled' : ''} aria-label="${r.n} азайту" style="width:44px;height:44px;font-size:22px;color:${v <= 0 ? '#48484A' : '#fff'}">−</button><span style="min-width:28px;text-align:center;font-weight:800;font-size:20px">${v}</span><button data-a="rc" data-v="${k}:1" ${incOff ? 'disabled' : ''} aria-label="${r.n} қосу" style="width:44px;height:44px;font-size:22px;color:${incOff ? '#48484A' : '#fff'}">+</button></span></div>`; }).join('')}
 <button class="btn" data-a="sheetx" style="margin-top:12px">Дайын</button></div></div>`;
 }
-V.lobby = () => `<div class="scr scroll" style="gap:24px">
-<div style="display:flex;align-items:center;justify-content:space-between"><button data-a="go" data-v="home" aria-label="Басты бет" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
-<div><span class="lab" style="font-size:15px">Мафия · достармен</span><h1 class="h1" style="margin-top:8px">Онлайн бөлме</h1></div>
-<div class="card" style="width:100%;height:auto;align-items:flex-start;gap:10px;padding:22px"><span style="font-size:17px;font-weight:700">Жақында қосылады</span><span style="font-size:15px;color:#48484A">Бөлме кодымен достарыңды шақырып, бірге ойнайсың. Бөлмеге боттар да қосуға болады.</span></div>
-<button class="btn dark" data-a="go" data-v="setup" style="margin-top:auto">Әзірге боттармен ойнау</button></div>`;
+V.lobby = () => `<div class="scr scroll" style="gap:20px">
+<div><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><h1 class="h1">Достармен</h1><p class="hint" style="margin-top:6px;font-size:15px;color:var(--m)">Мафия · онлайн бөлме</p></div>
+<button class="sq" data-a="mkroom" ${S.busy ? 'disabled' : ''} style="padding:20px;background:#fff;color:#000;display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:24px"><b style="font-size:20px">${S.busy === 'mk' ? 'Ашылып жатыр…' : 'Бөлме ашу'}</b><span style="font-size:15px;color:#48484A">Код пен сілтеме шығады, достарыңды шақырасың</span></button>
+<div class="sq" style="padding:20px;background:var(--s);display:flex;flex-direction:column;gap:14px;border-radius:24px"><b style="font-size:20px">Кодпен кіру</b>
+<input id="rcode" maxlength="4" placeholder="K7QX" aria-label="Бөлме коды" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.joinCode || '')}" style="height:64px;border:none;border-radius:18px;background:#000;color:#fff;font-size:32px;font-weight:800;letter-spacing:.3em;text-align:center;text-transform:uppercase">
+${S.lobbyErr ? `<span style="font-size:14px;color:var(--red)">${esc(S.lobbyErr)}</span>` : ''}
+<button class="btn" id="joinb" data-a="joinroom" style="height:52px" ${(S.joinCode || '').length === 4 && !S.busy ? '' : 'disabled'}>${S.busy === 'join' ? 'Кіріп жатыр…' : 'Кіру'}</button></div>
+<span class="lab">Досың сілтеме жіберсе, оны басқанда бөлмеге бірден кіресің.</span></div>`;
+V.oroom = () => {
+  const r = S.oroom || {}, pl = Object.entries(r.players || {}), bots = Object.entries(r.bots || {}), host = r.host === S.uid;
+  const hostName = (r.players && r.players[r.host] && r.players[r.host].name) || '';
+  const n = pl.length + bots.length, c = r.counts || DEF[Math.max(4, Math.min(15, n))] || {};
+  const txt = ORDER.filter((k) => c[k]).map((k) => (c[k] > 1 ? c[k] + ' ' : '') + ROLES[k].n.toLowerCase()).join(', ');
+  const total = ORDER.reduce((a, k) => a + (c[k] || 0), 0);
+  const prow = ([id, p]) => `<div class="row" style="min-height:56px">${avHTML(p, 38)}<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:17px">${id === S.uid ? 'Сен' : esc(p.name)}</span><span style="font-size:13px;color:#30D158">${id === r.host ? 'хост' : 'қосылды'}</span></span></div>`;
+  const brow = ([id, p]) => `<div class="row" style="min-height:56px">${avHTML(p, 38)}<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:17px">${esc(p.name)}</span><span style="font-size:13px;color:var(--m)">бот</span></span>${host ? `<button data-a="orm" data-v="${id}" aria-label="Ботты алып тастау" style="width:36px;height:36px;border-radius:18px;background:var(--s);color:#AEAEB2;font-size:18px">×</button>` : ''}</div>`;
+  return `<div class="scr" style="gap:16px"><div><button data-a="leaveroom" aria-label="Бөлмеден шығу" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><h1 class="h1">Бөлме ${esc(S.roomCode)}</h1><p class="hint" style="margin-top:6px;font-size:15px;color:var(--m)">Мафия · хост: ${host ? 'сен' : esc(hostName)}</p></div>
+<div class="sq" style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--s);border-radius:22px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="lab">Бөлме коды</span><span style="font-size:30px;font-weight:800;letter-spacing:.18em">${esc(S.roomCode)}</span></span><button data-a="share" style="height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#000;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Шақыру</button></div>
+<div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab">Ойыншылар · ${n}</span>${pl.map(prow).join('')}${bots.map(brow).join('')}
+${host ? `<button class="row" data-a="oaddbot" ${n >= 15 ? 'disabled' : ''} style="width:100%;text-align:left;font-size:17px"><span style="width:38px;height:38px;border-radius:19px;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:22px">+</span>Бот қосу</button>` : ''}
+<div class="row" style="min-height:64px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${txt.charAt(0).toUpperCase() + txt.slice(1)}${total !== n ? ' · ' + total + ' рөл / ' + n + ' ойыншы' : ''}</span></span></div></div>
+${host ? `<button class="btn" data-a="ostart" ${n >= 4 ? '' : 'disabled'}>${n < 4 ? 'Кемінде 4 ойыншы керек' : 'Бастау · ' + n + ' ойыншы'}</button>` : '<div class="specbar">Хост бастауын күтудесің…</div>'}</div>`;
+};
 
 V.rules = () => `<div class="scr scroll" style="gap:22px">
 <div><button data-a="go" data-v="setup" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
@@ -361,6 +384,7 @@ const don_note = (p) => { const n = me().notes.find((x) => x.id === p.id); retur
 function curSel() { const s = S.sel, r = me().role; return r === 'don' ? (s.tab === 'check' ? s.check : s.kill) : s.pick; }
 V.night = () => {
   const m = me(), r = m.role, s = S.sel;
+  if (!m.alive) return `<div class="scr">${header(S.round + '-түн', 'Сен ойыннан шықтың · <span id="tm">' + fmt(S.t) + '</span>')}<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:26px">Сен бақылаушысың</b><span class="hint">Қала ұйықтап жатыр. Таңды күт —<br>ойын соңына дейін көріп отырасың.</span></div></div>`;
   let body = '', bottom = '';
   {
     let hint = '', top = '';
@@ -405,35 +429,35 @@ V.morning = () => {
 <div style="display:flex;gap:12px;justify-content:center">${cards}</div>
 <span class="mfade" style="margin-top:auto;text-align:center;font-size:15px;color:#FFE7CC">Талқылау басталады…</span></div>`;
 };
-V.lastword = () => `<div class="scr">
+V.lastword = () => S.last ? `<div class="scr">
 <div style="padding-top:24px"><div style="font-size:15px;color:var(--m)">${S.last.why}</div><b style="font-size:32px;font-weight:800;letter-spacing:-0.02em">Сен ойыннан шықтың</b></div>
 ${cardHTML(me().role, 'Сен', S.last.why, '#D70015', bigW(), '', false, bigH(0.5))}
 <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px"><label for="lwi" style="font-size:15px;color:var(--t)">Соңғы сөзің · <span id="lwt">${S.last.t}</span> сек</label>
 <div class="send"><textarea id="lwi" rows="1" maxlength="120" placeholder="Мысалы: Әлия — мафия!" autocomplete="off" enterkeyhint="send"></textarea><button data-a="lw" aria-label="Жіберу">${SVGSEND}</button></div>
-<span class="lab">Жібергеннен кейін ойын нәтижесі бірден көрсетіледі</span></div></div>`;
+<span class="lab">Сөзің келесі чатта шығады. Ойынды соңына дейін бақылайсың</span></div></div>` : '';
 
 const SVGOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const readyN = () => S.readyBots + (S.ready ? 1 : 0);
 function avRow() {
-  const n = S.players.length, sz = n > 12 ? 30 : n > 8 ? 34 : 38, tally = {};
+  const n = S.players.length, sz = Math.max(24, Math.min(38, Math.floor(((app.clientWidth || 390) - 44 - 28) / 8) - 8)), tally = {};
   Object.values(S.pv).forEach((v) => { if (v !== 'skip') tally[v] = (tally[v] || 0) + 1; });
   return S.players.slice().sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0)).map((p) => {
     const mine = S.pv[0] === p.id, c = tally[p.id] || 0;
     const inner = `${avHTML(p, sz, !p.alive)}${c ? `<span class="vb">${c}</span>` : ''}`;
-    if (!p.alive || p.id === 0) return `<span class="avb${p.id === 0 ? ' me' : ''}" title="${esc(p.name)}">${inner}</span>`;
+    if (!p.alive || p.id === 0 || !me().alive) return `<span class="avb${p.id === 0 ? ' me' : ''}" title="${esc(p.name)}">${inner}</span>`;
     return `<button class="avb${mine ? ' on' : ''}" data-a="pv" data-v="${p.id}" aria-pressed="${mine}" aria-label="${esc(p.name)} үшін дауыс беру">${inner}</button>`;
   }).join('');
 }
 V.day = () => `<div class="scr" style="gap:12px">${header(S.round + '-күн · талқылау', alive().length + ' тірі ойыншы · <span id="tm">' + fmt(S.t) + '</span>')}
 <div id="avr" style="display:flex;gap:4px;flex-wrap:wrap">${avRow()}</div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="lab" style="font-size:13px">Аватарды бас</span><button id="rdyb" class="rb" data-a="dayReady">${SVGOK}<span style="white-space:nowrap">Дауысқа өту</span><span class="rn" id="rdy">${readyN()}/${alive().length}</span></button></div>
+${me().alive ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="lab" style="font-size:13px">Аватарды бас</span><button id="rdyb" class="rb" data-a="dayReady">${SVGOK}<span style="white-space:nowrap">Дауысқа өту</span><span class="rn" id="rdy">${readyN()}/${alive().length}</span></button></div>` : ''}
 <div class="chat scroll" id="chat"></div>
-<div class="send"><textarea id="ci" rows="1" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"></textarea><button data-a="send" aria-label="Жіберу">${SVGSEND}</button></div></div>`;
+${me().alive ? `${replyBar()}<div class="send"><textarea id="ci" rows="1" maxlength="200" placeholder="Хабарлама жазу…" autocomplete="off" aria-label="Хабарлама" enterkeyhint="send"></textarea><button data-a="send" aria-label="Жіберу">${SVGSEND}</button></div>` : '<div class="specbar">Сен бақылаушысың — жаза алмайсың</div>'}</div>`;
 
 V.vote = () => `<div class="scr" style="gap:18px">${header('Дауыс беру', 'Кімді шығарамыз? · <span id="tm">' + fmt(S.t) + '</span>')}
 <p class="hint" style="font-size:15px">Біреуін бас. Уақыт біткенше дауысты өзгертуге болады.</p>
 <div class="scroll" id="vl" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
-<button class="btn" data-a="voteReady" id="vr" style="gap:10px">Дайынмын</button></div>`;
+${me().alive ? '<button class="btn" data-a="voteReady" id="vr" style="gap:10px">Дайынмын</button>' : '<div class="specbar">Сен бақылаушысың</div>'}</div>`;
 
 V.verdict = () => {
   const o = S.out;
@@ -537,12 +561,13 @@ function chatHTML(list) {
   return list.map((m, i) => {
     if (m.sys) return `<div class="sys">${esc(m.text)}</div>`;
     const p = P(m.id), prev = list[i - 1], cont = prev && !prev.sys && prev.id === m.id && !!prev.last === !!m.last;
-    if (m.id === 0 && !m.last) return `<div class="m me"><span class="bb">${esc(m.text)}</span></div>`;
-    if (cont) return `<div class="m${m.last ? ' dead' : ''}" style="margin-top:-3px"><span style="width:24px;flex:none"></span><span class="bb">${esc(m.text)}</span></div>`;
-    return `<div class="m${m.last ? ' dead' : ''}">${avHTML(p, 24, m.last)}<span class="bb"><b style="color:${m.last ? 'var(--m)' : nameCol(p)}">${esc(p.id === 0 ? 'Сен' : p.name)}${m.last ? ' · соңғы сөз' : ''}</b>${esc(m.text)}</span></div>`;
+    const q = m.q ? `<span class="qt" style="color:${m.q.id === 0 ? '#fff' : nameCol(P(m.q.id))}"><b>${m.q.id === 0 ? 'Сен' : esc(P(m.q.id).name)}</b><span>${esc(m.q.text.slice(0, 80))}</span></span>` : '';
+    if (m.id === 0 && !m.last) return `<div class="m me" data-mi="${i}"><span class="bb">${q.replace('color:#fff', 'color:#000')}${esc(m.text)}</span></div>`;
+    if (cont) return `<div class="m${m.last ? ' dead' : ''}" data-mi="${i}" style="margin-top:-3px"><span style="width:24px;flex:none"></span><span class="bb" style="border-radius:16px">${q}${esc(m.text)}</span></div>`;
+    return `<div class="m${m.last ? ' dead' : ''}" data-mi="${i}">${avHTML(p, 24, m.last)}<span class="bb"><b style="color:${m.last ? 'var(--m)' : nameCol(p)}">${esc(p.id === 0 ? 'Сен' : p.name)}${m.last ? ' · соңғы сөз' : ''}</b>${q}${esc(m.text)}</span></div>`;
   }).join('');
 }
-function post(id, text, last) { S.chat.push({ id, text, last: !!last }); analyze(id, text, !!last); if (S.screen === 'day') renderChat(); }
+function post(id, text, last, q) { S.chat.push({ id, text, last: !!last, q: q || null }); analyze(id, text, !!last); if (S.screen === 'day') renderChat(); }
 const lc = (s) => s.toLocaleLowerCase('kk');
 const trusted = (id) => S.trusted === id;
 function analyze(by, text, last) {
@@ -633,7 +658,7 @@ function startNight() {
   const m = me();
   botNight();
   if (m.alive && m.role === 'mafia') { const mate = alive().find((p) => p.bot && isM(p)); if (mate) { const t = mafiaTarget(); S.botPick = { by: mate, id: t.id, why: t.why }; } }
-  showPhase(true, () => enter('night', 30));
+  showPhase(true, () => enter('night', me().alive ? 30 : 8));
 }
 const nm = (id) => (id === 0 ? 'Сен' : P(id).name);
 function botNight() {
@@ -724,6 +749,7 @@ function resolveNight() {
   S.hist.push({ r: S.round, title: S.round + '-түн', lines, res: deaths.length ? 'Өлді: ' + deaths.map((p) => nm(p.id) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'Ешкім өлмеді', bad: deaths.length > 0 });
   S.journal.push(S.round + '-түн: ' + (deaths.length ? deaths.map((p) => p.name + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'ешкім өлмеді'));
   S.chat = []; S.donCheck = null;
+  if (S.carry) { S.chat.push({ id: 0, text: S.carry, last: true }); S.carry = null; }
   deaths.forEach((p) => { if (p.bot) post(p.id, botLastWord(p), true); });
   return deaths;
 }
@@ -743,7 +769,7 @@ function afterNight() {
   });
 }
 function toDay() {
-  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why); }
+  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why, 'night'); }
   if (S.pendingWin) { const w = S.pendingWin; S.pendingWin = null; return finish(w); }
   startDay();
 }
@@ -755,7 +781,7 @@ function tipHTML() {
 }
 function tipsEnd() { S.tip = null; S.paused = false; store.set('tips', 1); const o = document.querySelector('.tipov'); if (o) o.remove(); }
 function startDay() {
-  S.ready = false; S.ev = []; S.readyBots = 0; S.pv = {}; S.votes = S.pv;
+  S.reply = null; S.ready = false; S.ev = []; S.readyBots = 0; S.pv = {}; S.votes = S.pv;
   enter('day', 180);
   const bots = alive().filter((p) => p.bot);
   const kom = bots.find((p) => p.role === 'kom');
@@ -765,7 +791,7 @@ function startDay() {
   const cnt = { calm: 2, hot: 3, joke: 2, quiet: 1 };
   bots.forEach((p) => { for (let i = 0; i < cnt[p.pers]; i++) schedule(2 + rnd(26), () => botTalk(p)); });
   bots.forEach((p) => { schedule(25 + rnd(70), () => botPV(p)); if (chance(0.5)) schedule(100 + rnd(60), () => botPV(p, true)); });
-  bots.forEach((p) => schedule(20 + rnd(50), () => { if (!p.alive || S.screen !== 'day') return; S.readyBots++; const e = document.getElementById('rdy'); if (e) e.textContent = readyN() + '/' + alive().length; }));
+  bots.forEach((p) => schedule(20 + rnd(50), () => { if (!p.alive || S.screen !== 'day') return; S.readyBots++; const e = document.getElementById('rdy'); if (e) e.textContent = readyN() + '/' + alive().length; if (!me().alive && S.readyBots >= alive().length) setTimeout(() => { if (S.screen === 'day') startVote(); }, 1500); }));
   if (S.round === 1) S.chat.push({ sys: true, text: 'Талқыла да, «Дайынмын» бас' });
   if (!store.get('tips', 0)) { S.tip = 0; S.paused = true; app.insertAdjacentHTML('beforeend', tipHTML()); }
   renderChat();
@@ -776,6 +802,7 @@ function startVote() {
   S.votes = Object.assign({}, S.pv); S.ready = false; S.ev = [];
   enter('vote', 30);
   alive().filter((p) => p.bot && S.votes[p.id] === undefined).forEach((p) => schedule(1 + rnd(6), () => botVote(p)));
+  if (!me().alive && alive().every((x) => S.votes[x.id] !== undefined)) schedule(5, () => afterVote());
   buzz(150);
 }
 function botVoteChoice(p) {
@@ -795,14 +822,14 @@ function botVoteChoice(p) {
   if (!c.length || (S.sus[c[0].id] || 0) <= 0) return chance(0.4) ? 'skip' : (c.length ? pick(c).id : 'skip');
   return c[0].id;
 }
-function botVote(p) { if (!p.alive || S.screen !== 'vote' || S.votes[p.id] !== undefined) return; S.votes[p.id] = botVoteChoice(p); renderVote(); }
+function botVote(p) { if (!p.alive || S.screen !== 'vote' || S.votes[p.id] !== undefined) return; S.votes[p.id] = botVoteChoice(p); renderVote(); if (!me().alive && alive().every((x) => S.votes[x.id] !== undefined)) setTimeout(() => { if (S.screen === 'vote') afterVote(); }, 1500); }
 function renderVote() {
   setTimeout(squircles, 0);
   const vl = document.getElementById('vl'); if (!vl) return;
-  const n = alive().length, half = Math.floor(n / 2) + 1, lock = S.ready;
+  const n = alive().length, half = Math.floor(n / 2) + 1, lock = S.ready || !me().alive;
   const voters = (t) => Object.keys(S.votes).filter((k) => S.votes[k] === t).map(Number);
   const row = (t, label, avp, self) => { const vs = voters(t), on = S.votes[0] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}${self ? ' self' : ''}" data-a="vote" data-v="${t}" ${lock || self ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : '<span class="skipic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></span>'}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="who">${vs.map((id) => id === 0 ? 'Сен' : esc(P(id).name)).join(', ')}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span></button>`; };
-  vl.innerHTML = alive().map((p) => p.id === 0 ? row(0, 'Сен <small style="font-size:13px;color:var(--m);font-weight:400">· өзіңе бере алмайсың</small>', p, true) : row(p.id, esc(p.name), p)).join('') + '<div style="height:8px;flex:none"></div>' + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
+  vl.innerHTML = alive().map((p) => p.id === 0 && p.alive ? row(0, 'Сен <small style="font-size:13px;color:var(--m);font-weight:400">· өзіңе бере алмайсың</small>', p, true) : row(p.id, esc(p.name), p)).join('') + '<div style="height:8px;flex:none"></div>' + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
   const b = document.getElementById('vr'); if (b) { const vc = alive().filter((p) => S.votes[p.id] !== undefined).length; b.disabled = S.votes[0] === undefined; b.innerHTML = S.votes[0] === undefined ? 'Алдымен дауыс бер' : SVGOK + '<span>Дайынмын</span><span style="font-size:15px;color:#636366">' + vc + '/' + n + ' дауыс берді</span>'; }
 }
 function resolveVote() {
@@ -834,17 +861,19 @@ function afterVote() {
   if (out === me()) S.pendingDeath = 'Дауыспен шығарылды';
 }
 function fromVerdict() {
-  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why); }
+  if (S.pendingDeath) { const why = S.pendingDeath; S.pendingDeath = null; return humanDied(why, 'vote'); }
   const w = winner(); if (w) return finish(w);
   S.round++; startNight();
 }
 function winner() { const al = alive(), mm = al.filter(isM).length, mn = al.some((p) => p.role === 'maniac'); if (mn && al.length === 1) return 'maniac'; if (mm === 0 && !mn) return 'town'; if (mm === 0 && mn && al.length <= 2) return 'maniac'; if (mm > 0 && mm >= al.length - mm) return 'mafia'; return null; }
-function humanDied(why) { S.last = { t: 10, why }; enter('lastword', 10); setTimeout(() => { const i = document.getElementById('lwi'); if (i) i.focus(); }, 300); }
+function humanDied(why, from) { S.last = { t: 20, why, from }; enter('lastword', 20); setTimeout(() => { const i = document.getElementById('lwi'); if (i) i.focus(); }, 300); }
 function submitLast() {
   if (!S.last) return;
   const i = document.getElementById('lwi'), txt = i ? i.value.trim() : '';
-  if (txt) post(0, txt, true);
-  S.last = null; simulateToEnd();
+  const from = S.last.from; S.last = null;
+  if (from === 'vote') { S.carry = txt; return fromVerdict(); }
+  if (txt) S.chat.push({ id: 0, text: txt, last: true });
+  toDay();
 }
 function simulateToEnd() {
   let guard = 0, w = winner();
@@ -870,6 +899,7 @@ function endTalk(p) {
 function renderEndChat(force) { const c = document.getElementById('ech'); if (!c) return; const stick = force || c.scrollHeight - c.scrollTop - c.clientHeight < 80; fillChat('ech', S.endChat); if (stick) c.scrollTop = c.scrollHeight; }
 const againTxt = () => { const n = Object.keys(S.replay || {}).length; return 'Қайта ойнау' + (n ? ' · ' + n + '/' + S.players.length : ''); };
 function replayPress(id) { if (!['end', 'endchat'].includes(S.screen) || S.replay[id]) return; S.replay[id] = true; const b = document.getElementById('againb'); if (b) b.textContent = againTxt(); }
+function endPostX() {}
 function endPost(id, text) { S.endChat.push({ id, text }); if (S.screen === 'endchat') renderEndChat(); }
 function toEndChat() { if (S.screen !== 'end') return; S.screen = 'endchat'; render(); renderEndChat(true); }
 function finish(w) {
@@ -897,17 +927,84 @@ document.addEventListener('visibilitychange', () => { S.paused = document.hidden
 window.addEventListener('popstate', () => { if (['end', 'endchat', 'room'].includes(S.screen)) { S.sheet = false; S.screen = 'home'; return render(); } if (inGame() && S.screen !== 'end') { S.exit = true; render(); try { history.pushState({ g: 1 }, ''); } catch (e) {} } });
 if (window.visualViewport) { const vv = window.visualViewport, fit = () => { app.style.height = vv.height + 'px'; window.scrollTo(0, 0); }; vv.addEventListener('resize', fit); fit(); }
 
+/* ---------- онлайн бөлме (Firebase) ---------- */
+const FB_CFG = { apiKey: 'AIzaSyAjoAP5haO_6YdY0dNrs_DMyTIkR__mdYM', authDomain: 'oina-52656.firebaseapp.com', databaseURL: 'https://oina-52656-default-rtdb.europe-west1.firebasedatabase.app', projectId: 'oina-52656', appId: '1:725991108478:web:e690c4390488f2cbd68d2f' };
+let FB = null;
+function loadJS(src) { return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); }
+async function fb() {
+  if (FB) return FB;
+  const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  if (!window.firebase) { await loadJS(v + 'firebase-app-compat.js'); await Promise.all([loadJS(v + 'firebase-auth-compat.js'), loadJS(v + 'firebase-database-compat.js')]); }
+  if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+  const cred = firebase.auth().currentUser || (await firebase.auth().signInAnonymously()).user;
+  S.uid = cred.uid; FB = { db: firebase.database() }; return FB;
+}
+const meRec = () => ({ name: S.name.trim(), k: S.k, c: S.c, at: Date.now() });
+function roomRef(code) { return FB.db.ref('rooms/' + code); }
+function watchRoom(code) {
+  if (S.roomOff) S.roomOff();
+  const ref = roomRef(code), cb = ref.on('value', (snap) => {
+    const v = snap.val();
+    if (!v || !v.players || !v.players[S.uid]) { if (S.screen === 'oroom') { S.roomOff && S.roomOff(); S.roomOff = null; S.oroom = null; toast(v ? 'Сен бөлмеден шықтың' : 'Бөлме жабылды'); S.screen = 'lobby'; render(); } return; }
+    if (v.host && !v.players[v.host]) { const first = Object.keys(v.players)[0]; if (first === S.uid) ref.child('host').set(S.uid); }
+    S.oroom = v; if (S.screen === 'oroom') render();
+  });
+  S.roomOff = () => ref.off('value', cb);
+  const pr = ref.child('players/' + S.uid); pr.onDisconnect().remove();
+}
+async function makeRoom() {
+  S.busy = 'mk'; S.lobbyErr = ''; render();
+  try {
+    await fb(); const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let t = 0; t < 8; t++) { code = Array.from({ length: 4 }, () => A[rnd(A.length)]).join(''); if (!(await roomRef(code).child('host').get()).exists()) break; }
+    await roomRef(code).set({ host: S.uid, state: 'lobby', created: Date.now(), players: { [S.uid]: meRec() } });
+    S.roomCode = code; watchRoom(code); S.busy = null; S.screen = 'oroom'; render();
+  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; render(); }
+}
+async function joinRoom(code) {
+  code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  if (code.length !== 4) return;
+  S.busy = 'join'; S.lobbyErr = ''; S.joinCode = code; S.screen = 'lobby'; render();
+  try {
+    await fb();
+    const snap = await roomRef(code).get(), v = snap.val();
+    if (!v || !v.players) { S.busy = null; S.lobbyErr = 'Мұндай бөлме табылмады'; return render(); }
+    if (v.state !== 'lobby') { S.busy = null; S.lobbyErr = 'Бұл бөлмеде ойын басталып кеткен'; return render(); }
+    const n = Object.keys(v.players).length + Object.keys(v.bots || {}).length;
+    if (n >= 15 && !v.players[S.uid]) { S.busy = null; S.lobbyErr = 'Бөлме толы (15 ойыншы)'; return render(); }
+    await roomRef(code).child('players/' + S.uid).set(meRec());
+    S.roomCode = code; watchRoom(code); S.busy = null; S.screen = 'oroom'; render();
+  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; render(); }
+}
+async function leaveRoom() {
+  const code = S.roomCode; if (S.roomOff) S.roomOff(); S.roomOff = null; S.oroom = null; S.screen = 'lobby'; render();
+  try { const ref = roomRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await ref.remove(); else if (v.host === S.uid) await ref.child('host').set(Object.keys(v.players)[0]); } catch (e) {}
+}
+async function shareRoom() {
+  const url = location.origin + location.pathname + '?room=' + S.roomCode, text = 'oina — Мафия ойнайық! Бөлме коды: ' + S.roomCode;
+  try { if (navigator.share) return await navigator.share({ title: 'oina', text, url }); } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Сілтеме көшірілді'); } catch (e) { toast(url); }
+}
+
 /* ---------- әрекеттер ---------- */
 function act(a, v) {
   SND.tap();
   switch (a) {
-    case 'go': S.phase = null; S.screen = v; S.sheet = false; keepAwake(false); return render();
+    case 'mkroom': return makeRoom();
+    case 'joinroom': return joinRoom(S.joinCode);
+    case 'leaveroom': return leaveRoom();
+    case 'share': return shareRoom();
+    case 'oaddbot': { const r = S.oroom || {}, used = Object.values(r.bots || {}).map((b) => b.name).concat(Object.values(r.players || {}).map((p) => p.name)), nm = BOTNAMES.find((x) => !used.includes(x)); if (nm) roomRef(S.roomCode).child('bots').push({ name: nm, k: rnd(STICK.length), c: rnd(9) }); return; }
+    case 'orm': roomRef(S.roomCode).child('bots/' + v).remove(); return;
+    case 'ostart': toast('Онлайн ойынның өзі келесі жаңартуда қосылады. Әзірге бөлмеге жинала аласыңдар.'); return;
+    case 'go': S.phase = null; S.screen = v; S.lobbyErr = ''; S.sheet = false; keepAwake(false); return render();
     case 'stk': S.k = Number(v); S.ph = ''; return render();
     case 'welcomeBack': if (store.get('name', '')) { S.name = store.get('name', ''); S.k = store.get('k', 0); S.c = store.get('c', 0); S.ph = store.get('ph', ''); } S.screen = 'home'; return render();
     case 'cropx': S.crop = null; S.screen = 'welcome'; return render();
     case 'cropok': return cropSave();
     case 'col': S.c = Number(v); return render();
-    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph); S.screen = 'home'; return render();
+    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph); S.screen = 'home'; if (S.pendingRoom) { const rq = S.pendingRoom; S.pendingRoom = null; return joinRoom(rq); } return render();
     case 'bots': S.bots = Math.min(14, Math.max(3, S.bots + Number(v))); S.counts = Object.assign({}, DEF[S.bots + 1]); store.set('bots', S.bots); return render();
     case 'sheet': S.sheet = true; return render();
     case 'sheetx': S.sheet = false; return render();
@@ -939,7 +1036,8 @@ function act(a, v) {
     case 'nightReady': S.nightDone = true; return afterNight();
     case 'toDay': return toDay();
     case 'send': return sendChat();
-    case 'esend': { const i = document.getElementById('ec'); const t = i && i.value.trim(); if (!t || S.endT <= 0) return; i.value = ''; i.style.height = ''; endPost(0, t); renderEndChat(true); return i.focus(); }
+    case 'unreply': return setReply(null);
+    case 'esend': { const i = document.getElementById('ec'); const t = i && i.value.trim(); if (!t || S.endT <= 0) return; i.value = ''; i.style.height = ''; const q = S.reply ? { id: S.reply.id, text: S.reply.text } : null; setReply(null); S.endChat.push({ id: 0, text: t, q }); renderEndChat(true); return i.focus(); }
     case 'dayReady': S.ready = true; return startVote();
     case 'vote': if (!S.ready) { S.votes[0] = v === 'skip' ? 'skip' : Number(v); renderVote(); } return;
     case 'voteReady': S.ready = true; return afterVote();
@@ -950,7 +1048,9 @@ function act(a, v) {
     case 'quit': S.exit = false; S.phase = null; S.ev = []; S.last = null; keepAwake(false); S.screen = 'home'; return render();
   }
 }
-function sendChat() { const i = document.getElementById('ci'); if (!i) return; const t = i.value.trim(); if (!t) return; i.value = ''; i.style.height = ''; post(0, t); i.focus(); }
+function replyBar() { const r = S.reply; if (!r) return ''; return `<div class="rbar" id="rbar" style="border-color:${r.id === 0 ? '#fff' : nameCol(P(r.id))}"><span style="flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;line-height:1.3"><b style="color:${r.id === 0 ? '#fff' : nameCol(P(r.id))}">${r.id === 0 ? 'Сен' : esc(P(r.id).name)}</b><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t)">${esc(r.text)}</span></span><button data-a="unreply" aria-label="Жауапты болдырмау" style="width:32px;height:32px;color:var(--m);font-size:18px">×</button></div>`; }
+function setReply(r) { S.reply = r; const old = document.getElementById('rbar'); if (old) old.remove(); const snd = document.querySelector('.send'); if (r && snd) snd.insertAdjacentHTML('beforebegin', replyBar()); const i = document.getElementById(S.screen === 'endchat' ? 'ec' : 'ci'); if (r && i) i.focus(); }
+function sendChat() { const i = document.getElementById('ci'); if (!i) return; const t = i.value.trim(); if (!t) return; i.value = ''; i.style.height = ''; const q = S.reply ? { id: S.reply.id, text: S.reply.text } : null; setReply(null); post(0, t, false, q); i.focus(); }
 app.addEventListener('click', (e) => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   if (b.classList.contains('sheet') && e.target.closest('[data-stop]')) return;
@@ -959,9 +1059,15 @@ app.addEventListener('click', (e) => {
 app.addEventListener('input', (e) => {
   if (e.target.tagName === 'TEXTAREA' && e.target.id !== 'nm') { e.target.style.height = 'auto'; e.target.style.height = Math.min(128, e.target.scrollHeight) + 'px'; }
   if (e.target.id === 'cz') { cropZoom(e.target.value / 100); return; }
+  if (e.target.id === 'rcode') { S.joinCode = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); e.target.value = S.joinCode; const b = document.getElementById('joinb'); if (b) b.disabled = S.joinCode.length !== 4; return; }
   if (e.target.id === 'nm') { S.name = e.target.value; const b = document.getElementById('savep'); if (b) b.disabled = !S.name.trim(); const pv = document.getElementById('pv'); if (pv) pv.innerHTML = avHTML(S, 72); }
 });
 app.addEventListener('change', (e) => { if (e.target.id === 'phf') { openPhoto(e.target.files && e.target.files[0]); e.target.value = ''; } });
+let swp = null;
+app.addEventListener('pointerdown', (e) => { const m = e.target.closest('.m[data-mi]'); if (!m || !['day', 'endchat'].includes(S.screen)) return; swp = { m, x: e.clientX, y: e.clientY, dx: 0 }; });
+app.addEventListener('pointermove', (e) => { if (!swp) return; const dx = e.clientX - swp.x, dy = e.clientY - swp.y; if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) { swp.m.style.transform = ''; swp = null; return; } swp.dx = Math.max(-70, Math.min(0, dx)); swp.m.classList.add('sw'); swp.m.style.transform = `translateX(${swp.dx}px)`; });
+['pointerup', 'pointercancel'].forEach((t) => app.addEventListener(t, () => { if (!swp) return; const { m, dx } = swp; swp = null; m.classList.remove('sw'); m.style.transform = ''; if (dx < -45) { const list = S.screen === 'endchat' ? S.endChat : S.chat, msg = list[Number(m.dataset.mi)]; if (msg && !msg.sys && (S.screen === 'endchat' || me().alive)) setReply({ id: msg.id, text: msg.text }); } }));
+app.addEventListener('dblclick', (e) => { const m = e.target.closest('.m[data-mi]'); if (!m) return; const list = S.screen === 'endchat' ? S.endChat : S.chat, msg = list[Number(m.dataset.mi)]; if (msg && (S.screen === 'endchat' || me().alive)) setReply({ id: msg.id, text: msg.text }); });
 const ptr = new Map(); let drag = null, pinch = null;
 const mid = () => { const a = [...ptr.values()]; return { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2, d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1 }; };
 function cropStart() { if (ptr.size === 1) { const p = [...ptr.values()][0]; drag = { x: p.x, y: p.y, ox: S.crop.x, oy: S.crop.y }; pinch = null; } else if (ptr.size >= 2) { const m = mid(); pinch = { d: m.d, z: S.crop.z, x: m.x, y: m.y, ox: S.crop.x, oy: S.crop.y }; drag = null; } }
@@ -979,9 +1085,11 @@ app.addEventListener('keydown', (e) => {
   if (e.target.id === 'ec') { e.preventDefault(); act('esend'); }
   if (e.target.id === 'lwi') { e.preventDefault(); submitLast(); }
   if (e.target.id === 'nm') { e.preventDefault(); e.target.blur(); }
+  if (e.target.id === 'rcode' && S.joinCode && S.joinCode.length === 4) { e.preventDefault(); joinRoom(S.joinCode); }
 });
 window.__oina = { S, act };
 render();
+try { const rq = new URLSearchParams(location.search).get('room'); if (rq) { history.replaceState(null, '', location.pathname); if (store.get('name', '')) joinRoom(rq); else S.pendingRoom = rq; } } catch (e) {}
 }
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 </script>
