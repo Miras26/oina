@@ -140,6 +140,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .city{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;pointer-events:none}.ph-d .city{animation:rise 1.6s both}
 .toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translateX(-50%);background:#2C2C2E;padding:12px 16px;border-radius:14px;font-size:15px;z-index:10;max-width:360px;text-align:center}
 @keyframes hflick{0%,100%{opacity:1}45%{opacity:1}48%{opacity:.25}52%{opacity:1}70%{opacity:.8}}@keyframes hglow{0%,100%{opacity:.55}50%{opacity:.9}}@keyframes hstripe{from{background-position:0 0}to{background-position:34px 0}}@keyframes hspin{to{transform:rotate(360deg)}}.hcard button:active{transform:scale(.97)}
+.lwp{position:fixed;left:0;right:0;bottom:0;z-index:300;max-width:480px;margin:0 auto;background:#1C1C1E;color:#fff;border-radius:24px 24px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 40px rgba(0,0,0,.55);animation:lwup .28s ease-out}@keyframes lwup{from{transform:translateY(100%)}}
 </style>
 </head>
 <body>
@@ -171,7 +172,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v31';
+const VER = 'v32';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'guard', 'putana', 'maniac', 'civ', 'armor'];
 const SINGLE = ['don', 'kom', 'doc', 'guard', 'putana', 'maniac'];
 const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5, armor: 1 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7, armor: 1 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8, armor: 1 } };
@@ -353,10 +354,17 @@ function openPhoto(f) {
 V.home = () => `<div class="scr scroll" style="gap:30px">
 <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">oina</span><button data-a="go" data-v="profile" aria-label="Профиль">${avHTML(S, 44)}</button></div>
 <p class="hint" style="margin-top:-18px">Достармен ойнайтын ойындар</p>
+${resumeHTML()}
 <div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 95% at 100% 0%,#7A0F18 0%,#2A070A 42%,#0A0A0B 78%);overflow:hidden;border-radius:28px;color:#fff"><span style="position:absolute;left:210.0px;top:0.0px;width:128.0px;height:128.0px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%);animation:hglow 4s ease-in-out infinite"></span><span style="position:absolute;left:234px;top:24px;width:80px;height:80px;border-radius:50%;background:#F4F4F5;box-shadow:inset -14px -8px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:252px;top:46px;width:15px;height:15px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:276px;top:39px;width:9px;height:9px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:282px;top:66px;width:12px;height:12px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:260px;top:74px;width:8px;height:8px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:246px;top:66px;width:6px;height:6px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:291px;top:54px;width:6px;height:6px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:270px;top:84px;width:10px;height:10px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><svg viewBox="0 0 342 132.0" width="342" height="132.0" style="position:absolute;left:0;bottom:0" aria-hidden="true"><polygon points="0,132.0 0,74.80000000000001 18,74.80000000000001 18,44.0 34,44.0 34,88.0 50,88.0 50,22.0 70,22.0 70,61.60000000000001 84,61.60000000000001 84,0.0 104,0.0 104,48.400000000000006 120,48.400000000000006 120,79.2 138,79.2 138,30.800000000000004 156,30.800000000000004 156,66.0 172,66.0 172,13.200000000000001 192,13.200000000000001 192,57.2 210,57.2 210,92.4 228,92.4 228,39.6 246,39.6 246,70.4 262,70.4 262,17.6 282,17.6 282,52.800000000000004 300,52.800000000000004 300,83.60000000000001 318,83.60000000000001 318,35.2 342,35.2 342,132.0" fill="#120708"/><rect x="56" y="22" width="5" height="6" fill="#2A2A2D"/><rect x="90" y="12" width="5" height="6" fill="#2A2A2D"/><rect x="144" y="26" width="5" height="6" fill="#2A2A2D"/><rect x="178" y="18" width="5" height="6" fill="#2A2A2D"/><rect x="250" y="30" width="5" height="6" fill="#2A2A2D"/><rect x="288" y="20" width="5" height="6" fill="#2A2A2D"/><rect x="324" y="28" width="5" height="6" fill="#2A2A2D"/><rect x="110" y="32" width="5" height="6" fill="#2A2A2D"/><rect x="196" y="30.800000000000004" width="5" height="6" fill="#E5484D" style="animation:hflick 3.4s infinite"/><rect x="62" y="66.0" width="5" height="6" fill="#E5484D" opacity=".8"/><rect x="146" y="48.400000000000006" width="5" height="6" fill="#E5484D" opacity=".55" style="animation:hflick 5.1s 1.2s infinite"/><rect x="290" y="35.2" width="5" height="6" fill="#F4F4F5" opacity=".45"/></svg><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 70%)"></span><span style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#E5484D"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:215px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Мафия</span><span style="font-size:14px;color:rgba(255,255,255,.6)">4–15 ойыншы · боттармен де ойнауға болады</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="go" data-v="setup" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">Боттармен</button><button data-a="go" data-v="lobby" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#E5484D;color:#fff">Достармен</button></div></div>
 <div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#0C0C0D;overflow:hidden;border-radius:28px;color:#fff"><svg viewBox="0 0 100 100" width="240" height="240" style="position:absolute;left:130px;top:-2px;opacity:0.5" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#FFC21A" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="none" stroke="#FFC21A" stroke-width="1.5" opacity=".6"/><circle cx="92.00" cy="50.00" r="2.2" fill="#FFC21A"/><circle cx="79.70" cy="79.70" r="2.2" fill="#FFC21A"/><circle cx="50.00" cy="92.00" r="2.2" fill="#FFC21A"/><circle cx="20.30" cy="79.70" r="2.2" fill="#FFC21A"/><circle cx="8.00" cy="50.00" r="2.2" fill="#FFC21A"/><circle cx="20.30" cy="20.30" r="2.2" fill="#FFC21A"/><circle cx="50.00" cy="8.00" r="2.2" fill="#FFC21A"/><circle cx="79.70" cy="20.30" r="2.2" fill="#FFC21A"/><g style="transform-origin:50px 50px;animation:hspin 18s linear infinite"><circle cx="50" cy="50" r="16" fill="none" stroke="#FFC21A" stroke-width="2.5"/><path d="M50 26v48M26 50h48M33 33l34 34M67 33l-34 34" stroke="#FFC21A" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#FFC21A"/></g></svg><span style="position:absolute;left:0;right:0;top:0px;height:10px;background:repeating-linear-gradient(135deg,#FFC21A 0 12px,#0E0E0F 12px 24px);background-size:34px 10px;animation:hstripe 2.4s linear infinite"></span><span style="position:absolute;left:0;right:0;top:220px;height:10px;background:repeating-linear-gradient(135deg,#FFC21A 0 12px,#0E0E0F 12px 24px);background-size:34px 10px;animation:hstripe 2.4s linear infinite"></span><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 75%)"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:215px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Бункер</span><span style="font-size:14px;color:rgba(255,255,255,.6)">4–10 ойыншы · боттармен де ойнауға болады</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="go" data-v="bk_start" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">Боттармен</button><button data-a="bksoon" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#FFC21A;color:#000">Достармен</button></div></div>
 <div><span class="lab">Жақында</span>${['Уно', 'Өтірікшілер бары', 'Покер', 'Блэкджек'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>` + (iosHint() ? IOSSHEET() : '');
 
+/* ойын жүріп жатқанда қолданба жабылса — басты бетте «Қосылу / Шығу» */
+function resumeHTML() {
+  const r = S.resume; if (!r) return '';
+  const b = r.k === 'b', col = b ? '#FFC21A' : '#E5484D', fg = b ? '#000' : '#fff';
+  return `<div class="sq" style="flex:none;margin-top:-12px;padding:16px 18px;background:#1C1C1E;border-radius:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;border-radius:5px;background:${col};box-shadow:0 0 0 4px ${col}40;flex:none"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Ойын жалғасып жатыр</span><span style="font-size:13px;color:#8E8E93">${b ? 'Бункер' : 'Мафия'} · ${esc(r.code)} бөлмесі</span></div></div><div style="display:flex;gap:8px"><button data-a="rsjoin" ${S.busy === 'rs' ? 'disabled' : ''} style="flex:1;height:44px;border-radius:22px;background:${col};color:${fg};font-size:15px;font-weight:600">${S.busy === 'rs' ? 'Қосылып жатыр…' : 'Қосылу'}</button><button data-a="rsleave" style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:600">Шығу</button></div></div>`;
+}
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const iosHint = () => isIOS && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && !store.get('ios', 0);
 const IOSSTEP = (n, ic, t) => `<div style="display:flex;align-items:center;gap:14px"><span style="width:28px;height:28px;border-radius:14px;background:#2C2C2E;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${n}</span><span style="flex:1;font-size:16px;line-height:1.35">${t}</span><span class="sq" style="width:44px;height:44px;flex:none;background:#2C2C2E;border-radius:12px;display:flex;align-items:center;justify-content:center">${ic}</span></div>`;
@@ -992,7 +1000,20 @@ function fromVerdict() {
   S.round++; startNight();
 }
 function winner() { const al = alive(), mm = al.filter(isM).length, mn = al.some((p) => p.role === 'maniac'); if (mn && al.length === 1) return 'maniac'; if (mm === 0 && !mn) return 'town'; if (mm === 0 && mn && al.length <= 2) return 'maniac'; if (mm > 0 && mm >= al.length - mm) return 'mafia'; return null; }
-function startLast() { const pl = S.pendingLast; S.pendingLast = null; S.last = { from: pl.from, ids: pl.ids, why: pl.why, done: {}, txt: {} }; enter('lastword', 20); setTimeout(() => { const i = document.getElementById('lwi'); if (i) i.focus(); }, 300); }
+function startLast() { const pl = S.pendingLast; S.pendingLast = null; const L = S.last = { from: pl.from, ids: pl.ids, why: pl.why, done: {}, txt: {}, until: srvNow() + 20000 }; setTimeout(() => { if (S.last === L) { S.last = null; lwPanel(); } }, 21000); if (pl.from === 'vote') fromVerdict(); else toDay(); lwPanel(); }
+/* соңғы сөз: ойын күтпейді, 20 секунд ішінде жазып жіберсе — чатқа түседі */
+function lwPanel() {
+  const L = S.last, el = document.getElementById('lwp'), left = L ? Math.ceil((L.until - srvNow()) / 1000) : 0;
+  const mine = L && L.ids.includes(S.myId) && !L.done[S.myId] && !S.winner && left > 0 && P(S.myId) && !['end', 'endchat', 'home', 'lobby', 'oroom'].includes(S.screen);
+  if (!mine) { if (el) el.remove(); return; }
+  if (el) { const t = el.querySelector('#lwpt'); if (t) t.textContent = left; return; }
+  const d = document.createElement('div'); d.id = 'lwp'; d.className = 'lwp';
+  d.innerHTML = `<div style="display:flex;align-items:baseline;justify-content:space-between"><b style="font-size:20px;font-weight:800">Соңғы сөзің</b><span style="font-size:15px;font-weight:600;color:#FF453A"><span id="lwpt">${left}</span> сек</span></div><span style="font-size:14px;color:#AEAEB2;line-height:1.35">Сен ${L.from === 'vote' ? 'дауыспен шығарылдың' : 'түнде өлтірілдің'}. Ойын жалғасып жатыр — жіберсең, сөзің чатқа түседі.</span><div class="send"><textarea id="lwi" rows="1" maxlength="120" placeholder="Мысалы: Әлия — мафия!" autocomplete="off" enterkeyhint="send"></textarea><button aria-label="Жіберу">${SVGSEND}</button></div>`;
+  d.querySelector('button').addEventListener('click', () => act('lw'));
+  d.querySelector('textarea').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); act('lw'); } });
+  document.body.appendChild(d);
+}
+setInterval(lwPanel, 500);
 function finishLast() {
   const L = S.last; if (!L) return; S.last = null;
   L.ids.forEach((id) => { const t = L.txt[id]; if (!t) return; if (L.from === 'vote') (S.carry = S.carry || []).push({ id, text: t }); else S.chat.push({ id, text: t, last: true }); });
@@ -1096,7 +1117,7 @@ const DO = {
   dayReady(pid) { if (S.screen !== 'day' || !P(pid).alive) return; S.hr[pid] = true; const e = document.getElementById('rdy'); if (e) e.textContent = readyN() + '/' + alive().length; if (allHumans(S.hr)) return startVote(); if (pid === S.myId) render(); },
   vote(pid, v) { if (S.screen !== 'vote' || S.vr[pid] || !P(pid).alive || v === pid) return; S.votes[pid] = v; renderVote(); },
   voteReady(pid) { if (S.screen !== 'vote' || S.votes[pid] === undefined) return; S.vr[pid] = true; if (allHumans(S.vr)) return afterVote(); renderVote(); },
-  last(pid, text) { const L = S.last; if (!L || !L.ids.includes(pid) || L.done[pid]) return; L.done[pid] = true; if (text) L.txt[pid] = String(text).slice(0, 120); if (L.ids.every((id) => L.done[id])) return finishLast(); if (pid === S.myId) render(); },
+  last(pid, text) { const L = S.last; if (!L || !L.ids.includes(pid) || L.done[pid]) return; L.done[pid] = true; const t = String(text || '').trim().slice(0, 120); if (t) { S.chat.push({ id: pid, text: t, last: true, keep: S.screen !== 'day' }); if (S.screen === 'day') renderChat(); } if (L.ids.every((id) => L.done[id])) S.last = null; lwPanel(); },
   endchat(pid, text, q) { if (!['end', 'endchat'].includes(S.screen)) return; S.endChat.push({ id: pid, text: String(text).slice(0, 200), q: q || null }); if (S.screen === 'endchat') renderEndChat(pid === S.myId); }
 };
 function I(a, ...args) { if (S.online && !S.isHost) return sendAct(a, args); return DO[a](S.myId, ...args); }
@@ -1255,7 +1276,7 @@ function presence() {
   S.presG = g;
 }
 function watchRoom(code) {
-  if (S.roomOff) S.roomOff(); if (S.privOff) S.privOff();
+  S.resume = null; if (S.roomOff) S.roomOff(); if (S.privOff) S.privOff();
   store.set('lastRoom', code);
   const ref = roomRef(code), cb = ref.on('value', (snap) => {
     const v = snap.val();
@@ -1272,7 +1293,7 @@ function watchRoom(code) {
     if (S.online && !S.isHost && v.state !== 'game') { endOnline(['end', 'endchat'].includes(S.screen) ? '' : 'Хост ойынды тоқтатты'); return; }
     if (v.state === 'game' && v.host === S.uid && !S.isHost && !S.taking) { claimHost(true); return; }
     if (v.state !== 'game' && v.host && !v.players[v.host]) { const first = Object.keys(v.players).sort()[0]; if (first === S.uid) ref.child('host').set(S.uid); }
-    if (S.online && S.isHost) { const off = {}; Object.entries(v.players).forEach(([u, p]) => { if (p.on === false) off[u] = true; }); const ch = JSON.stringify(off) !== JSON.stringify(S.off); S.off = off; if (dropLeft(v) || ch) advanceIfReady(); }
+    if (S.online && S.isHost) { const off = {}; Object.entries(v.players).forEach(([u, p]) => { if (p.on === false) off[u] = true; }); Object.keys(S.off || {}).forEach((u) => { if (off[u] || !v.players[u]) return; const p = S.players.find((x) => x.uid === u); if (!p) return; if (p.bot && p.alive) { p.bot = false; S.idle[p.id] = 0; } S.chat.push({ sys: true, text: p.name + ' қайта қосылды', keep: S.screen !== 'day' }); if (S.screen === 'day') renderChat(); }); const ch = JSON.stringify(off) !== JSON.stringify(S.off); S.off = off; if (dropLeft(v) || ch) advanceIfReady(); }
     if (!S.isHost && v.state === 'game' && v.game && v.game.s) {
       if (!S.online) { S.online = true; S.isHost = false; S.localChat = null; keepAwake(true); try { history.pushState({ g: 1 }, ''); } catch (e) {} }
       try { S.lastPub = JSON.parse(v.game.s); applyGuest(); } catch (e) {}
@@ -1474,7 +1495,7 @@ async function joinRoom(code) {
 }
 /* қолданба қайта ашылса — өз орныңа қайта кіру */
 async function rejoin(code) {
-  try { await fb(); const v = (await roomRef(code).get()).val(); if (!v || !v.players || !v.players[S.uid]) { store.set('lastRoom', null); return; } S.roomCode = code; S.myName = v.players[S.uid].name; watchRoom(code); if (v.state !== 'game' && ['home', 'lobby'].includes(S.screen)) { S.screen = 'oroom'; render(); } } catch (e) {}
+  try { await fb(); const v = (await roomRef(code).get()).val(); if (!v || !v.players || !v.players[S.uid]) { store.set('lastRoom', null); return; } if (v.state === 'game') { S.resume = { k: 'm', code }; if (S.screen === 'home') render(); return; } S.roomCode = code; S.myName = v.players[S.uid].name; watchRoom(code); if (v.state !== 'game' && ['home', 'lobby'].includes(S.screen)) { S.screen = 'oroom'; render(); } } catch (e) {}
 }
 async function leaveRoom() {
   const code = S.roomCode; if (S.roomOff) S.roomOff(); S.roomOff = null; if (S.privOff) S.privOff(); S.privOff = null; S.oroom = null; S.screen = 'lobby'; store.set('lastRoom', null); render();
@@ -1550,7 +1571,9 @@ function act(a, v) {
     case 'vote': { const vv = v === 'skip' ? 'skip' : Number(v); if (S.vr[S.myId]) return; if (S.online && !S.isHost) { S.votes[S.myId] = vv; renderVote(); } return I('vote', vv); }
     case 'voteReady': if (S.online && !S.isHost) { S.vr[S.myId] = true; renderVote(); } return I('voteReady');
     case 'toNightFromVerdict': return fromVerdict();
-    case 'lw': { const i = document.getElementById('lwi'); const t = i ? i.value.trim() : ''; if (S.online && !S.isHost && S.last) { S.last.done[S.myId] = true; render(); } return I('last', t); }
+    case 'rsjoin': { const r = S.resume; if (!r || r.k !== 'm' || S.busy) return; S.busy = 'rs'; render(); fb().then(async () => { const v = (await roomRef(r.code).get()).val(); S.busy = null; S.resume = null; if (!v || !v.players || !v.players[S.uid]) { store.set('lastRoom', null); toast('Бұл ойын аяқталып қойды'); return render(); } S.roomCode = r.code; S.myName = v.players[S.uid].name; watchRoom(r.code); if (v.state !== 'game') { S.screen = 'oroom'; render(); } }).catch(() => { S.busy = null; toast('Интернетке қосылу мүмкін болмады'); render(); }); return; }
+    case 'rsleave': { const r = S.resume; if (!r || r.k !== 'm') return; S.resume = null; store.set('lastRoom', null); render(); fb().then(async () => { const ref = roomRef(r.code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await roomRoot(r.code).remove(); else if (v.host === S.uid) { const on = Object.keys(v.players).filter((u) => v.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v.players).sort()[0]); } }).catch(() => {}); return; }
+    case 'lw': { const i = document.getElementById('lwi'); const t = i ? i.value.trim() : ''; if (!t) return i && i.focus(); if (S.online && !S.isHost && S.last) { S.last.done[S.myId] = true; lwPanel(); } return I('last', t); }
     case 'exit': S.exit = true; return render();
     case 'stay': S.exit = false; return render();
     case 'dtab': S.dtab = v; render(); { const c = document.getElementById('chat'); if (c) c.scrollTop = c.scrollHeight; } return;
@@ -2138,6 +2161,11 @@ function sendMine() {
 const _act = act;
 act = function (a, v) {
   if (a === 'quit' && S.bkOn) { S.exit = false; return bkLeave(); }
+  if ((a === 'rsjoin' || a === 'rsleave') && S.resume && S.resume.k === 'b') {
+    const r = S.resume; if (a === 'rsjoin') { if (S.busy) return; S.busy = 'rs'; render(); return fb().then(async () => { const v = (await bRef(r.code).get()).val(); S.busy = null; S.resume = null; if (!v || !v.players || !v.players[S.uid]) { store.set('bkLastRoom', null); toast('Бұл ойын аяқталып қойды'); return render(); } bkJoin(r.code, v); }).catch(() => { S.busy = null; toast('Интернетке қосылу мүмкін болмады'); render(); }); }
+    S.resume = null; store.set('bkLastRoom', null); render();
+    return fb().then(async () => { const ref = bRef(r.code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await bRoot(r.code).remove(); else if (v.host === S.uid) { const on = Object.keys(v.players).filter((u) => v.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v.players).sort()[0]); } }).catch(() => {});
+  }
   if (a === 'bksoon') { S.bkErr = ''; S.screen = 'bk_lobby'; return render(); }
   if (!a.startsWith('bk')) return _act(a, v);
   SND.tap(); const b = S.bk;
@@ -2157,9 +2185,10 @@ act = function (a, v) {
     case 'bkrdy': { const O = S.bkOn; if (!O || !O.room) return; const me = O.room.players[S.uid]; return bRef(O.code).child('players/' + S.uid + '/rd').set(!(me && me.rd)); }
     case 'bkstartO': return bkStart();
     case 'bkrsend': { const i = document.getElementById('bkrci'); const t = i && i.value.trim(); if (!t) return; i.value = ''; return bkSend('rchat', [t]); }
-    case 'bkready0': if (ON()) { if (HOSTO()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; bkIntroCheck(); } else bkSend('rdy0'); { const r = document.getElementById('bkr0'); if (r) { if (GUEST()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; } r.innerHTML = rdy0Txt(); } } return; }
+    case 'bkready0': if (ON() && !store.get('bktips', false)) return tipsOv(0);
+      if (ON()) { if (HOSTO()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; bkIntroCheck(); } else bkSend('rdy0'); { const r = document.getElementById('bkr0'); if (r) { if (GUEST()) { b.rdy0 = b.rdy0 || {}; b.rdy0[0] = true; } r.innerHTML = rdy0Txt(); } } return; }
       if (!store.get('bktips', false)) { b.phase = 'intro'; S.screen = 'bk_table'; render(); return tipsOv(0); } return startRound();
-    case 'bktip': if (Number(v) < 3) return tipsOv(Number(v)); store.set('bktips', true); closeOv(); return startRound();
+    case 'bktip': if (Number(v) < 3) return tipsOv(Number(v)); store.set('bktips', true); closeOv(); if (ON()) return act('bkready0'); return startRound();
     case 'bkfin': if (b.phase === 'turn' && b.speaker === 0) return GUEST() ? bkSend('fin') : endTurn(); return;
     case 'bkinfo': return infoOv();
     case 'bkgal': if (Date.now() - HOLDSUP < 350) return; return galOv(Number(v));
@@ -2253,7 +2282,7 @@ function bkPresence() {
   O.presG = g;
 }
 function bkWatch(code, host) {
-  bkUnwatch(); store.set('bkLastRoom', code);
+  bkUnwatch(); S.resume = null; store.set('bkLastRoom', code);
   const O = S.bkOn = { code, host: !!host, room: null, lastPub: '', lastEng: '', lastPriv: {}, prevOpen: null, gno: 0 };
   const ref = bRef(code), cb = ref.on('value', (sn) => {
     const v = sn.val(); if (S.bkOn !== O) return;
@@ -2266,7 +2295,7 @@ function bkWatch(code, host) {
     if (!nowHost && O.host) { O.host = false; if (O.actsOff) O.actsOff(); O.actsOff = null; }
     if (v.state === 'lobby') { if (['bk_table', 'bk_vote', 'bk_exiled', 'bk_apat', 'bk_cards', 'bk_end', 'bk_endcards', 'bk_endchat'].includes(S.screen)) { S.bk = null; closeOv(); S.screen = 'bk_room'; keepAwake(false); render(); return; } if (S.screen === 'bk_room') return render(); return; }
     if (v.state === 'game' && !O.host && v.game && v.game.s) bkApply(v.game.s);
-    if (O.host) bkOffCheck();
+    if (O.host) { const off = {}; Object.keys(v.players).forEach((u) => { if (v.players[u].on === false) off[u] = 1; }); if (v.state === 'game' && S.bk && O.off0) Object.keys(O.off0).forEach((u) => { if (!off[u] && v.players[u]) { const p = S.bk.pl.find((x) => x.uid === u); if (p) sys(p.name + ' қайта қосылды'); } }); O.off0 = off; bkOffCheck(); }
   });
   O.off = () => ref.off('value', cb);
   if (O.host) bkActs();
@@ -2431,7 +2460,7 @@ joinRoom = async function (code) {
   try { await fb(); const v = (await bRef(code).get()).val(); if (v && v.kind === 'bunker') { S.bkCode = code; return bkJoin(code, v); } } catch (e) {}
   return _joinRoom(code);
 };
-setTimeout(() => { const c = store.get('bkLastRoom', null); if (c && !S.bkOn && store.get('name', '')) fb().then(async () => { const v = (await bRef(c).get()).val(); if (v && v.kind === 'bunker' && v.players && v.players[S.uid]) bkJoin(c, v); else store.set('bkLastRoom', null); }).catch(() => {}); }, 1500);
+setTimeout(() => { const c = store.get('bkLastRoom', null); if (c && !S.bkOn && store.get('name', '')) fb().then(async () => { const v = (await bRef(c).get()).val(); if (v && v.kind === 'bunker' && v.players && v.players[S.uid]) { if (v.state === 'game') { S.resume = { k: 'b', code: c }; if (S.screen === 'home') render(); } else bkJoin(c, v); } else store.set('bkLastRoom', null); }).catch(() => {}); }, 1500);
 
 const mapBack = (id) => { const a = (S.bkOn && S.bkOn.myId) || 0; return id === 0 ? a : id === a ? 0 : id; };
 
