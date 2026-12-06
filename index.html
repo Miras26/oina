@@ -102,6 +102,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .vr{position:relative;overflow:hidden;height:62px;border:none;border-radius:18px;background:var(--s);padding:0 16px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;flex:none}
 .vr .fill{position:absolute;left:0;top:0;bottom:0;background:var(--s2);transition:width .3s}
 .vr>*:not(.fill){position:relative}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:none}.vt{position:relative;overflow:hidden;height:118px;background:var(--s);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 4px;color:#fff}.vt>*{position:relative}.vt>.fill{position:absolute;left:0;right:0;bottom:0;background:var(--s2);transition:height .3s}.vt.on>.fill{background:#4A4037}.vt>.n{position:absolute;right:10px;top:8px;font-size:18px;font-weight:800}.vt .nm{font-size:14px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vt.self{opacity:.45}.vt .vav{min-height:18px}.vt .vav>span{margin-left:-5px;box-shadow:0 0 0 2px var(--s)}.vt.on .vav>span{box-shadow:0 0 0 2px #4A4037}.vt>.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.vt>.ring path{fill:none;stroke:#fff;stroke-width:5;vector-effect:non-scaling-stroke}
 .vr .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.vr .ring path{fill:none;stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke}.vav{position:relative;display:flex;align-items:center;padding-left:6px}.vav>span{margin-left:-6px;display:flex;border-radius:50%;box-shadow:0 0 0 2px var(--s)}.vr.on .vav>span{box-shadow:0 0 0 2px #4A4037}.vav .more{font-size:12px;font-weight:700;color:var(--t);margin-left:4px;box-shadow:none}.vr.on .fill{background:#4A4037}.vr.sk{background:var(--s2)}
 .vr .nm{flex:1;font-size:17px}.vr .who{font-size:13px;color:var(--t);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vr.self{opacity:1;background:transparent;border:1px solid var(--s2)}
@@ -157,7 +158,7 @@ const SVGBACK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" str
 const SVGSEND = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
 const ROLES = {
   mafia: { n: 'Мафия', m: true, col: '#8E1B26', d: 'Түнде біреуді өлтіреді', long: 'Түнде мафиямен бірге бір адамды өлтіруге таңдайсың.' },
-  don: { n: 'Дон', m: true, col: '#1C1C1E', d: 'Мафия басшысы, комиссарды іздейді', long: 'Кімді өлтіретінін сен шешесің және комиссарды іздейсің.' },
+  don: { n: 'Дон', m: true, col: '#1C1C1E', d: 'Мафия басшысы, соңғы шешім соныкі', long: 'Түнде кімді өлтіретінін соңғы болып сен шешесің.' },
   kom: { n: 'Комиссар', m: false, col: '#B8860B', d: 'Тексереді немесе атады', long: 'Түнде біреуді тексересің немесе атасың.' },
   doc: { n: 'Дәрігер', m: false, col: '#E5383B', d: 'Бір адамды құтқарады', long: 'Түнде бір адамды құтқарасың.' },
   guard: { n: 'Оққағар', m: false, col: '#2F5DA8', d: 'Біреуді күзетеді, орнына өзі өледі', long: 'Түнде біреуді күзетесің. Оған шабуыл болса, орнына өзің өлесің. Бір адамды қатарынан екі түн күзете алмайсың.' },
@@ -168,7 +169,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v19';
+const VER = 'v20';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'guard', 'putana', 'maniac', 'civ', 'armor'];
 const SINGLE = ['don', 'kom', 'doc', 'guard', 'putana', 'maniac'];
 const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5, armor: 1 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7, armor: 1 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8, armor: 1 } };
@@ -298,11 +299,11 @@ function upNick() { const e = document.getElementById('nst'), st = nickStatus(),
 const canSave = () => (S.acct || S.acctNew) ? nickOk(S.name) && S.nickTaken !== S.name : !!S.name.trim();
 V.profile = () => {
   const st = S.stats || {}, rows = ORDER.filter((k) => st[k] && st[k].g), tg = rows.reduce((a, k) => a + st[k].g, 0), tw = rows.reduce((a, k) => a + st[k].w, 0);
-  const srow = (k) => `<div class="row" style="min-height:62px;gap:14px"><span class="sq" style="width:44px;height:44px;flex:none;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center"><span style="width:40px;display:block">${iconSVG(k)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:16px"><span>${ROLES[k].n}</span><b>${st[k].w}/${st[k].g}</b></span><span style="height:6px;border-radius:3px;background:#1C1C1E;overflow:hidden"><span style="display:block;height:100%;width:${Math.round(st[k].w / st[k].g * 100)}%;background:${ROLES[k].m ? '#E5383B' : ROLES[k].solo ? '#AEAEB2' : '#30D158'};border-radius:3px"></span></span></span></div>`;
+  const srow = (k) => `<div class="sq" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px 12px;background:#1C1C1E;border-radius:22px"><span class="sq" style="width:56px;height:56px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center"><span style="width:52px;display:block">${iconSVG(k)}</span></span><span style="font-size:13px;color:#C7C7CC;text-align:center;line-height:1.2;min-height:32px;display:flex;align-items:center">${ROLES[k].n}</span><b style="font-size:20px">${st[k].w}/${st[k].g}</b><span style="width:80%;height:5px;border-radius:3px;background:#2C2C2E;overflow:hidden"><span style="display:block;height:100%;width:${Math.round(st[k].w / st[k].g * 100)}%;background:${ROLES[k].m ? '#E5383B' : ROLES[k].solo ? '#AEAEB2' : '#30D158'}"></span></span></div>`;
   return `<div class="scr" style="gap:22px"><div style="display:flex;align-items:center;justify-content:space-between"><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button><button data-a="editp" style="font-size:16px;font-weight:600;padding:10px 0">Өзгерту</button></div>
 <div style="display:flex;align-items:center;gap:16px">${avHTML(S, 80)}<span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:28px;font-weight:800;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis">${esc(S.name)}</span><span style="font-size:15px;color:#8E8E93">${S.acct ? '' : 'Қонақ · '}${tg} ойын${tg ? ' · ' + tw + ' жеңіс' : ''}</span></span></div>
 ${S.acct ? '' : `<div class="sq" style="display:flex;flex-direction:column;gap:12px;padding:20px;background:#1C1C1E;border-radius:24px"><b style="font-size:18px">Статистикаң сақталсын</b><span style="font-size:15px;color:#AEAEB2;line-height:1.4">Тіркелсең, осы телефондағы ${tg} ойының аккаунтқа көшеді, басқа телефоннан да кіре аласың.</span>${S.authErr ? `<span style="font-size:14px;color:var(--red)">${esc(S.authErr)}</span>` : ''}<button class="btn" data-a="gsign" ${S.busy ? 'disabled' : ''} style="gap:10px">${SVGG}<span>${S.busy === 'g' ? 'Кіріп жатыр…' : 'Google арқылы кіру'}</span></button></div>`}
-<div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab" style="padding-bottom:4px">Рөлдер бойынша жеңіс</span>${rows.length ? rows.map(srow).join('') : '<span class="hint" style="padding:12px 0">Әлі ойын жоқ</span>'}
+<div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab" style="padding-bottom:4px">Рөлдер бойынша жеңіс</span>${rows.length ? '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:6px">' + rows.map(srow).join('') + '</div>' : '<span class="hint" style="padding:12px 0">Әлі ойын жоқ</span>'}
 <div style="display:flex;flex-direction:column;padding-top:20px"><button class="row" data-a="go" data-v="feedback" style="width:100%;text-align:left;font-size:17px;gap:14px"><span class="pic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>Пікір жіберу</button>${S.admin ? `<button class="row" data-a="fblist" style="width:100%;text-align:left;font-size:17px;gap:14px"><span class="pic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z"/></svg></span>Пікірлер</button>` : ''}</div>
 ${S.acct ? `<div style="display:flex;flex-direction:column;padding-top:8px"><button data-a="signout" class="row" style="width:100%;text-align:left;font-size:17px">Аккаунттан шығу</button><button data-a="delask" style="height:52px;text-align:left;font-size:17px;color:var(--red)">Аккаунтты жою</button></div>` : ''}</div></div>`
   + (S.dlg === 'del' ? `<div class="sheet" data-a="delx"><div data-stop="1" style="gap:14px"><b style="font-size:22px">Аккаунтты жоясың ба?</b><span style="font-size:15px;color:#AEAEB2;line-height:1.4">Никнейм, статистика және бірге ойнағандар тізімі біржола өшеді. Қайтару мүмкін емес.</span><button class="btn" data-a="delacct" ${S.busy ? 'disabled' : ''} style="background:var(--red);color:#fff">${S.busy === 'del' ? 'Өшіріп жатыр…' : 'Жою'}</button><button class="btn" data-a="delx" style="background:#2C2C2E;color:#fff">Бас тарту</button></div></div>` : '');
@@ -456,7 +457,7 @@ function mafiaVotes() {
 function nightTargets() {
   const m = me(), r = m.role, s = S.sel, al = alive().filter((p) => p.id !== S.myId);
   if (r === 'mafia') return al.map((p) => ({ p, off: isM(p), tag: isM(p) ? ROLES[p.role].n.toLowerCase() : '' }));
-  if (r === 'don') return al.map((p) => ({ p, off: s.tab === 'check' && isM(p), tag: isM(p) ? ROLES[p.role].n.toLowerCase() : (don_note(p) || '') }));
+  if (r === 'don') return al.map((p) => ({ p, off: false, tag: isM(p) ? ROLES[p.role].n.toLowerCase() : '' }));
   if (r === 'kom') return al.map((p) => ({ p, off: false, tag: kom_note(p) }));
   if (r === 'doc') return alive().map((p) => ({ p, off: m.lastHeal === p.id, tag: m.lastHeal === p.id ? 'кеше емдедің' : '' }));
   if (r === 'putana' || r === 'guard') return al.map((p) => ({ p, off: m.lastT === p.id, tag: m.lastT === p.id ? (r === 'putana' ? 'кеше бардың' : 'кеше күзеттің') : '' }));
@@ -464,7 +465,7 @@ function nightTargets() {
 }
 const kom_note = (p) => { const n = me().notes.find((x) => x.id === p.id); return n ? n.txt : ''; };
 const don_note = (p) => { const n = me().notes.find((x) => x.id === p.id); return n ? n.txt : ''; };
-function curSel() { const s = S.sel, r = me().role; return r === 'don' ? (s.tab === 'check' ? s.check : s.kill) : s.pick; }
+function curSel() { const s = S.sel, r = me().role; return r === 'don' ? s.kill : s.pick; }
 V.night = () => {
   const m = me(), r = m.role, s = S.sel;
   if (m.alive && S.nd[S.myId] && S.online) return `<div class="scr">${header(S.round + '-түн', 'Сен — ' + ROLES[r].n.toLowerCase() + ' · <span id="tm">' + fmt(S.t) + '</span>')}<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:26px">Таңдауың қабылданды</b><span class="hint">Басқалар таңдап болғанша күт.<br>Бәрі дайын болса, таң бірден атады.</span></div><div class="specbar">Дайынсың · ${humansAlive().filter((p) => S.nd[p.id]).length}/${humansAlive().length}</div></div>`;
@@ -476,7 +477,7 @@ V.night = () => {
       hint = 'Кімді өлтіреміз?' + (alive().some((p) => p.role === 'don' && p.id !== S.myId) ? ' Соңғы шешім — донда.' : '');
       if (S.botPick) top = `<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:var(--s)" class="sq">${avHTML(S.botPick.by, 36)}<span style="display:flex;flex-direction:column"><b style="font-size:15px">${esc(S.botPick.by.name)} · ${ROLES[S.botPick.by.role].n.toLowerCase()}</b><span style="font-size:13px;color:var(--t)">«${esc(S.botPick.why)}»</span></span></div>`;
     }
-    if (r === 'don') { top = `<div class="seg"><button data-a="tab" data-v="kill" class="${s.tab !== 'check' ? 'on r' : ''}">Өлтіру</button><button data-a="tab" data-v="check" class="${s.tab === 'check' ? 'on' : ''}">Комиссарды іздеу</button></div>`; hint = s.tab === 'check' ? 'Кімнің комиссар екенін тексересің?' : 'Кімді өлтіреміз? Өз мафияңды да таңдай аласың.'; }
+    if (r === 'don') hint = 'Кімді өлтіреміз? Соңғы шешім — сенде. Өз мафияңды да таңдай аласың.';
     if (r === 'kom') hint = 'Ойыншыны таңда, сосын тексер немесе ат.';
     if (r === 'doc') hint = 'Кімді құтқарасың? Өзіңді де емдей аласың.';
     if (r === 'guard') hint = 'Кімді күзетесің? Оған шабуыл болса, орнына өзің өлесің.';
@@ -485,7 +486,7 @@ V.night = () => {
     if (r === 'civ' || r === 'armor') hint = 'Кімге күдіктенесің? Бұл тек өзіңе көрінеді.' + (r === 'armor' ? (m.armorUsed ? ' Броның жұмсалған.' : ' Броның әлі бар.') : '');
     const cur = curSel();
     const tl = nightTargets(), mateOf = (p) => (r === 'mafia' || r === 'don') && isM(p);
-    const mv = (r === 'mafia' || (r === 'don' && s.tab !== 'check')) ? mafiaVotes() : {};
+    const mv = r === 'mafia' || r === 'don' ? mafiaVotes() : {};
     const tileH = ({ p, off, tag }) => { const vs = mateOf(p) ? [] : mv[p.id] || []; return `<button class="tile ${cur === p.id ? 'on' : ''}" data-a="pick" data-v="${p.id}" ${off && !(r === 'don' && s.tab !== 'check') ? 'disabled' : ''} aria-pressed="${cur === p.id}">${avHTML(p, 50)}<span>${p.id === S.myId ? 'Өзің' : esc(p.name)}</span>${vs.length ? `<span class="tvs" aria-label="${vs.map((id) => id === S.myId ? 'Сен' : esc(P(id).name)).join(', ')} таңдады">${vs.map((id) => '<span>' + avHTML(P(id), 18) + '</span>').join('')}</span>` : `<i>${esc(tag)}</i>`}</button>`; };
     const others = tl.filter((t) => !mateOf(t.p)), mates = tl.filter((t) => mateOf(t.p));
     body = `${top}<p class="hint">${hint}</p><div class="grid">${others.map(tileH).join('')}</div>${mates.length ? `<div style="display:flex;flex-direction:column;gap:10px;margin-top:8px"><span class="lab">Командаң</span><div class="grid">${mates.map(tileH).join('')}</div></div>` : ''}`;
@@ -653,7 +654,7 @@ function sqApply(el) {
   el.style.webkitMaskImage = m; el.style.maskImage = m;
 }
 function squircles() {
-  app.querySelectorAll('.card,.tile,.vr,.dlg,.sq,.seg').forEach((el) => { sqApply(el); if (sqRO) sqRO.observe(el); });
+  app.querySelectorAll('.card,.tile,.vr,.vt,.dlg,.sq,.seg').forEach((el) => { sqApply(el); if (sqRO) sqRO.observe(el); });
 }
 function tickUI() {
   const e = document.getElementById('tm'); if (e) e.textContent = fmt(S.t);
@@ -815,8 +816,6 @@ function resolveNight() {
     else { const picks = killers.map((p) => (!p.bot ? (selOf(p).pick ?? null) : (S.botPick && S.botPick.by.id === p.id ? S.botPick.id : mafiaTarget().id))).filter((x) => x != null); if (picks.length) kill = picks.every((x) => x === picks[0]) ? picks[0] : pick(picks); }
   }
   if (mafia.length) lines.push(kill != null ? `Мафия таңдады → ${nm(kill)}` : 'Мафия ешкімді таңдамады');
-  if (don && don.bot && free(don)) { const opt = al.filter((p) => !isM(p) && !don.notes.some((n) => n.id === p.id)); const ct = S.claims && Object.keys(S.claims).map(Number).find((k) => P(k).alive && !isM(P(k)) && !don.notes.some((n) => n.id === k)); const c = ct != null ? ct : (opt.length ? pick(opt).id : null); if (c != null) { const isK = P(c).role === 'kom'; don.notes.push({ r: S.round, id: c, bad: isK, txt: isK ? 'комиссар' : 'комиссар емес' }); lines.push(`Дон ${nm(don.id)} тексерді → ${nm(c)}: ${isK ? 'комиссар' : 'комиссар емес'}`); } }
-  if (don && !don.bot && selOf(don).donCheck != null) lines.push(`Дон ${nm(don.id)} тексерді → ${nm(selOf(don).donCheck)}`);
   // kom
   let shot = null;
   const kom = al.find((p) => p.role === 'kom');
@@ -952,7 +951,8 @@ function renderVote() {
   const n = alive().length, half = Math.floor(n / 2) + 1, lock = !!S.vr[S.myId] || !me().alive;
   const voters = (t) => Object.keys(S.votes).filter((k) => S.votes[k] === t).map(Number);
   const row = (t, label, avp, self) => { const vs = voters(t), on = S.votes[S.myId] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}${self ? ' self' : ''}" data-a="vote" data-v="${t}" ${lock || self ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : '<span class="skipic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></span>'}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="vav" aria-label="${vs.map((id) => id === S.myId ? 'Сен' : esc(P(id).name)).join(', ')}">${vs.slice(0, 5).map((id) => '<span>' + avHTML(P(id), 22) + '</span>').join('')}${vs.length > 5 ? '<span class="more">+' + (vs.length - 5) + '</span>' : ''}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span>${on ? '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + sePath(6) + '"/></svg>' : ''}</button>`; };
-  vl.innerHTML = alive().map((p) => p.id === S.myId ? row(S.myId, 'Сен <small style="font-size:13px;color:var(--m);font-weight:400">· өзіңе бере алмайсың</small>', p, true) : row(p.id, esc(p.name), p)).join('') + '<div style="height:8px;flex:none"></div>' + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
+  const tile = (p) => { const t = p.id, vs = voters(t), on = S.votes[S.myId] === t, self = t === S.myId; return `<button class="vt${on ? ' on' : ''}${self ? ' self' : ''}" data-a="vote" data-v="${t}" ${lock || self ? 'disabled' : ''} aria-pressed="${on}" aria-label="${self ? 'Сен' : esc(p.name)}, ${vs.length} дауыс"><span class="fill" style="height:${Math.round(vs.length / n * 100)}%"></span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span>${avHTML(p, 44)}<span class="nm" style="font-weight:${on ? 600 : 400}">${self ? 'Сен' : esc(p.name)}</span><span class="vav">${vs.slice(0, 4).map((id) => '<span>' + avHTML(P(id), 18) + '</span>').join('')}${vs.length > 4 ? '<span class="more">+' + (vs.length - 4) + '</span>' : ''}</span>${on ? '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + sePath(1) + '"/></svg>' : ''}</button>`; };
+  vl.innerHTML = '<div class="vgrid">' + alive().map(tile).join('') + '</div><div style="height:8px;flex:none"></div>' + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
   const b = document.getElementById('vr'); if (b) { const vc = alive().filter((p) => S.votes[p.id] !== undefined).length; b.disabled = S.votes[S.myId] === undefined || !!S.vr[S.myId]; b.innerHTML = S.votes[S.myId] === undefined ? 'Алдымен дауыс бер' : SVGOK + '<span>' + (S.vr[S.myId] ? 'Дайынсың' : 'Дайынмын') + '</span><span style="font-size:15px;color:#636366">' + vc + '/' + n + ' дауыс берді</span>'; }
 }
 function resolveVote() {
@@ -1088,10 +1088,6 @@ const DO = {
       S.pscreen[pid] = 'checkres'; if (pid === S.myId) render(); return;
     }
     if (act === 'kom-shoot') ss.komAct = 'shoot';
-    if (act === 'confirm' && p.role === 'don' && ss.check != null) {
-      if (S.bn.put === pid) setPriv(pid, { toast: 'Путана келді — тексеру болмады' });
-      else { ss.donCheck = ss.check; const t = P(ss.check), isK = t.role === 'kom'; p.notes.push({ r: S.round, id: t.id, bad: isK, txt: isK ? 'комиссар' : 'комиссар емес' }); setPriv(pid, { toast: t.name + ' — ' + (isK ? 'комиссар!' : 'комиссар емес') }); }
-    }
     S.pscreen[pid] = null; markDone(pid);
   },
   chat(pid, text, q) { const p = P(pid); if (!p || !p.alive || S.screen !== 'day') return; S.spoke[pid] = true; post(pid, String(text).slice(0, 200), false, q || null); },
@@ -1539,7 +1535,7 @@ function act(a, v) {
     case 'roomstart': return startGame(S.room.filter((p) => p.ready));
     case 'toNight': return I('reveal');
     case 'tab': S.sel.tab = v; return render();
-    case 'pick': { const id = Number(v), r = me().role; if (r === 'don') S.sel[S.sel.tab === 'check' ? 'check' : 'kill'] = id; else S.sel.pick = id; if (S.online && !S.isHost) sendAct('sel', [S.sel]); return render(); }
+    case 'pick': { const id = Number(v), r = me().role; if (r === 'don') S.sel.kill = id; else S.sel.pick = id; if (S.online && !S.isHost) sendAct('sel', [S.sel]); return render(); }
     case 'kom': return I('night', S.sel, 'kom-' + v);
     case 'tipn': { if (S.tip >= TIPS.length - 1) return tipsEnd(); S.tip++; const o = document.querySelector('.tipov'); if (o) o.outerHTML = tipHTML(); return tipPlace(); }
     case 'tipx': return tipsEnd();
