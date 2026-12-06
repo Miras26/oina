@@ -44,7 +44,7 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .hd b{display:block;font-size:20px;font-weight:700;white-space:nowrap}.hd small{display:block;font-size:15px;color:var(--m)}
 .x{width:44px;height:44px;border-radius:22px;background:var(--s);display:flex;align-items:center;justify-content:center;flex:none}
 .btn{height:56px;border-radius:28px;background:#fff;color:#000;font-size:17px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center;flex:none}
-.btn:disabled{background:var(--s);color:var(--m)}.btn .rnp{min-width:40px;height:30px;padding:0 10px;border-radius:15px;background:#E5E5EA;color:#000;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-left:10px;box-sizing:border-box}.btn:disabled .rnp{background:var(--s2);color:var(--m)}
+.btn:disabled{background:var(--s);color:var(--m)}.rvw{position:relative;flex:none;padding:5px;width:100%;box-sizing:border-box}.rvr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}.rvr rect{fill:none;stroke-width:3}.rvr .tr{stroke:#2A3150}.rvr .pr{stroke:#fff;stroke-dasharray:100 100;stroke-linecap:round}@keyframes rvring{from{stroke-dashoffset:0}to{stroke-dashoffset:100}}.rvn{color:#8E8E93;margin-right:8px;font-variant-numeric:tabular-nums}.btn:disabled .rvn{color:var(--m)}
 .btn.red{background:var(--redbg);color:#fff}.btn.dark{background:var(--s);color:#fff}
 .btn.red:disabled,.btn.dark:disabled{background:var(--s);color:var(--m)}
 .btn2{height:52px;border-radius:26px;border:1px solid #3A3A3C;font-size:17px;font-weight:600;width:100%;flex:none}
@@ -101,13 +101,14 @@ button:not(:disabled):active,.press:active{transform:scale(.97);opacity:.85}
 .vr{position:relative;overflow:hidden;height:62px;border:none;border-radius:18px;background:var(--s);padding:0 16px;display:flex;align-items:center;gap:12px;text-align:left;width:100%;flex:none}
 .vr .fill{position:absolute;left:0;top:0;bottom:0;background:var(--s2);transition:width .3s}
 .vr>*:not(.fill){position:relative}
-.vr.on{box-shadow:inset 0 0 0 2px #fff}.vr.on .fill{background:#4A4037}.vr.sk{background:var(--s2)}
+.vr .ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.vr .ring path{fill:none;stroke:#fff;stroke-width:4;vector-effect:non-scaling-stroke}.vav{position:relative;display:flex;align-items:center;padding-left:6px}.vav>span{margin-left:-6px;display:flex;border-radius:50%;box-shadow:0 0 0 2px var(--s)}.vr.on .vav>span{box-shadow:0 0 0 2px #4A4037}.vav .more{font-size:12px;font-weight:700;color:var(--t);margin-left:4px;box-shadow:none}.vr.on .fill{background:#4A4037}.vr.sk{background:var(--s2)}
 .vr .nm{flex:1;font-size:17px}.vr .who{font-size:13px;color:var(--t);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vr.self{opacity:1;background:transparent;border:1px solid var(--s2)}
 .skipic{width:40px;height:40px;border-radius:20px;background:var(--s);display:flex;align-items:center;justify-content:center;flex:none}.vr.on .skipic{background:#4A4037}
 .vr .n{width:22px;text-align:right;font-size:20px;font-weight:800}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:9}
 .dlg{width:100%;max-width:380px;border-radius:28px;background:var(--s);padding:28px 22px 22px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px;background:#1C1C1E;border-radius:22px}.seg3 button{height:36px;border-radius:18px;color:#AEAEB2;font-size:15px;font-weight:600}.seg3 button.on{background:#fff;color:#000}.invb{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:430px;margin:0 auto;background:#fff;color:#000;padding:16px;border-radius:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:9;animation:fade .3s}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:8}
 .sheet>div{width:100%;max-width:430px;background:#1C1C1E;border-radius:28px 28px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px;max-height:85dvh;overflow-y:auto}
 .phase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:fade .5s}
@@ -163,8 +164,10 @@ const ROLES = {
   maniac: { n: 'Маньяк', m: false, solo: true, col: '#5B2A86', d: 'Жалғыз өзі өлтіреді, жалғыз қалса жеңеді', long: 'Түнде жалғыз өзің біреуді өлтіресің. Ешкімнің жағында емессің, жалғыз қалсаң жеңесің.' },
   civ: { n: 'Бейбіт тұрғын', m: false, col: '#2E9E5B', d: 'Күндіз мафияны іздейді', long: 'Күндіз мафияны тауып, дауыспен шығар.' },
   armor: { n: 'Бронды тұрғын', m: false, col: '#2E9E5B', d: 'Түнгі шабуылдан бір рет аман қалады', long: 'Түнгі шабуылдан бір рет аман қаласың.' },
-  clean: { n: 'Мафия емес', col: '#2E9E5B' }
+  clean: { n: 'Мафия емес', col: '#2E9E5B' },
+  unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
+const VER = 'v16';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'guard', 'putana', 'maniac', 'civ', 'armor'];
 const SINGLE = ['don', 'kom', 'doc', 'guard', 'putana', 'maniac'];
 const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5, armor: 1 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7, armor: 1 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8, armor: 1 } };
@@ -213,7 +216,7 @@ async function keepAwake(on) {
 
 /* ---------- күй ---------- */
 const S = {
-  screen: store.get('name', '') ? 'home' : 'welcome',
+  screen: store.get('name', '') ? 'home' : 'signin', acct: store.get('acct', null), stats: store.get('stats', {}), set: Object.assign({ talk: 3, reveal: true }, store.get('set', {})), off: {}, recent: null, invSent: {}, invlog: {}, invite: null,
   name: store.get('name', ''), k: store.get('k', 0), c: store.get('c', 0), ph: store.get('ph', ''), crop: null,
   bots: store.get('bots', 6), snd: store.get('snd', true), vib: store.get('vib', true),
   counts: null, sheet: false, exit: false, log: false, paused: false,
@@ -223,7 +226,8 @@ const S = {
 S.counts = Object.assign({}, DEF[S.bots + 1]);
 const me = () => P(S.myId) || S.players[0];
 const humansAlive = () => alive().filter((p) => !p.bot);
-const allHumans = (m) => { const h = humansAlive(); return h.length > 0 && h.every((p) => m && m[p.id]); };
+const allHumans = (m) => { const h = humansAlive().filter((p) => !(p.uid && S.off[p.uid])); return h.length > 0 && h.every((p) => m && m[p.id]); };
+const shownRole = (p) => (S.winner || p.id === S.myId || (S.set.reveal !== false && !p.alive) || (isM(me()) && isM(p)) ? p.role : 'unk');
 const selOf = (p) => (p.id === S.myId ? S.sel : (S.rsel[p.id] || {}));
 const srvNow = () => Date.now() + (S.skew || 0);
 const P = (id) => S.players.find((p) => p.id === id);
@@ -246,8 +250,9 @@ function iconSVG(role) {
     maniac: `<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M72 196 Q68 64 140 46 Q212 64 208 196 Z" fill="#5B2A86"/><path d="M100 118 Q100 78 140 76 Q180 78 180 118 V146 Q180 180 140 180 Q100 180 100 146 Z" fill="#111"/><path d="M114 126 l22 4 M166 126 l-22 4" stroke="#fff" stroke-width="7"/><path d="M128 160 h24" stroke="#fff" stroke-width="5"/></g>`,
     putana: `<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M80 188 Q60 124 84 82 Q106 44 140 44 Q174 44 196 82 Q220 124 200 188 Q186 160 186 122 L94 122 Q94 160 80 188 Z" fill="#D6336C"/><path d="M92 104 Q92 62 140 62 Q188 62 188 104 V140 Q188 186 140 186 Q92 186 92 140 Z" fill="#fff"/><path d="M92 114 Q92 56 140 54 Q188 56 188 114 Q178 82 146 78 L140 92 L134 78 Q102 82 92 114 Z" fill="#D6336C"/><path d="M110 128 h22 M148 128 h22" stroke-width="7"/><path d="M112 120 l20 -2 M148 118 l20 2" stroke-width="5"/><path d="M140 134 l-4 10 h7" fill="none" stroke-width="6"/><path d="M128 162 q12 6 24 0" fill="none" stroke="#B3122E" stroke-width="7"/></g>`,
     guard: `<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="86" cy="128" r="15" fill="#fff"/><path d="M90 124 q-6 4 0 9" fill="none" stroke-width="6"/><circle cx="194" cy="128" r="15" fill="#fff"/><path d="M190 124 q6 4 0 9" fill="none" stroke-width="6"/><path d="M92 104 Q92 62 140 62 Q188 62 188 104 V140 Q188 186 140 186 Q92 186 92 140 Z" fill="#fff"/><path d="M94 100 V76 Q96 56 140 56 Q184 56 186 76 V100 Z" fill="#2F5DA8"/><path d="M100 116 H180 V128 Q178 140 164 140 H150 Q142 140 140 130 Q138 140 130 140 H116 Q102 140 100 128 Z" fill="#111"/><path d="M84 138 q-10 20 4 34" fill="none" stroke-width="5"/><circle cx="84" cy="134" r="5" fill="#111"/><path d="M140 142 l-4 10 h6" fill="none" stroke-width="6"/><path d="M126 164 h28" stroke-width="7"/><path d="M118 178 q22 8 44 0" fill="none" stroke-width="5"/></g>`,
-    clean: `<path d="M92 112 L126 146 L190 76" stroke="#2E9E5B" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-  }[role];
+    clean: `<path d="M92 112 L126 146 L190 76" stroke="#2E9E5B" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    unk: `<circle cx="140" cy="110" r="78" fill="#E5E5EA"/><text x="140" y="146" text-anchor="middle" font-size="110" font-weight="800" fill="#8E8E93" font-family="Inter,system-ui,sans-serif">?</text>`
+  }[role] || '';
   return `<svg viewBox="0 0 280 220" width="100%" role="img" aria-label="${ROLES[role].n}">${body}</svg>`;
 }
 function cardHTML(role, player, label, lc, w, desc, nopop, h) {
@@ -264,13 +269,49 @@ function setTheme(c) { document.body.className = c || ''; }
 
 /* ---------- экрандар ---------- */
 const V = {};
+const SVGG = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const nickOk = (n) => /^[a-z0-9_]{3,16}$/.test(n);
+V.signin = () => `<div class="scr" style="gap:20px"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-top:40px">
+<span style="font-size:64px;font-weight:800;letter-spacing:-0.04em;line-height:1">oina</span><span style="font-size:20px;color:#AEAEB2;line-height:1.35">Достармен ойнайтын ойындар.<br>Мафия, кейін Уно және басқалары.</span>
+<div style="display:flex;margin-top:18px">${[1, 2, 5, 7].map((k, i) => `<span style="display:flex;margin-left:${i ? -12 : 0}px">${avHTML({ k, c: [0, 3, 5, 6][i] }, 44)}</span>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;gap:12px">${S.authErr ? `<span style="font-size:14px;color:var(--red);text-align:center">${esc(S.authErr)}</span>` : ''}
+<button class="btn" data-a="gsign" ${S.busy ? 'disabled' : ''} style="gap:10px">${SVGG}<span>${S.busy === 'g' ? 'Кіріп жатыр…' : 'Google арқылы кіру'}</span></button>
+<button class="btn" data-a="guest" style="background:#1C1C1E;color:#fff">Қонақ ретінде ойнау</button>
+<span class="lab" style="text-align:center;line-height:1.4;padding:4px 12px 0">Тіркелсең — никнейміңді, статистикаңды және бірге ойнағандарыңды сақтаймыз. Қонақтың статистикасы тек осы телефонда қалады.</span></div></div>`;
+function nickStatus() {
+  if (!S.acct && !S.acctNew) return '';
+  const n = S.name;
+  if (!/^[a-z0-9_]*$/.test(n)) return ['Тек латын әрпі, сан және _', 'var(--red)'];
+  if (n.length < 3) return ['Кемінде 3 таңба', '#8E8E93'];
+  if (S.nickTaken === n) return ['Бұл никнейм бос емес', 'var(--red)'];
+  if (S.nickFree === n || (S.acct && S.acct.nick === n)) return ['✓ Бос', '#30D158'];
+  return ['Тексеріп жатырмын…', '#8E8E93'];
+}
+let nickT = null;
+function nickCheck() {
+  const n = S.name; clearTimeout(nickT); upNick();
+  if (!nickOk(n) || (S.acct && S.acct.nick === n)) return;
+  nickT = setTimeout(async () => { try { await fb(); const v = (await FB.db.ref('nicks/' + n).get()).val(); if (S.name !== n) return; if (v && v !== S.uid) S.nickTaken = n; else S.nickFree = n; upNick(); } catch (e) {} }, 350);
+}
+function upNick() { const e = document.getElementById('nst'), st = nickStatus(), b = document.getElementById('savep'); if (e) { e.textContent = st[0] || ''; e.style.color = st[1] || ''; } if (b) b.disabled = !canSave(); }
+const canSave = () => (S.acct || S.acctNew) ? nickOk(S.name) && S.nickTaken !== S.name : !!S.name.trim();
+V.profile = () => {
+  const st = S.stats || {}, rows = ORDER.filter((k) => st[k] && st[k].g), tg = rows.reduce((a, k) => a + st[k].g, 0), tw = rows.reduce((a, k) => a + st[k].w, 0);
+  const srow = (k) => `<div class="row" style="min-height:62px;gap:14px"><span class="sq" style="width:44px;height:44px;flex:none;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center"><span style="width:40px;display:block">${iconSVG(k)}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:16px"><span>${ROLES[k].n}</span><b>${st[k].w}/${st[k].g}</b></span><span style="height:6px;border-radius:3px;background:#1C1C1E;overflow:hidden"><span style="display:block;height:100%;width:${Math.round(st[k].w / st[k].g * 100)}%;background:${ROLES[k].m ? '#E5383B' : ROLES[k].solo ? '#AEAEB2' : '#30D158'};border-radius:3px"></span></span></span></div>`;
+  return `<div class="scr" style="gap:22px"><div style="display:flex;align-items:center;justify-content:space-between"><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button><button data-a="editp" style="font-size:16px;font-weight:600;padding:10px 0">Өзгерту</button></div>
+<div style="display:flex;align-items:center;gap:16px">${avHTML(S, 80)}<span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="font-size:28px;font-weight:800;letter-spacing:-0.02em;overflow:hidden;text-overflow:ellipsis">${esc(S.name)}</span><span style="font-size:15px;color:#8E8E93">${S.acct ? '' : 'Қонақ · '}${tg} ойын${tg ? ' · ' + tw + ' жеңіс' : ''}</span></span></div>
+${S.acct ? '' : `<div class="sq" style="display:flex;flex-direction:column;gap:12px;padding:20px;background:#1C1C1E;border-radius:24px"><b style="font-size:18px">Статистикаң сақталсын</b><span style="font-size:15px;color:#AEAEB2;line-height:1.4">Тіркелсең, осы телефондағы ${tg} ойының аккаунтқа көшеді, басқа телефоннан да кіре аласың.</span>${S.authErr ? `<span style="font-size:14px;color:var(--red)">${esc(S.authErr)}</span>` : ''}<button class="btn" data-a="gsign" ${S.busy ? 'disabled' : ''} style="gap:10px">${SVGG}<span>${S.busy === 'g' ? 'Кіріп жатыр…' : 'Google арқылы кіру'}</span></button></div>`}
+<div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab" style="padding-bottom:4px">Рөлдер бойынша жеңіс</span>${rows.length ? rows.map(srow).join('') : '<span class="hint" style="padding:12px 0">Әлі ойын жоқ</span>'}
+${S.acct ? `<div style="display:flex;flex-direction:column;padding-top:24px"><button data-a="signout" class="row" style="width:100%;text-align:left;font-size:17px">Аккаунттан шығу</button><button data-a="delask" style="height:52px;text-align:left;font-size:17px;color:var(--red)">Аккаунтты жою</button></div>` : ''}</div></div>`
+  + (S.dlg === 'del' ? `<div class="sheet" data-a="delx"><div data-stop="1" style="gap:14px"><b style="font-size:22px">Аккаунтты жоясың ба?</b><span style="font-size:15px;color:#AEAEB2;line-height:1.4">Никнейм, статистика және бірге ойнағандар тізімі біржола өшеді. Қайтару мүмкін емес.</span><button class="btn" data-a="delacct" ${S.busy ? 'disabled' : ''} style="background:var(--red);color:#fff">${S.busy === 'del' ? 'Өшіріп жатыр…' : 'Жою'}</button><button class="btn" data-a="delx" style="background:#2C2C2E;color:#fff">Бас тарту</button></div></div>` : '');
+};
 V.welcome = () => `<div class="scr scroll" style="gap:26px">
 <div><button data-a="welcomeBack" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
-<div style="margin-top:-14px"><h1 class="h1">Танысайық</h1><p class="hint" style="margin-top:8px">Атың, стикерің мен түсің.</p></div>
-<div style="display:flex;align-items:center;gap:16px"><label for="phf" aria-label="Галереядан сурет таңдау" style="position:relative;display:flex;flex:none;cursor:pointer"><span id="pv">${avHTML(S, 72)}</span><span style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:14px;background:#fff;color:#000;border:3px solid #000;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><input type="file" id="phf" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label class="lab" for="nm">Атың</label><textarea id="nm" rows="1" maxlength="14" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Мысалы, Мирас" class="sq" style="height:52px;border-radius:16px;border:none;background:#1C1C1E;font-size:17px;padding:14px 16px;resize:none;overflow:hidden;line-height:24px">${esc(S.name)}</textarea></div></div>
+<div style="margin-top:-14px"><h1 class="h1">Танысайық</h1><p class="hint" style="margin-top:8px">${S.acct || S.acctNew ? 'Никнейм, стикер мен түс. Никнейм бірегей болады, кейін өзгертуге болады.' : 'Атың, стикерің мен түсің.'}</p></div>
+<div style="display:flex;align-items:center;gap:16px"><label for="phf" aria-label="Галереядан сурет таңдау" style="position:relative;display:flex;flex:none;cursor:pointer"><span id="pv">${avHTML(S, 72)}</span><span style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:14px;background:#fff;color:#000;border:3px solid #000;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span><input type="file" id="phf" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><div style="flex:1;display:flex;flex-direction:column;gap:8px"><label class="lab" for="nm">${S.acct || S.acctNew ? 'Никнейм' : 'Атың'}</label><textarea id="nm" rows="1" maxlength="${S.acct || S.acctNew ? 16 : 14}" ${S.acct || S.acctNew ? 'autocapitalize="none" inputmode="latin"' : ''} autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Мысалы, Мирас" class="sq" style="height:52px;border-radius:16px;border:none;background:#1C1C1E;font-size:17px;padding:14px 16px;resize:none;overflow:hidden;line-height:24px">${esc(S.name)}</textarea>${S.acct || S.acctNew ? `<span id="nst" style="font-size:13px;color:${nickStatus()[1]}">${nickStatus()[0]}</span>` : ''}</div></div>
 <div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Стикер</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${STICK.map((e, i) => `<button class="sq" data-a="stk" data-v="${i}" aria-label="Стикер" style="height:50px;border-radius:14px;border:none;background:${S.k === i && !S.ph ? '#fff' : '#1C1C1E'};font-size:26px">${e}</button>`).join('')}</div></div>
 <div style="display:flex;flex-direction:column;gap:12px"><span class="lab">Фон түсі</span><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px">${COLS.map((c, i) => `<button data-a="col" data-v="${i}" aria-label="Түс" style="height:44px;border-radius:22px;border:3px solid ${S.c === i ? '#30D158' : '#2C2C2E'};background:${c}"></button>`).join('')}</div></div>
-<button class="btn" data-a="saveProfile" id="savep" style="margin-top:auto" ${S.name.trim() ? '' : 'disabled'}>Сақтау</button></div>`;
+${S.saveErr ? `<span style="font-size:14px;color:var(--red)">${esc(S.saveErr)}</span>` : ''}<button class="btn" data-a="saveProfile" id="savep" style="margin-top:auto" ${canSave() && S.busy !== 'save' ? '' : 'disabled'}>${S.busy === 'save' ? 'Сақтап жатыр…' : 'Сақтау'}</button></div>`;
 
 V.crop = () => `<div class="scr" style="gap:22px">
 <div style="display:flex;align-items:center;justify-content:space-between;height:44px"><button data-a="cropx" style="font-size:17px;color:#AEAEB2">Болдырмау</button><b style="font-size:17px">Суретті орналастыр</b><button data-a="cropok" style="font-size:17px;font-weight:600;color:#30D158">Дайын</button></div>
@@ -298,13 +339,23 @@ function openPhoto(f) {
 }
 
 V.home = () => `<div class="scr scroll" style="gap:30px">
-<div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">oina</span><button data-a="go" data-v="welcome" aria-label="Профиль">${avHTML(S, 44)}</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px"><span style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">oina</span><button data-a="go" data-v="profile" aria-label="Профиль">${avHTML(S, 44)}</button></div>
 <p class="hint" style="margin-top:-18px">Достармен ойнайтын ойындар</p>
 <div class="sq" style="display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:28px;background:#fff;color:#000">
 <div><div style="font-size:28px;font-weight:800;letter-spacing:-0.02em">Мафия</div><div style="font-size:15px;color:#48484A">4–10 ойыншы · боттармен де ойнауға болады</div></div>
 <div class="two"><button data-a="go" data-v="setup" style="height:52px;border-radius:26px;background:#000;color:#fff;font-size:16px;font-weight:600">Боттармен</button><button data-a="go" data-v="lobby" style="height:52px;border-radius:26px;background:#F2F2F5;color:#000;font-size:16px;font-weight:600">Достармен</button></div></div>
-<div><span class="lab">Жақында</span>${['Өтірікшілер бары', 'Покер', 'Блэкджек', 'Уно'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>`;
+<div><span class="lab">Жақында</span>${['Өтірікшілер бары', 'Покер', 'Блэкджек', 'Уно'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>` + (iosHint() ? IOSSHEET() : '');
 
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const iosHint = () => isIOS && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && !store.get('ios', 0);
+const IOSSTEP = (n, ic, t) => `<div style="display:flex;align-items:center;gap:14px"><span style="width:28px;height:28px;border-radius:14px;background:#2C2C2E;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">${n}</span><span style="flex:1;font-size:16px;line-height:1.35">${t}</span><span class="sq" style="width:44px;height:44px;flex:none;background:#2C2C2E;border-radius:12px;display:flex;align-items:center;justify-content:center">${ic}</span></div>`;
+const IOSSHEET = () => `<div class="sheet"><div style="gap:20px"><div style="display:flex;flex-direction:column;gap:8px"><b style="font-size:24px">oina-ны басты экранға қос</b><span style="font-size:15px;color:#AEAEB2;line-height:1.4">Сонда қолданба толық экранда ашылады, браузердің жолақтары кедергі жасамайды.</span></div>
+${IOSSTEP(1, '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A84FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>', 'Safari-дің төменгі жағындағы «Бөлісу» түймесін бас')}
+${IOSSTEP(2, '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>', 'Тізімнен «Басты экранға қосу» таңда')}
+${IOSSTEP(3, '<b style="font-size:15px;color:#0A84FF">Қосу</b>', 'Жоғарғы оң жақтағы «Қосу» түймесін бас')}
+<button class="btn" data-a="iosok">Түсінікті</button></div></div>`;
+const setRows = (pre) => `<div style="display:flex;flex-direction:column;gap:10px;padding:14px 0;border-bottom:1px solid #1C1C1E"><span style="font-size:17px">Талқылау уақыты</span><div class="seg3">${[2, 3, 5].map((m) => `<button data-a="${pre}talk" data-v="${m}" aria-pressed="${(S.set.talk || 3) === m}" class="${(S.set.talk || 3) === m ? 'on' : ''}">${m} мин</button>`).join('')}</div></div>
+<div class="row" style="min-height:64px"><span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:17px">Өлгендердің рөлін көрсету</span><span class="lab">${S.set.reveal !== false ? 'Шыққан адамның рөлі бәріне көрінеді' : 'Рөлдер ойын соңында ғана ашылады'}</span></span><button class="sw ${S.set.reveal !== false ? 'on' : ''}" role="switch" aria-checked="${S.set.reveal !== false}" aria-label="Өлгендердің рөлін көрсету" data-a="${pre}rev"><span></span></button></div>`;
 function setupInfo() {
   const n = S.bots + 1, c = S.counts, total = ORDER.reduce((a, k) => a + (c[k] || 0), 0), ms = (c.mafia || 0) + (c.don || 0);
   const txt = ORDER.filter((k) => c[k]).map((k) => (c[k] > 1 ? c[k] + ' ' : '') + ROLES[k].n.toLowerCase()).join(', ');
@@ -320,7 +371,7 @@ V.setup = () => {
 <div style="display:flex;align-items:center;gap:28px"><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="-1" ${S.bots <= 3 ? 'disabled' : ''} aria-label="Ботты азайту">−</button><span style="font-size:56px;font-weight:800;width:64px;text-align:center">${S.bots}</span><button class="step" style="width:56px;height:56px;border-radius:28px;font-size:26px" data-a="bots" data-v="1" ${S.bots >= 14 ? 'disabled' : ''} aria-label="Бот қосу">+</button></div>
 <span style="font-size:15px;color:#AEAEB2">Барлығы ${f.n} ойыншы</span></div>
 <div><button class="row" data-a="sheet" style="width:100%;text-align:left;border-color:#1C1C1E"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${f.txt}</span>${f.bal ? `<span style="font-size:13px;color:#FF9F0A">⚠ ${f.bal}</span>` : ''}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<div class="row"><span style="flex:1;font-size:17px">Дыбыс</span><button class="sw ${S.snd ? 'on' : ''}" role="switch" aria-checked="${S.snd}" aria-label="Дыбыс" data-a="snd"><span></span></button></div></div>
+${setRows('')}<div class="row"><span style="flex:1;font-size:17px">Дыбыс</span><button class="sw ${S.snd ? 'on' : ''}" role="switch" aria-checked="${S.snd}" aria-label="Дыбыс" data-a="snd"><span></span></button></div></div>
 <button class="btn" data-a="start" style="margin-top:auto" ${f.ok ? '' : 'disabled'}>${f.ok ? 'Бастау' : (f.ms < 1 ? 'Кемінде бір мафия керек' : 'Рөл саны ' + f.total + ', ойыншы ' + f.n)}</button></div>` + (S.sheet ? roleSheet() : '');
 };
 function roleSheet() {
@@ -339,6 +390,7 @@ ${S.lobbyErr ? `<span style="font-size:14px;color:var(--red)">${esc(S.lobbyErr)}
 <button class="btn" id="joinb" data-a="joinroom" style="height:52px" ${(S.joinCode || '').length === 4 && !S.busy ? '' : 'disabled'}>${S.busy === 'join' ? 'Кіріп жатыр…' : 'Кіру'}</button></div>
 <span class="lab">Досың сілтеме жіберсе, оны басқанда бөлмеге бірден кіресің.</span></div>`;
 V.oroom = () => {
+  if (S.oroom && S.oroom.settings && !S.online) S.set = Object.assign({}, S.set, S.oroom.settings);
   const r = S.oroom || {}, pl = Object.entries(r.players || {}), bots = Object.entries(r.bots || {}), host = r.host === S.uid;
   const hostName = (r.players && r.players[r.host] && r.players[r.host].name) || '';
   const n = pl.length + bots.length, c = r.counts || DEF[Math.max(4, Math.min(15, n))] || {};
@@ -351,8 +403,8 @@ V.oroom = () => {
 <div class="sq" style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--s);border-radius:22px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="lab">Бөлме коды</span><span style="font-size:30px;font-weight:800;letter-spacing:.18em">${esc(S.roomCode)}</span></span><button data-a="share" style="height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#000;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6h14v-6"/></svg>Шақыру</button></div>
 <div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab">Ойыншылар · ${n}</span>${pl.map(prow).join('')}${bots.map(brow).join('')}
 ${host ? `<button class="row" data-a="oaddbot" ${n >= 15 ? 'disabled' : ''} style="width:100%;text-align:left;font-size:17px"><span style="width:38px;height:38px;border-radius:19px;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:22px">+</span>Бот қосу</button>` : ''}
-<div class="row" style="min-height:64px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${txt.charAt(0).toUpperCase() + txt.slice(1)}${total !== n ? ' · ' + total + ' рөл / ' + n + ' ойыншы' : ''}</span></span></div></div>
-${host ? `<button class="btn" data-a="ostart" ${n >= 4 ? '' : 'disabled'}>${n < 4 ? 'Кемінде 4 ойыншы керек' : 'Бастау · ' + n + ' ойыншы'}</button>` : '<div class="specbar">Хост бастауын күтудесің…</div>'}</div>`;
+${host ? setRows('o') : ''}${S.acct ? `<button class="row" data-a="invsheet" style="width:100%;text-align:left;font-size:17px"><span style="width:38px;height:38px;border-radius:19px;background:var(--s);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></span>Достарды шақыру</button>` : ''}<${host ? 'button data-a="osheet"' : 'div'} class="row" style="min-height:64px;width:100%;text-align:left"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${txt.charAt(0).toUpperCase() + txt.slice(1)}${total !== n ? ' · ' + total + ' рөл / ' + n + ' ойыншы' : ''}</span></span></div></div>
+${host ? `<button class="btn" data-a="ostart" ${n >= 4 && total === n ? '' : 'disabled'}>${n < 4 ? 'Кемінде 4 ойыншы керек' : total !== n ? 'Рөл саны ' + total + ', ойыншы ' + n : 'Бастау · ' + n + ' ойыншы'}</button>` : '<div class="specbar">Хост бастауын күтудесің…</div>'}</div>` + (S.sheet === true ? roleSheet() : S.sheet === 'inv' ? invSheet() : '');
 };
 
 V.rules = () => `<div class="scr scroll" style="gap:22px">
@@ -361,19 +413,26 @@ V.rules = () => `<div class="scr scroll" style="gap:22px">
 <div style="display:flex;flex-direction:column;gap:12px;font-size:15px;color:#D1D1D6"><p style="margin:0"><b style="color:#fff">Мақсат.</b> Тұрғындар мафияны табады, мафия тұрғындарды азайтады.</p><p style="margin:0"><b style="color:#fff">Түн.</b> Рөлі бар адамдар жасырын әрекет жасайды.</p><p style="margin:0"><b style="color:#fff">Күн.</b> Бәрі талқылап, бір адамды дауыспен шығарады. Тең түссе — ешкім шықпайды.</p></div>
 <div style="display:flex;flex-direction:column;gap:10px">${ORDER.map((k) => `<div style="display:flex;align-items:center;gap:14px"><span class="sq" style="width:64px;background:#fff;border-radius:14px;flex:none">${iconSVG(k)}</span><span style="display:flex;flex-direction:column"><b style="font-size:15px">${ROLES[k].n}</b><span class="lab" style="font-size:13px;color:#AEAEB2">${ROLES[k].d}</span></span></div>`).join('')}</div></div>`;
 
-const rvTxt = () => { const h = humansAlive(), n = h.filter((p) => S.rv[p.id]).length; return (S.rv[S.myId] ? 'Дайынсың' : 'Дайынмын') + (h.length > 1 ? '<span class="rnp">' + n + '/' + h.length + '</span>' : ''); };
+const rvTxt = () => { const h = humansAlive(), n = h.filter((p) => S.rv[p.id]).length; return (h.length > 1 ? '<span class="rvn">' + n + '/' + h.length + '</span>' : '') + (S.rv[S.myId] ? 'Дайынсың' : 'Дайынмын'); };
+function rvRing() {
+  const sv = document.getElementById('rvr'), w = sv && sv.parentNode; if (!w) return;
+  const W = w.offsetWidth, H = w.offsetHeight; if (!W) return; sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  sv.querySelectorAll('rect').forEach((r) => { r.setAttribute('x', 1.5); r.setAttribute('y', 1.5); r.setAttribute('width', W - 3); r.setAttribute('height', H - 3); r.setAttribute('rx', (H - 3) / 2); });
+  const pr = sv.querySelector('.pr'), left = Math.max(0, ((S.deadline || 0) - srvNow()) / 1000), T = S.T || 30;
+  pr.style.animation = 'none'; pr.getBoundingClientRect(); pr.style.animation = 'rvring ' + T + 's linear forwards'; pr.style.animationDelay = -(T - left) + 's';
+}
 V.reveal = () => {
   const r = me().role, mates = isM(me()) ? S.players.filter((p) => p.id !== S.myId && isM(p)) : [];
   const side = ROLES[r].m ? 'Мафия жағы' : ROLES[r].solo ? 'Жалғыз өзің' : 'Тұрғындар жағы';
   const w = bigW(), h = bigH(0.62);
   return `<div class="scr" id="rvs" style="align-items:center;gap:14px;touch-action:none;user-select:none;-webkit-user-select:none">
-<span style="display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:4px"><b style="font-size:20px">Сенің рөлің</b><span id="tm" style="font-size:14px;font-weight:600;color:var(--m);font-variant-numeric:tabular-nums">${fmt(S.t)}</span></span>
+<b style="font-size:20px;padding-top:8px">Сенің рөлің</b>
 <div id="rc" aria-label="Рөлді көру үшін экранды басып тұр" style="width:${w}px;height:${h}px;flex:none;perspective:1400px"><div class="flip">
 <div class="face sq" style="background:repeating-linear-gradient(135deg,#10162B 0 16px,#172041 16px 18px);display:flex;align-items:center;justify-content:center"><span style="font-size:48px;font-weight:800">oina</span></div>
 <div class="face back">${cardHTML(r, S.name, side, ROLES[r].m ? '#8E1B26' : '#8C93AE', w, ROLES[r].long, true, h)}</div></div></div>
 <span style="font-size:15px;color:var(--m);text-align:center">Көру үшін экранның кез келген жерін басып тұр</span>
 ${mates.length ? '<p class="hint" style="text-align:center;font-size:15px">Командаң: ' + mates.map((p) => esc(p.name) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') + '</p>' : ''}
-<button class="btn" id="rvb" data-a="toNight" style="margin-top:auto" ${S.rv[S.myId] ? 'disabled' : ''}>${rvTxt()}</button></div>`;
+<div class="rvw" style="margin-top:auto"><svg class="rvr" id="rvr" aria-hidden="true"><rect class="tr"/><rect class="pr" pathLength="100"/></svg><button class="btn" id="rvb" data-a="toNight" ${S.rv[S.myId] ? 'disabled' : ''}>${rvTxt()}</button></div></div>`;
 };
 
 function nightTargets() {
@@ -432,7 +491,7 @@ V.phase = () => S.flow.night
 const SKY = `<svg class="sky" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B3D"/><stop offset=".45" stop-color="#C2553B"/><stop offset=".75" stop-color="#F4A259"/><stop offset="1" stop-color="#F6C87A"/></linearGradient></defs><rect width="390" height="844" fill="url(#sk)"/><circle cx="195" cy="640" r="110" fill="#FFE29A" opacity=".9"/><path d="M0 844 V700 C60 660 120 690 180 668 C250 642 320 680 390 650 V844 Z" fill="#7A2E1D" opacity=".85"/><path d="M0 844 V760 C80 730 160 770 240 745 C300 728 350 752 390 740 V844 Z" fill="#3E160F"/><path d="M0 844 V753 H48 V762 H90 V745 H132 V695 H154 V690 H180 V772 H210 V707 H258 V705 H292 V734 H322 V739 H370 V725 H362 V739 V703 H418 V844 Z" fill="#2A0F0A"/><rect x="6" y="783" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="16" y="801" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="26" y="819" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="36" y="819" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="64" y="774" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="54" y="792" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="74" y="792" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="54" y="810" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="74" y="810" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="54" y="828" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="116" y="757" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="96" y="811" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="106" y="811" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="116" y="811" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="116" y="829" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="138" y="815" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="170" y="774" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="196" y="820" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="216" y="719" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="246" y="719" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="216" y="773" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="246" y="773" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="216" y="809" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="226" y="827" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="274" y="717" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="274" y="735" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="274" y="753" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="264" y="789" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="298" y="746" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="308" y="764" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="298" y="800" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="358" y="751" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="338" y="805" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="396" y="733" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="406" y="751" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="386" y="769" width="5" height="7" fill="#FFD58A" opacity="0.5"/><rect x="386" y="787" width="5" height="7" fill="#FFD58A" opacity="0.5"/></svg>`;
 V.morning = () => {
   const d = S.deaths;
-  const cards = d.length ? d.map((p) => (d.length > 1 ? cardHTML(p.role, p.id === S.myId ? 'Сен' : p.name, 'Түнде өлтірілді', '#D70015', 165) : cardHTML(p.role, p.id === S.myId ? 'Сен' : p.name, 'Түнде өлтірілді', '#D70015', bigW(), '', false, bigH(0.62)))).join('') : `<div class="card pop" style="width:270px;height:220px;justify-content:center;gap:8px"><b style="font-size:24px">Ешкім өлмеді</b><span class="cd">Түн тыныш өтті</span></div>`;
+  const cards = d.length ? d.map((p) => (d.length > 1 ? cardHTML(shownRole(p), p.id === S.myId ? 'Сен' : p.name, 'Түнде өлтірілді', '#D70015', 165) : cardHTML(shownRole(p), p.id === S.myId ? 'Сен' : p.name, 'Түнде өлтірілді', '#D70015', bigW(), '', false, bigH(0.62)))).join('') : `<div class="card pop" style="width:270px;height:220px;justify-content:center;gap:8px"><b style="font-size:24px">Ешкім өлмеді</b><span class="cd">Түн тыныш өтті</span></div>`;
   return `${SKY}<span class="vig" style="--vc:${d.length ? 'rgba(215,0,21,.75)' : 'rgba(48,209,88,.6)'}"></span><div class="scr" style="position:relative;z-index:1"><div style="text-align:center;padding-top:30px"><div style="font-size:15px;color:#FFD9B0">${S.round}-күн</div><b style="font-size:40px;font-weight:800">Қала оянды</b></div>
 <div style="display:flex;gap:12px;justify-content:center">${cards}</div>
 <span class="mfade" style="margin-top:auto;text-align:center;font-size:15px;color:#FFE7CC">Талқылау басталады…</span></div>`;
@@ -475,8 +534,8 @@ ${me().alive ? '<button class="btn" data-a="voteReady" id="vr" style="gap:10px">
 
 V.verdict = () => {
   const o = S.out;
-  return `${o ? `<span class="vig" style="--vc:${isM(o) || ROLES[o.role].solo ? 'rgba(48,209,88,.6)' : 'rgba(215,0,21,.75)'}"></span>` : ''}<div class="scr" style="position:relative;z-index:1"><div style="text-align:center;padding-top:30px"><div style="font-size:15px;color:var(--m)">${S.round}-күн · дауыс нәтижесі</div><b style="font-size:30px;font-weight:800">${o ? S.outVotes + ' дауыспен шықты' : 'Ешкім шықпады'}</b></div>
-${o ? cardHTML(o.role, o.name, 'Дауыспен шығарылды', '#D70015', bigW(), '', false, bigH(0.62)) : `<div class="card pop" style="width:270px;height:220px;justify-content:center;gap:8px"><b style="font-size:22px">Ешкім шықпады</b><span class="cd">${esc(S.whyNone)}</span></div>`}
+  return `${o && shownRole(o) !== 'unk' ? `<span class="vig" style="--vc:${isM(o) || ROLES[o.role].solo ? 'rgba(48,209,88,.6)' : 'rgba(215,0,21,.75)'}"></span>` : ''}<div class="scr" style="position:relative;z-index:1"><div style="text-align:center;padding-top:30px"><div style="font-size:15px;color:var(--m)">${S.round}-күн · дауыс нәтижесі</div><b style="font-size:30px;font-weight:800">${o ? S.outVotes + ' дауыспен шықты' : 'Ешкім шықпады'}</b></div>
+${o ? cardHTML(shownRole(o), o.name, 'Дауыспен шығарылды', '#D70015', bigW(), '', false, bigH(0.62)) : `<div class="card pop" style="width:270px;height:220px;justify-content:center;gap:8px"><b style="font-size:22px">Ешкім шықпады</b><span class="cd">${esc(S.whyNone)}</span></div>`}
 ${!S.online || S.isHost ? '<button class="btn" data-a="toNightFromVerdict" style="margin-top:auto">Түнге өту</button>' : '<div class="specbar" style="margin-top:auto">Түн жақында басталады…</div>'}</div>`;
 };
 V.end = () => {
@@ -503,9 +562,23 @@ V.room = () => {
 <div class="scroll" style="flex:1;display:flex;flex-direction:column"><span class="lab">Ойыншылар · ${rd.length}</span>${S.room.map(row).join('')}
 <button class="row" data-a="addbot" ${S.room.length >= 15 ? 'disabled' : ''} style="width:100%;text-align:left;font-size:17px"><span style="width:38px;height:38px;border-radius:19px;background:var(--s);display:flex;align-items:center;justify-content:center;font-size:22px">+</span>Бот қосу</button>
 <button class="row" data-a="sheet" style="width:100%;text-align:left"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px">Рөлдер</span><span class="lab">${f.txt}</span>${f.bal ? `<span style="font-size:13px;color:#FF9F0A">⚠ ${f.bal}</span>` : ''}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-<span class="lab" style="padding-top:14px">«Қайта ойнау» басқандар осы бөлмеге түседі. Басқаларды күте тұруға немесе бірден бастауға болады.</span></div>
+${setRows('')}<span class="lab" style="padding-top:14px">«Қайта ойнау» басқандар осы бөлмеге түседі. Басқаларды күте тұруға немесе бірден бастауға болады.</span></div>
 <button class="btn" data-a="roomstart" ${f.ok && rd.length >= 4 ? '' : 'disabled'}>${rd.length < 4 ? 'Кемінде 4 ойыншы керек' : f.ok ? 'Бастау · ' + rd.length + ' ойыншы' : 'Рөл саны ' + f.total + ', ойыншы ' + f.n}</button></div>` + (S.sheet ? roleSheet() : '');
 };
+function invSheet() {
+  const rec = S.recent, now = Date.now(), inRoom = (S.oroom && S.oroom.players) || {};
+  const row = (r) => { const sent = S.invSent[r.uid], here = !!inRoom[r.uid], lim = (S.invlog[r.uid] || []).filter((t) => now - t < 3600000).length >= 3; const lb = here ? 'Бөлмеде' : sent ? 'Шақырылды ✓' : lim ? 'Кейін' : 'Шақыру', dis = here || sent || lim;
+    return `<div class="row" style="min-height:62px;gap:14px;border-color:#2C2C2E">${avHTML(r, 40)}<span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="font-size:17px">${esc(r.nick)}</span><span class="lab">${ago(r.at)} ойнадыңдар</span></span><button data-a="invite" data-v="${esc(r.uid)}" ${dis ? 'disabled' : ''} style="height:36px;padding:0 16px;border-radius:18px;background:${dis ? '#2C2C2E' : '#fff'};color:${dis ? '#8E8E93' : '#000'};font-size:15px;font-weight:600">${lb}</button></div>`; };
+  return `<div class="sheet" data-a="sheetx"><div data-stop="1" style="gap:10px;min-height:60dvh"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:22px">Достарды шақыру</b><button data-a="sheetx" aria-label="Жабу" style="width:36px;height:36px;border-radius:18px;background:#2C2C2E;display:flex;align-items:center;justify-content:center">${SVGX}</button></div>
+<span class="lab">Бірге ойнағандар · қолданбасы ашық болса, шақыру бірден көрінеді</span>
+<div style="flex:1;display:flex;flex-direction:column">${rec == null ? '<span class="hint" style="padding:16px 0">Жүктеп жатыр…</span>' : rec.length ? rec.map(row).join('') : '<span class="hint" style="padding:16px 0">Әлі ешкіммен ойнамадың. Бірге ойнаған тіркелген достарың осында шығады.</span>'}</div>
+<span class="lab" style="text-align:center">Бір адамды сағатына 3 рет шақыруға болады</span></div></div>`;
+}
+const ago = (t) => { const d = (Date.now() - (t || 0)) / 3600000; return d < 24 ? 'Бүгін' : d < 48 ? 'Кеше' : d < 168 ? Math.floor(d / 24) + ' күн бұрын' : d < 720 ? Math.floor(d / 168) + ' апта бұрын' : 'Бұрын'; };
+function inviteBanner() {
+  const v = S.invite; if (!v || inGame()) return '';
+  return `<div class="invb" role="alert"><div style="display:flex;align-items:center;gap:12px">${avHTML(v, 44)}<span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:17px">${esc(v.nick)} сені шақырды</b><span style="font-size:14px;color:#636366">Мафия · бөлме ${esc(v.code)}${v.n ? ' · ' + v.n + ' адам' : ''}</span></span></div><div class="two"><button data-a="invno" style="height:46px;border-radius:23px;background:#F2F2F5;font-size:16px;font-weight:600">Кейін</button><button data-a="invgo" style="height:46px;border-radius:23px;background:#000;color:#fff;font-size:16px;font-weight:600">Кіру</button></div></div>`;
+}
 function roomSync() { const n = S.room.filter((p) => p.ready).length; if (n - 1 !== S.bots) { S.bots = Math.max(3, n - 1); S.counts = Object.assign({}, DEF[Math.max(4, n)]); } }
 function openRoom() {
   S.room = S.players.map((p) => ({ name: p.name, k: p.k, c: p.c, ph: p.ph, me: p.id === 0, bot: p.bot, ready: p.id === 0 || !!S.replay[p.id] }));
@@ -521,12 +594,12 @@ function render() {
   setTheme(thm);
   const oc = document.getElementById('chat'), keep = oc && oc.scrollHeight - oc.scrollTop - oc.clientHeight >= 80 ? oc.scrollTop : null;
   const vs = (S.pscreen && S.pscreen[S.myId]) || S.screen;
-  app.innerHTML = V[vs]() + (S.screen === 'day' ? tipHTML() : '') + (S.exit ? exitDlg() : '');
+  app.innerHTML = V[vs]() + (S.screen === 'day' ? tipHTML() : '') + (S.exit ? exitDlg() : '') + inviteBanner();
   if (S.screen === 'day') { renderChat(); const nc = document.getElementById('chat'); if (nc && keep != null) nc.scrollTop = keep; }
   if (S.screen === 'vote') renderVote();
   if (S.screen === 'crop') cropDraw();
   if (S.screen === 'day' && S.tip != null) tipPlace();
-  squircles();
+  squircles(); if (S.screen === 'reveal') rvRing();
   const rvs = document.getElementById('rvs');
   if (rvs) {
     const fl = rvs.querySelector('.flip');
@@ -542,15 +615,20 @@ function sqPath(w, h, r) {
 }
 const sqRO = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => sqApply(e.target))) : null;
 const seCache = {};
+const sePathC = {};
+function sePath(ar) {
+  const k = ar >= 1.5 || ar <= 0.67 ? Math.round(ar * 4) / 4 : 1; if (sePathC[k]) return sePathC[k];
+  const n = 5, px = k > 1 ? n * k : n, py = k < 1 ? n / k : n, pts = [];
+  for (let i = 0; i < 240; i++) { const t = 2 * Math.PI * i / 240, c = Math.cos(t), s = Math.sin(t); pts.push((50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / px)).toFixed(2) + ' ' + (50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / py)).toFixed(2)); }
+  return (sePathC[k] = 'M' + pts.join('L') + 'Z');
+}
 function seMask(ar) {
   const k = Math.round(ar * 4) / 4; if (seCache[k]) return seCache[k];
-  const n = 5, px = ar > 1 ? n * k : n, py = ar < 1 ? n / k : n, pts = [];
-  for (let i = 0; i < 240; i++) { const t = 2 * Math.PI * i / 240, c = Math.cos(t), s = Math.sin(t); pts.push((50 + 50 * Math.sign(c) * Math.abs(c) ** (2 / px)).toFixed(2) + ' ' + (50 + 50 * Math.sign(s) * Math.abs(s) ** (2 / py)).toFixed(2)); }
-  return (seCache[k] = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M${pts.join('L')}Z'/></svg>`)}")`);
+  return (seCache[k] = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='${sePath(ar)}'/></svg>`)}")`);
 }
 function sqApply(el) {
   const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
-  const ar = w / h; if (ar < 1.5 && ar > 0.67) return;
+  const ar = w / h, rg = el.querySelector(':scope > .ring path'); if (rg) rg.setAttribute('d', sePath(ar)); if (ar < 1.5 && ar > 0.67) return;
   const m = seMask(ar); if (el._se === m) return; el._se = m;
   el.style.webkitMaskImage = m; el.style.maskImage = m;
 }
@@ -759,7 +837,7 @@ function resolveNight() {
   S.deaths = deaths;
   S.hist.push({ r: S.round, title: S.round + '-түн', lines, res: deaths.length ? 'Өлді: ' + deaths.map((p) => nm(p.id) + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'Ешкім өлмеді', bad: deaths.length > 0 });
   S.journal.push(S.round + '-түн: ' + (deaths.length ? deaths.map((p) => p.name + ' (' + ROLES[p.role].n.toLowerCase() + ')').join(', ') : 'ешкім өлмеді'));
-  S.chat = [];
+  S.chat = S.chat.filter((m) => m.keep).map((m) => Object.assign({}, m, { keep: false }));
   if (S.carry) { S.carry.forEach((c) => S.chat.push({ id: c.id, text: c.text, last: true })); S.carry = null; }
   deaths.forEach((p) => { if (p.bot) post(p.id, botLastWord(p), true); });
   return deaths;
@@ -802,7 +880,7 @@ function tipPlace() {
 function tipsEnd() { S.tip = null; S.paused = false; ['#avr', '#rdyb'].forEach((q) => { const e = document.querySelector(q); if (e) e.style.zIndex = ''; }); store.set('tips', 1); const o = document.querySelector('.tipov'); if (o) o.remove(); }
 function startDay() {
   S.reply = null; S.hr = {}; S.ready = false; S.ev = []; S.readyBots = 0; S.pv = {}; S.votes = S.pv;
-  enter('day', 180);
+  enter('day', (S.set.talk || 3) * 60);
   const bots = alive().filter((p) => p.bot);
   const kom = bots.find((p) => p.role === 'kom');
   if (kom && !S.claims[kom.id]) { const bad = kom.notes.find((n) => n.bad && P(n.id).alive), any = kom.notes[kom.notes.length - 1]; if (bad && chance(0.85)) schedule(3 + rnd(4), () => post(kom.id, 'Мен — комиссар. ' + P(bad.id).name + ' — мафия!')); else if (any && chance(0.35)) schedule(5 + rnd(5), () => post(kom.id, 'Мен — комиссар. ' + P(any.id).name + ' — ' + any.txt + '.')); }
@@ -849,7 +927,7 @@ function renderVote() {
   const vl = document.getElementById('vl'); if (!vl) return;
   const n = alive().length, half = Math.floor(n / 2) + 1, lock = !!S.vr[S.myId] || !me().alive;
   const voters = (t) => Object.keys(S.votes).filter((k) => S.votes[k] === t).map(Number);
-  const row = (t, label, avp, self) => { const vs = voters(t), on = S.votes[S.myId] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}${self ? ' self' : ''}" data-a="vote" data-v="${t}" ${lock || self ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : '<span class="skipic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></span>'}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="who">${vs.map((id) => id === S.myId ? 'Сен' : esc(P(id).name)).join(', ')}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span></button>`; };
+  const row = (t, label, avp, self) => { const vs = voters(t), on = S.votes[S.myId] === t; return `<button class="vr ${avp ? '' : 'sk'} ${on ? 'on' : ''}${self ? ' self' : ''}" data-a="vote" data-v="${t}" ${lock || self ? 'disabled' : ''} aria-pressed="${on}"><span class="fill" style="width:${Math.round(vs.length / n * 100)}%"></span>${avp ? avHTML(avp, 40) : '<span class="skipic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></span>'}<span class="nm" style="font-weight:${on || !avp ? 600 : 400}">${label}</span><span class="vav" aria-label="${vs.map((id) => id === S.myId ? 'Сен' : esc(P(id).name)).join(', ')}">${vs.slice(0, 5).map((id) => '<span>' + avHTML(P(id), 22) + '</span>').join('')}${vs.length > 5 ? '<span class="more">+' + (vs.length - 5) + '</span>' : ''}</span><span class="n" style="color:${vs.length ? '#fff' : '#6E655C'}">${vs.length}</span>${on ? '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + sePath(6) + '"/></svg>' : ''}</button>`; };
   vl.innerHTML = alive().map((p) => p.id === S.myId ? row(S.myId, 'Сен <small style="font-size:13px;color:var(--m);font-weight:400">· өзіңе бере алмайсың</small>', p, true) : row(p.id, esc(p.name), p)).join('') + '<div style="height:8px;flex:none"></div>' + row('skip', 'Өткізу <small style="display:block;font-size:13px;color:var(--m);font-weight:400">' + half + ' дауыс жинаса, ешкім шықпайды</small>', null);
   const b = document.getElementById('vr'); if (b) { const vc = alive().filter((p) => S.votes[p.id] !== undefined).length; b.disabled = S.votes[S.myId] === undefined || !!S.vr[S.myId]; b.innerHTML = S.votes[S.myId] === undefined ? 'Алдымен дауыс бер' : SVGOK + '<span>' + (S.vr[S.myId] ? 'Дайынсың' : 'Дайынмын') + '</span><span style="font-size:15px;color:#636366">' + vc + '/' + n + ' дауыс берді</span>'; }
 }
@@ -922,7 +1000,7 @@ function finish(w) {
   if (!S.online) S.players.filter((p) => p.bot).forEach((p) => { if (chance(0.7)) setTimeout(() => { if (S.gameNo === g) replayPress(p.id); }, (20 + rnd(90)) * 1000); });
   clearInterval(S.endIv); S.endIv = setInterval(() => { if (!['end', 'endchat'].includes(S.screen) || S.gameNo !== g) return clearInterval(S.endIv); if (S.paused) return; if (S.screen === 'end') { S.sumT--; const e = document.getElementById('esec'); if (e) e.textContent = S.sumT + ' сек'; if (S.sumT <= 0) toEndChat(); return; } S.endT = Math.max(0, S.endT - 1); const t = document.getElementById('ect'); if (t) t.textContent = fmt(S.endT); if (S.endT === 0) { clearInterval(S.endIv); const i = document.getElementById('ec'); if (i) { i.disabled = true; i.placeholder = 'Чат жабылды'; } } }, 1000);
   shuffle(S.players.filter((p) => p.bot)).slice(0, 6).forEach((p, i) => setTimeout(() => { if (S.gameNo === g && ['end', 'endchat'].includes(S.screen)) endPost(p.id, endTalk(p)); }, 11500 + i * (1800 + rnd(1500))));
-  S.winner = w; S.phase = null; S.ev = []; S.screen = 'end'; S.exit = false; keepAwake(false); render();
+  S.winner = w; S.phase = null; S.ev = []; S.screen = 'end'; S.exit = false; keepAwake(false); recordEnd(); render();
   const mr = me().role, won = w === 'maniac' ? mr === 'maniac' : w === 'mafia' ? isM(me()) : !isM(me()) && mr !== 'maniac'; (won ? SND.win : SND.lose)(); buzz([200, 100, 200]);
 }
 
@@ -986,37 +1064,188 @@ async function fb() {
   const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
   if (!window.firebase) { await loadJS(v + 'firebase-app-compat.js'); await Promise.all([loadJS(v + 'firebase-auth-compat.js'), loadJS(v + 'firebase-database-compat.js')]); }
   if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
-  const cred = firebase.auth().currentUser || (await firebase.auth().signInAnonymously()).user;
-  S.uid = cred.uid; FB = { db: firebase.database() }; return FB;
+  const u0 = await new Promise((ok) => { const off = firebase.auth().onAuthStateChanged((u) => { off(); ok(u); }); });
+  const cred = u0 || (await firebase.auth().signInAnonymously()).user;
+  S.uid = cred.uid; FB = { db: firebase.database() };
+  try { firebase.database().ref('.info/serverTimeOffset').on('value', (x) => { S.skew = x.val() || 0; }); } catch (e) {}
+  try { firebase.database().ref('.info/connected').on('value', (x) => { if (x.val() && S.roomCode && S.oroom) presence(); }); } catch (e) {}
+  const q = store.get('errq', []); if (q.length) { store.set('errq', []); q.forEach((e) => FB.db.ref('logs').push(Object.assign(e, { uid: S.uid })).catch(() => {})); }
+  return FB;
 }
-const meRec = () => ({ name: S.name.trim(), k: S.k, c: S.c, at: Date.now() });
-function roomRef(code) { return FB.db.ref('rooms/' + code); }
+/* ---------- қателер журналы ---------- */
+let errN = 0;
+function logErr(msg, src) {
+  if (errN++ >= 10) return;
+  const e = { msg: String(msg || '').slice(0, 500), src: String(src || '').slice(0, 800), ver: VER, scr: S.screen, at: Date.now(), ua: navigator.userAgent.slice(0, 160) };
+  if (FB) FB.db.ref('logs').push(Object.assign(e, { uid: S.uid || '' })).catch(() => {}); else { const q = store.get('errq', []); q.push(e); store.set('errq', q.slice(-20)); }
+}
+window.addEventListener('error', (e) => logErr(e.message, (e.filename || '') + ':' + e.lineno + ' ' + ((e.error && e.error.stack) || '')));
+window.addEventListener('unhandledrejection', (e) => { const r = e.reason || {}; if (/permission_denied|PERMISSION_DENIED|network/i.test(String(r.code || r.message || r))) return; logErr('promise: ' + (r.message || r), r.stack); });
+
+/* ---------- аккаунт ---------- */
+const GP = () => new firebase.auth.GoogleAuthProvider();
+async function gSignIn() {
+  S.busy = 'g'; S.authErr = ''; render();
+  try {
+    await fb(); let res;
+    try { res = await firebase.auth().signInWithPopup(GP()); }
+    catch (e) { if (/popup-blocked|operation-not-supported|web-storage/.test(e.code || '')) { store.set('gpend', 1); return firebase.auth().signInWithRedirect(GP()); } throw e; }
+    await afterGoogle(res.user);
+  } catch (e) { S.busy = null; S.authErr = /popup-closed|cancelled-popup/.test(e.code || '') ? '' : 'Кіру мүмкін болмады. Қайта байқап көр.'; if (S.authErr) logErr('signin ' + e.code, e.message); render(); }
+}
+async function afterGoogle(u) {
+  S.uid = u.uid; const d = (await FB.db.ref('users/' + u.uid).get()).val();
+  S.busy = null;
+  if (d && d.nick) { loadAcct(d); await mergeGuestStats(); S.screen = S.pendingRoom ? 'lobby' : (S.screen === 'profile' ? 'profile' : 'home'); render(); startInvites(); if (S.pendingRoom) { const rq = S.pendingRoom; S.pendingRoom = null; joinRoom(rq); } return; }
+  S.acctNew = true; S.nickTaken = null; S.nickFree = null;
+  S.name = ((u.email || '').split('@')[0] || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 16);
+  if (!store.get('name', '')) { S.k = rnd(STICK.length); S.c = rnd(9); S.ph = ''; }
+  S.screen = 'welcome'; render(); nickCheck();
+}
+function loadAcct(d) {
+  S.acct = { uid: S.uid, nick: d.nick }; S.acctNew = false; S.name = d.nick; S.k = d.k || 0; S.c = d.c || 0; S.ph = d.ph || ''; S.stats = d.stats || {};
+  store.set('acct', S.acct); store.set('name', S.name); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph);
+}
+async function mergeGuestStats() {
+  const g = store.get('stats', {}), ks = Object.keys(g); if (!ks.length) return;
+  for (const k of ks) { const add = g[k]; await FB.db.ref('users/' + S.uid + '/stats/' + k).transaction((c) => ({ g: ((c && c.g) || 0) + add.g, w: ((c && c.w) || 0) + add.w })); S.stats[k] = { g: ((S.stats[k] && S.stats[k].g) || 0) + add.g, w: ((S.stats[k] && S.stats[k].w) || 0) + add.w }; }
+  store.set('stats', {});
+}
+async function saveAcct() {
+  const nick = S.name; S.busy = 'save'; S.saveErr = ''; render();
+  try {
+    await fb(); const uid = S.uid, old = S.acct && S.acct.nick;
+    if (nick !== old) {
+      const r = await FB.db.ref('nicks/' + nick).transaction((c) => (c == null || c === uid ? uid : undefined));
+      if (!r.committed) { S.busy = null; S.nickTaken = nick; S.saveErr = 'Бұл никнейм бос емес'; return render(); }
+      if (old) await FB.db.ref('nicks/' + old).remove();
+    }
+    await FB.db.ref('users/' + uid).update({ nick, k: S.k, c: S.c, ph: S.ph || '', upd: Date.now() });
+    const first = !S.acct; loadAcct({ nick, k: S.k, c: S.c, ph: S.ph, stats: S.stats });
+    if (first) { S.stats = {}; await mergeGuestStats(); startInvites(); }
+    S.busy = null; S.screen = 'home'; render();
+    if (S.pendingRoom) { const rq = S.pendingRoom; S.pendingRoom = null; joinRoom(rq); }
+  } catch (e) { S.busy = null; S.saveErr = 'Сақтау мүмкін болмады. Интернетті тексер.'; logErr('saveAcct', e && e.message); render(); }
+}
+function localReset() {
+  S.acct = null; S.acctNew = false; S.stats = {}; S.name = ''; S.ph = ''; S.recent = null; S.invite = null;
+  ['acct', 'name', 'ph', 'stats', 'lastRoom'].forEach((k) => store.set(k, k === 'stats' ? {} : null)); try { localStorage.removeItem('oina_name'); } catch (e) {}
+}
+async function signOut() { if (S.invOff) S.invOff(); try { await fb(); await firebase.auth().signOut(); } catch (e) {} FB = null; localReset(); S.screen = 'signin'; render(); }
+async function deleteAcct() {
+  S.busy = 'del'; render();
+  try {
+    await fb(); const u = firebase.auth().currentUser, uid = u.uid, nick = S.acct && S.acct.nick;
+    if (nick) await FB.db.ref('nicks/' + nick).remove(); await FB.db.ref('users/' + uid).remove();
+    try { await u.delete(); } catch (e) { if (e.code === 'auth/requires-recent-login') { await u.reauthenticateWithPopup(GP()); await u.delete(); } else throw e; }
+    if (S.invOff) S.invOff(); FB = null; S.busy = null; S.dlg = null; localReset(); S.screen = 'signin'; render(); toast('Аккаунт жойылды');
+  } catch (e) { S.busy = null; S.dlg = null; render(); toast('Жою мүмкін болмады. Қайта байқап көр.'); logErr('delete', e && (e.code || e.message)); }
+}
+/* ойын нәтижесін сақтау: рөл бойынша статистика және бірге ойнағандар */
+function recordEnd() {
+  if (S.statDone === S.gameNo || !S.winner) return; S.statDone = S.gameNo;
+  const m = me(), r = m.role, w = S.winner, won = w === 'maniac' ? r === 'maniac' : w === 'mafia' ? isM(m) : !isM(m) && r !== 'maniac';
+  if (!ROLES[r] || r === 'unk') return;
+  const c = S.stats[r] || { g: 0, w: 0 }; S.stats[r] = { g: c.g + 1, w: c.w + (won ? 1 : 0) };
+  if (!S.acct) return store.set('stats', S.stats);
+  fb().then(() => {
+    FB.db.ref('users/' + S.uid + '/stats/' + r).transaction((x) => ({ g: ((x && x.g) || 0) + 1, w: ((x && x.w) || 0) + (won ? 1 : 0) }));
+    if (S.online) S.players.forEach((p) => { if (p.uid && p.uid !== S.uid && p.acc) FB.db.ref('users/' + S.uid + '/recent/' + p.uid).set({ nick: p.name, k: p.k, c: p.c, at: firebase.database.ServerValue.TIMESTAMP }); });
+  }).catch(() => {});
+}
+/* шақырулар */
+async function openInvites() {
+  S.sheet = 'inv'; S.recent = null; S.invlog = {}; render();
+  try {
+    await fb(); const [rc, lg] = await Promise.all([FB.db.ref('users/' + S.uid + '/recent').get(), FB.db.ref('users/' + S.uid + '/invlog').get()]);
+    S.recent = Object.entries(rc.val() || {}).map(([uid, x]) => Object.assign({ uid }, x)).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 30);
+    S.invlog = lg.val() || {}; Object.keys(S.invlog).forEach((k) => { S.invlog[k] = Object.values(S.invlog[k] || {}); });
+  } catch (e) { S.recent = []; }
+  if (S.sheet === 'inv') render();
+}
+async function sendInvite(to) {
+  const now = Date.now(), lg = (S.invlog[to] || []).filter((t) => now - t < 3600000); if (lg.length >= 3) return;
+  S.invSent[to] = true; render();
+  try {
+    const n = Object.keys((S.oroom && S.oroom.players) || {}).length + Object.keys((S.oroom && S.oroom.bots) || {}).length;
+    await FB.db.ref('invites/' + to).push({ from: S.uid, nick: S.name, k: S.k, c: S.c, code: S.roomCode, n, at: firebase.database.ServerValue.TIMESTAMP });
+    FB.db.ref('users/' + S.uid + '/invlog/' + to).push(now); (S.invlog[to] = lg).push(now);
+  } catch (e) { S.invSent[to] = false; toast('Шақыру жіберілмеді'); render(); }
+}
+function startInvites() {
+  if (!S.acct || !FB) return; if (S.invOff) S.invOff();
+  const ref = FB.db.ref('invites/' + S.uid), cb = ref.on('child_added', (sn) => {
+    const d = sn.val(); if (!d || !d.code || srvNow() - (d.at || 0) > 15 * 60000) return sn.ref.remove();
+    if (S.roomCode === d.code) return sn.ref.remove();
+    S.invite = Object.assign({ key: sn.key }, d); if (!inGame()) render();
+  }, () => {});
+  S.invOff = () => ref.off('child_added', cb);
+}
+function dropInvite() { const v = S.invite; S.invite = null; if (v && FB) FB.db.ref('invites/' + S.uid + '/' + v.key).remove().catch(() => {}); }
+
+/* ---------- онлайн бөлме (Firebase) ---------- */
+const meRec = () => ({ name: S.myName || S.name.trim(), k: S.k, c: S.c, at: Date.now(), acc: !!S.acct, on: true });
+function roomRef(code) { return FB.db.ref('rooms/' + code + '/pub'); }
+function roomRoot(code) { return FB.db.ref('rooms/' + code); }
+/* қатысу: лоббиде шықса — өшіріледі, ойын кезінде — «байланыссыз» деп белгіленеді */
+function presence() {
+  const v = S.oroom; if (!v || !S.roomCode || !FB) return;
+  const pr = roomRef(S.roomCode).child('players/' + S.uid), g = v.state === 'game';
+  pr.onDisconnect().cancel();
+  if (g) { pr.child('on').onDisconnect().set(false); if (v.players && v.players[S.uid] && v.players[S.uid].on === false) pr.child('on').set(true); }
+  else pr.onDisconnect().remove();
+  S.presG = g;
+}
 function watchRoom(code) {
-  if (S.roomOff) S.roomOff();
+  if (S.roomOff) S.roomOff(); if (S.privOff) S.privOff();
+  store.set('lastRoom', code);
   const ref = roomRef(code), cb = ref.on('value', (snap) => {
     const v = snap.val();
-    if (S.online && S.isHost && v && v.host && v.host !== S.uid) { if (S.actsOff) S.actsOff(); S.isHost = false; endOnline('Байланыс үзілді'); if (!v.players || !v.players[S.uid]) return; }
-    if (S.online && !S.isHost && v && v.players && v.players[S.uid] && v.state === 'game') {
-      const succ = Object.keys(v.players).sort()[0];
-      if ((!v.host || !v.players[v.host]) && succ === S.uid) { ref.child('host').set(S.uid); return takeOver(v); }
-      if (v.host === S.uid) return takeOver(v);
-      if (!v.host || !v.players[v.host]) { S.oroom = v; return; }
+    if (!v || !v.players || !v.players[S.uid]) {
+      store.set('lastRoom', null);
+      if (S.online) { S.oroom = v; endOnline(v ? 'Сен ойыннан шықтың' : 'Бөлме жабылды'); }
+      if (S.screen === 'oroom' || S.screen === 'lobby') { S.roomOff && S.roomOff(); S.roomOff = null; S.oroom = null; if (S.screen === 'oroom') { toast(v ? 'Сен бөлмеден шықтың' : 'Бөлме жабылды'); S.screen = 'lobby'; render(); } }
+      return;
     }
-    if (S.online && !S.isHost && (!v || !v.players || !v.host || !v.players[v.host] || v.state !== 'game')) { endOnline(v && v.players && v.players[S.uid] ? 'Хост ойынды тоқтатты' : 'Байланыс үзілді'); if (!v || !v.players || !v.players[S.uid]) return; }
-    if (!v || !v.players || !v.players[S.uid]) { if (S.screen === 'oroom') { S.roomOff && S.roomOff(); S.roomOff = null; S.oroom = null; toast(v ? 'Сен бөлмеден шықтың' : 'Бөлме жабылды'); S.screen = 'lobby'; render(); } return; }
+    const prevState = S.oroom && S.oroom.state; S.oroom = v;
+    if ((v.state === 'game') !== !!S.presG || prevState !== v.state) presence();
+    /* басқа адам хост болды — мен қонақпын */
+    if (S.online && S.isHost && v.host !== S.uid) { if (S.actsOff) S.actsOff(); S.actsOff = null; S.isHost = false; S.tookOver = false; S.gkey = null; }
+    if (S.online && !S.isHost && v.state !== 'game') { endOnline(['end', 'endchat'].includes(S.screen) ? '' : 'Хост ойынды тоқтатты'); return; }
+    if (v.state === 'game' && v.host === S.uid && !S.isHost && !S.taking) { claimHost(true); return; }
     if (v.state !== 'game' && v.host && !v.players[v.host]) { const first = Object.keys(v.players).sort()[0]; if (first === S.uid) ref.child('host').set(S.uid); }
-    S.oroom = v;
-    if (S.online && S.isHost && dropLeft(v)) advanceIfReady();
-    if (!S.isHost && v.state === 'game' && v.game && v.game.s) { if (!S.online) { S.online = true; S.isHost = false; S.localChat = null; keepAwake(true); try { history.pushState({ g: 1 }, ''); } catch (e) {} } try { applySnap(JSON.parse(v.game.s)); } catch (e) {} return; }
+    if (S.online && S.isHost) { const off = {}; Object.entries(v.players).forEach(([u, p]) => { if (p.on === false) off[u] = true; }); const ch = JSON.stringify(off) !== JSON.stringify(S.off); S.off = off; if (dropLeft(v) || ch) advanceIfReady(); }
+    if (!S.isHost && v.state === 'game' && v.game && v.game.s) {
+      if (!S.online) { S.online = true; S.isHost = false; S.localChat = null; keepAwake(true); try { history.pushState({ g: 1 }, ''); } catch (e) {} }
+      try { S.lastPub = JSON.parse(v.game.s); applyGuest(); } catch (e) {}
+      return;
+    }
     if (S.screen === 'oroom') render();
   });
   S.roomOff = () => ref.off('value', cb);
-  const pr = ref.child('players/' + S.uid); pr.onDisconnect().remove();
-  try { firebase.database().ref('.info/serverTimeOffset').once('value', (x) => { S.skew = x.val() || 0; }); } catch (e) {}
+  const pref = roomRoot(code).child('priv/' + S.uid), pcb = pref.on('value', (sn) => { try { S.mypriv = sn.val() ? JSON.parse(sn.val()) : null; } catch (e) {} if (S.online && !S.isHost && S.lastPub) applyGuest(); }, () => {});
+  S.privOff = () => pref.off('value', pcb);
+}
+/* хост тірі ме: 12 секунд белгі болмаса, келесі адам хост болады */
+setInterval(() => {
+  const v = S.oroom; if (!S.online || S.isHost || !v || S.taking || v.state !== 'game') return;
+  const h = v.host, ph = v.players || {}, gone = !h || !ph[h] || ph[h].on === false || (v.hb && srvNow() - v.hb > 12000);
+  if (!gone) return;
+  const succ = Object.keys(ph).filter((u) => u !== h && ph[u].on !== false).sort()[0];
+  if (succ === S.uid) claimHost(false);
+}, 2000);
+async function claimHost(self) {
+  S.taking = true;
+  try {
+    if (S.oroom.host !== S.uid) await roomRef(S.roomCode).child('host').set(S.uid);
+    const e = (await roomRoot(S.roomCode).child('eng').get()).val();
+    if (e) takeOver(JSON.parse(e), self);
+  } catch (er) { logErr('claimHost', er && er.message); }
+  S.taking = false;
 }
 function dropLeft(v) {
   let ch = false;
-  S.players.forEach((p) => { if (p.uid && !p.bot && p.uid !== S.uid && !v.players[p.uid]) { p.bot = true; ch = true; if (S.screen === 'day' && p.alive && S.hr[p.id]) S.readyBots++; S.chat.push({ sys: true, text: p.name + ' шығып кетті — орнына бот ойнайды' }); if (S.screen === 'day') renderChat(); } });
+  S.players.forEach((p) => { if (p.uid && !p.bot && p.uid !== S.uid && !v.players[p.uid]) { p.bot = true; ch = true; if (S.screen === 'day' && p.alive && S.hr[p.id]) S.readyBots++; S.chat.push({ sys: true, text: p.name + ' шығып кетті — орнына бот ойнайды', keep: S.screen !== 'day' }); if (S.screen === 'day') renderChat(); } });
   return ch;
 }
 function advanceIfReady() {
@@ -1024,21 +1253,21 @@ function advanceIfReady() {
   if (S.screen === 'reveal' && allHumans(S.rv)) return startNight();
   if (S.screen === 'day' && allHumans(S.hr)) return startVote();
   if (S.screen === 'vote' && allHumans(S.vr)) return afterVote();
-  if (S.screen === 'lastword' && S.last && S.last.ids.every((id) => S.last.done[id] || P(id).bot)) return finishLast();
+  if (S.screen === 'lastword' && S.last && S.last.ids.every((id) => S.last.done[id] || P(id).bot || (P(id).uid && S.off[P(id).uid]))) return finishLast();
 }
 const engSnap = () => ({ rsel: Object.assign({}, S.rsel, { [S.myId]: S.sel }), bn: S.bn, sus: S.sus, claims: S.claims, trusted: S.trusted, komTarget: S.komTarget, journal: S.journal, hist: S.hist, pendingLast: S.pendingLast, pendingWin: S.pendingWin, carry: S.carry, nightOver: !!S.nightOver, privSeq: S.privSeq || 0, counts: S.counts });
-/* хост шығып кетсе — ойынды келесі адам жалғастырады */
-function takeOver(v) {
-  if (S.isHost || !S.online || !v.game || !v.game.s) return;
-  let sn = null; try { sn = JSON.parse(v.game.s); } catch (e) { return; }
+/* хост шығып кетсе — ойынды келесі адам жалғастырады (толық күй тек хостқа көрінетін eng түйінінде) */
+function takeOver(sn, self) {
+  if (S.isHost || !S.online || !sn) return;
   applySnap(sn); const e = sn.eng || {};
   Object.assign(S, { rsel: e.rsel || {}, bn: e.bn || {}, sus: e.sus || {}, claims: e.claims || {}, trusted: e.trusted == null ? null : e.trusted, komTarget: e.komTarget == null ? null : e.komTarget, journal: e.journal || [], hist: e.hist || [], pendingLast: e.pendingLast || null, pendingWin: e.pendingWin || null, carry: e.carry || null, nightOver: !!e.nightOver, privSeq: e.privSeq || 0, counts: e.counts || S.counts });
   if (S.rsel[S.myId]) S.sel = Object.assign({ pick: null, kill: null, check: null, tab: 'kill' }, S.rsel[S.myId]);
   if (S.screen === 'day') S.votes = S.pv;
-  S.isHost = true; S.tookOver = true; S.ev = []; S.el = 0; lastSnap = ''; S.oroom = v;
+  S.isHost = true; S.tookOver = true; S.ev = []; S.el = 0; lastSnap = ''; lastEng = ''; lastPriv = {};
   watchActs(S.roomCode);
+  const v = S.oroom || {}; S.off = {}; Object.entries(v.players || {}).forEach(([u, p]) => { if (p.on === false) S.off[u] = true; });
   dropLeft(v);
-  toast('Хост шығып кетті — ойынды енді сен жүргізесің');
+  if (!self) toast('Хост шығып кетті — ойынды енді сен жүргізесің');
   const s = S.screen, rd = S.round;
   if (s === 'phase') { if (S.flow.night) enter('night', humansAlive().length ? 30 : 8); else morningGo(S.deaths || [], winner()); }
   else if (s === 'morning') setTimeout(() => { if (S.screen === 'morning' && S.round === rd) toDay(); }, 2500);
@@ -1049,45 +1278,69 @@ function takeOver(v) {
 }
 async function hostLeave() {
   const code = S.roomCode; S.online = false; S.isHost = false; S.tookOver = false; if (S.actsOff) S.actsOff(); S.actsOff = null;
-  if (S.roomOff) S.roomOff(); S.roomOff = null; S.oroom = null; S.phase = null; S.ev = []; S.exit = false; S.last = null; S.myId = 0; S.gkey = null; keepAwake(false);
-  try { const ref = roomRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await ref.remove(); else await ref.child('host').set(Object.keys(v.players).sort()[0]); } catch (e) {}
+  if (S.roomOff) S.roomOff(); S.roomOff = null; if (S.privOff) S.privOff(); S.privOff = null; S.oroom = null; S.phase = null; S.ev = []; S.exit = false; S.last = null; S.myId = 0; S.gkey = null; keepAwake(false); store.set('lastRoom', null);
+  try { const ref = roomRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await roomRoot(code).remove(); else { const on = Object.keys(v.players).filter((u) => v.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v.players).sort()[0]); } } catch (e) {}
 }
 /* --- онлайн ойын: хост күйді жібереді, қонақтар әрекет жібереді --- */
-function sendAct(a, args) { if (!S.roomCode) return; roomRef(S.roomCode).child('acts').push({ uid: S.uid, a, p: JSON.stringify(args) }); }
+function sendAct(a, args) { if (!S.roomCode) return; roomRoot(S.roomCode).child('acts').push({ uid: S.uid, a, p: JSON.stringify(args) }); }
 function buildSnap() {
   return { screen: S.screen === 'endchat' ? 'end' : S.screen, round: S.round, flowNight: !!(S.flow && S.flow.night), dl: S.deadline || 0, T: S.T, players: S.players, chat: S.chat, votes: S.votes, pv: S.pv,
     readyBots: S.readyBots, hr: S.hr, vr: S.vr, rv: S.rv, deaths: (S.deaths || []).map((p) => p.id), out: S.out ? S.out.id : null, outVotes: S.outVotes, whyNone: S.whyNone || '', winner: S.winner, endChat: S.endChat || [],
-    endDl: S.endDl || 0, sumDl: S.sumDl || 0, botPick: S.botPick ? { by: S.botPick.by.id, id: S.botPick.id, why: S.botPick.why } : null, last: S.last, priv: S.priv, pscreen: S.pscreen, nd: S.nd, gameNo: S.gameNo || 0, replay: S.replay || {}, hostUid: S.uid, eng: engSnap() };
+    endDl: S.endDl || 0, sumDl: S.sumDl || 0, botPick: S.botPick ? { by: S.botPick.by.id, id: S.botPick.id, why: S.botPick.why } : null, last: S.last, priv: S.priv, pscreen: S.pscreen, nd: S.nd, gameNo: S.gameNo || 0, replay: S.replay || {}, hostUid: S.uid, set: S.set, eng: engSnap() };
 }
-let lastSnap = '';
+/* бәріне көрінетін нұсқа: рөлдер жасырын (өлгендердікі баптауға қарай), жеке хабарлар жоқ */
+function pubSnap(f) {
+  const showAll = !!S.winner, rev = S.set.reveal !== false;
+  return Object.assign({}, f, { players: S.players.map((p) => ({ id: p.id, name: p.name, k: p.k, c: p.c, ph: p.ph || '', bot: p.bot, uid: p.uid, acc: !!p.acc, alive: p.alive, notes: [], role: showAll || (rev && !p.alive) ? p.role : 'unk' })), priv: {}, pscreen: {}, botPick: null, eng: null });
+}
+function privFor(p) {
+  return { g: S.gameNo || 0, role: p.role, notes: p.notes || [], lastHeal: p.lastHeal, lastT: p.lastT, armorUsed: p.armorUsed, mates: isM(p) ? S.players.filter((x) => x.id !== p.id && isM(x)).map((x) => [x.id, x.role]) : [], pv: S.priv[p.id] || null, ps: S.pscreen[p.id] || null, bp: isM(p) && S.botPick ? { by: S.botPick.by.id, id: S.botPick.id, why: S.botPick.why } : null };
+}
+function applyGuest() {
+  const sn = JSON.parse(JSON.stringify(S.lastPub)), pv = S.mypriv;
+  if (pv && pv.g === sn.gameNo) {
+    const m = sn.players.find((p) => p.uid === S.uid);
+    if (m) { Object.assign(m, { role: pv.role, notes: pv.notes || [], lastHeal: pv.lastHeal, lastT: pv.lastT, armorUsed: pv.armorUsed }); sn.priv = { [m.id]: pv.pv }; sn.pscreen = { [m.id]: pv.ps }; }
+    (pv.mates || []).forEach(([id, r]) => { const x = sn.players.find((p) => p.id === id); if (x) x.role = r; });
+    sn.botPick = pv.bp;
+  }
+  applySnap(sn);
+}
+let lastSnap = '', lastEng = '', lastPriv = {}, lastHb = 0;
 setInterval(() => {
   if (!S.online || !S.isHost || !S.roomCode || !FB || (S.oroom && S.oroom.host && S.oroom.host !== S.uid)) return;
-  let str = ''; try { str = JSON.stringify(buildSnap()); } catch (e) { return; }
-  if (str === lastSnap) return; lastSnap = str;
-  roomRef(S.roomCode).child('game').set({ s: str, at: Date.now() });
+  let full = null, str = ''; try { full = buildSnap(); str = JSON.stringify(pubSnap(full)); } catch (e) { return; }
+  const root = roomRoot(S.roomCode);
+  if (str !== lastSnap) { lastSnap = str; roomRef(S.roomCode).child('game').set({ s: str, at: Date.now() }).catch(() => {}); }
+  const es = JSON.stringify(full); if (es !== lastEng) { lastEng = es; root.child('eng').set(es).catch(() => {}); }
+  S.players.forEach((p) => { if (!p.uid || p.uid === S.uid || p.bot) return; const ps = JSON.stringify(privFor(p)); if (ps !== lastPriv[p.uid]) { lastPriv[p.uid] = ps; root.child('priv/' + p.uid).set(ps).catch(() => {}); } });
+  if (Date.now() - lastHb > 4000) { lastHb = Date.now(); roomRef(S.roomCode).child('hb').set(firebase.database.ServerValue.TIMESTAMP).catch(() => {}); }
 }, 350);
 function watchActs(code) {
-  const ref = roomRef(code).child('acts');
-  ref.remove();
+  if (S.actsOff) S.actsOff();
+  const ref = roomRoot(code).child('acts');
+  ref.remove().catch(() => {});
   const cb = ref.on('child_added', (sn) => {
-    const a = sn.val(); sn.ref.remove(); if (!a || !S.online || !S.isHost) return;
+    const a = sn.val(); sn.ref.remove().catch(() => {}); if (!a || !S.online || !S.isHost) return;
     const pl = S.players.find((p) => p.uid === a.uid); if (!pl || !DO[a.a]) return;
     let args = []; try { args = JSON.parse(a.p) || []; } catch (e) {}
-    try { DO[a.a](pl.id, ...args); } catch (e) {}
-  });
+    try { DO[a.a](pl.id, ...args); } catch (e) { logErr('act ' + a.a, e && e.stack); }
+  }, () => {});
   S.actsOff = () => ref.off('child_added', cb);
 }
 function applySnap(sn) {
   const prev = S.gkey;
   S.players = sn.players || []; const mp = S.players.find((p) => p.uid === S.uid); if (!mp) return; S.myId = mp.id;
   Object.assign(S, { round: sn.round, chat: sn.chat || [], votes: sn.votes || {}, pv: sn.pv || {}, readyBots: sn.readyBots || 0, hr: sn.hr || {}, vr: sn.vr || {}, rv: sn.rv || {}, nd: sn.nd || {}, outVotes: sn.outVotes, whyNone: sn.whyNone, winner: sn.winner, endChat: sn.endChat || [], endDl: sn.endDl, sumDl: sn.sumDl, last: sn.last, priv: sn.priv || {}, pscreen: sn.pscreen || {}, gameNo: sn.gameNo, replay: sn.replay || {}, deadline: sn.dl, T: sn.T || 1 });
+  if (sn.set) S.set = Object.assign({}, S.set, sn.set);
   S.flow = { night: sn.flowNight }; S.deaths = (sn.deaths || []).map(P); S.out = sn.out != null ? P(sn.out) : null;
   S.botPick = sn.botPick ? { by: P(sn.botPick.by), id: sn.botPick.id, why: sn.botPick.why } : null;
   let scr = sn.screen; if (scr === 'end' && S.localChat === sn.gameNo) scr = 'endchat';
   S.screen = scr; S.phase = ['night', 'day', 'vote', 'lastword', 'reveal'].includes(scr) ? scr : null;
+  if ((scr === 'end' || scr === 'endchat') && S.winner) recordEnd();
   const pv = S.priv[S.myId]; if (pv) { if (pv.checkRes) S.checkRes = pv.checkRes; if (pv.toast && pv.seq !== S.tseq) { S.tseq = pv.seq; toast(pv.toast); } }
   S.t = Math.max(0, Math.ceil(((S.deadline || 0) - srvNow()) / 1000));
-  const key = [scr, S.pscreen[S.myId] || '', S.round, me().alive, S.nd[S.myId] ? 1 : 0, S.rv[S.myId] ? 1 : 0, S.hr[S.myId] ? 1 : 0, S.last ? S.last.ids.join() + (S.last.done[S.myId] ? 'd' : '') : '', S.winner || '', S.gameNo].join('|');
+  const key = [scr, S.pscreen[S.myId] || '', S.round, me().alive, me().role, S.nd[S.myId] ? 1 : 0, S.rv[S.myId] ? 1 : 0, S.hr[S.myId] ? 1 : 0, S.last ? S.last.ids.join() + (S.last.done[S.myId] ? 'd' : '') : '', S.winner || '', S.gameNo].join('|');
   if (key !== prev) { if (scr === 'night' && !(prev || '').startsWith('night|')) S.sel = { pick: null, kill: null, check: null, tab: 'kill' }; S.gkey = key; render(); if (scr === 'endchat') renderEndChat(true); if (scr === 'phase' && !S.flow.night) SND.morning(); return; }
   if (scr === 'day') { renderChat(); updAvr(); const e = document.getElementById('rdy'); if (e) e.textContent = readyN() + '/' + alive().length; }
   if (scr === 'vote') renderVote();
@@ -1101,18 +1354,19 @@ function guestTick() {
   if (S.screen === 'endchat') { S.endT = Math.max(0, Math.ceil(((S.endDl || 0) - srvNow()) / 1000)); const t = document.getElementById('ect'); if (t) t.textContent = fmt(S.endT); const i = document.getElementById('ec'); if (S.endT === 0 && i && !i.disabled) { i.disabled = true; i.placeholder = 'Чат жабылды'; } }
 }
 async function startOnline() {
-  S.tookOver = false;
+  S.tookOver = false; S.off = {};
   const r = S.oroom || {}, pl = Object.entries(r.players || {}), bots = Object.values(r.bots || {});
-  const host = pl.find(([id]) => id === r.host) || pl[0];
-  const roster = [{ me: true, uid: S.uid, name: S.name.trim(), k: S.k, c: S.c }].concat(pl.filter(([id]) => id !== S.uid).map(([id, p]) => ({ uid: id, name: p.name, k: p.k, c: p.c, bot: false }))).concat(bots.map((b) => ({ name: b.name, k: b.k, c: b.c, bot: true })));
+  const roster = [{ me: true, uid: S.uid, name: (r.players && r.players[S.uid] && r.players[S.uid].name) || S.name.trim(), k: S.k, c: S.c, acc: !!S.acct }].concat(pl.filter(([id]) => id !== S.uid).map(([id, p]) => ({ uid: id, name: p.name, k: p.k, c: p.c, acc: !!p.acc, bot: false }))).concat(bots.map((b) => ({ name: b.name, k: b.k, c: b.c, bot: true })));
   const n = roster.length; S.bots = n - 1; S.counts = Object.assign({}, r.counts || DEF[n]);
-  S.online = true; S.isHost = true; S.gameNo = (S.gameNo || 0) + 1; lastSnap = '';
+  S.set = Object.assign({ talk: 3, reveal: true }, r.settings || {});
+  S.online = true; S.isHost = true; S.gameNo = (S.gameNo || 0) + 1; lastSnap = ''; lastEng = ''; lastPriv = {};
   watchActs(S.roomCode);
-  await roomRef(S.roomCode).update({ state: 'game' });
+  await roomRef(S.roomCode).update({ state: 'game', hb: firebase.database.ServerValue.TIMESTAMP });
   startGame(roster);
 }
 function endOnline(msg) {
-  if (!S.online) return; S.online = false; S.isHost = false; S.myId = 0; S.phase = null; S.ev = []; S.last = null; S.exit = false; S.pscreen = {}; S.gkey = null; keepAwake(false);
+  if (!S.online) return; S.online = false; S.isHost = false; S.myId = 0; S.phase = null; S.ev = []; S.last = null; S.exit = false; S.pscreen = {}; S.gkey = null; S.lastPub = null; keepAwake(false);
+  S.set = Object.assign({ talk: 3, reveal: true }, store.get('set', {}));
   if (msg) toast(msg); S.screen = S.oroom && S.oroom.players && S.oroom.players[S.uid] ? 'oroom' : 'lobby'; render();
 }
 async function quitOnline() {
@@ -1120,7 +1374,7 @@ async function quitOnline() {
   S.exit = false; endOnline(); return leaveRoom();
 }
 async function backToRoom() {
-  if (S.isHost) { S.online = false; if (S.actsOff) S.actsOff(); try { await roomRef(S.roomCode).update({ state: 'lobby', game: null }); } catch (e) {} S.isHost = false; S.phase = null; S.ev = []; S.myId = 0; S.screen = 'oroom'; return render(); }
+  if (S.isHost) { S.online = false; if (S.actsOff) S.actsOff(); try { await roomRef(S.roomCode).update({ state: 'lobby', game: null }); } catch (e) {} S.isHost = false; S.phase = null; S.ev = []; S.myId = 0; S.screen = 'oroom'; S.set = Object.assign({ talk: 3, reveal: true }, store.get('set', {})); return render(); }
   S.online = false; S.myId = 0; S.phase = null; S.gkey = null; S.screen = 'oroom'; render();
 }
 async function makeRoom() {
@@ -1129,9 +1383,17 @@ async function makeRoom() {
     await fb(); const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
     let code = '';
     for (let t = 0; t < 8; t++) { code = Array.from({ length: 4 }, () => A[rnd(A.length)]).join(''); if (!(await roomRef(code).child('host').get()).exists()) break; }
-    await roomRef(code).set({ host: S.uid, state: 'lobby', created: Date.now(), players: { [S.uid]: meRec() } });
+    S.myName = S.name.trim();
+    await roomRef(code).set({ host: S.uid, state: 'lobby', created: Date.now(), settings: { talk: S.set.talk || 3, reveal: S.set.reveal !== false }, players: { [S.uid]: meRec() } });
     S.roomCode = code; watchRoom(code); S.busy = null; S.screen = 'oroom'; render();
-  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; render(); }
+  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('makeRoom', e && e.message); render(); }
+}
+/* қонақтың аты бос емес болса, соңына нөмір қосылады */
+function uniqName(v) {
+  const base = S.name.trim(); if (S.acct) return base;
+  const used = Object.entries(v.players || {}).filter(([u]) => u !== S.uid).map(([, p]) => p.name).concat(Object.values(v.bots || {}).map((b) => b.name));
+  let nm = base, i = 2; while (used.includes(nm)) nm = base + ' ' + i++;
+  return nm;
 }
 async function joinRoom(code) {
   code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
@@ -1141,16 +1403,22 @@ async function joinRoom(code) {
     await fb();
     const snap = await roomRef(code).get(), v = snap.val();
     if (!v || !v.players) { S.busy = null; S.lobbyErr = 'Мұндай бөлме табылмады'; return render(); }
+    if (v.players[S.uid]) { S.roomCode = code; S.busy = null; S.myName = v.players[S.uid].name; watchRoom(code); if (v.state !== 'game') { S.screen = 'oroom'; render(); } return; }
     if (v.state !== 'lobby') { S.busy = null; S.lobbyErr = 'Бұл бөлмеде ойын басталып кеткен'; return render(); }
     const n = Object.keys(v.players).length + Object.keys(v.bots || {}).length;
-    if (n >= 15 && !v.players[S.uid]) { S.busy = null; S.lobbyErr = 'Бөлме толы (15 ойыншы)'; return render(); }
+    if (n >= 15) { S.busy = null; S.lobbyErr = 'Бөлме толы (15 ойыншы)'; return render(); }
+    S.myName = uniqName(v);
     await roomRef(code).child('players/' + S.uid).set(meRec());
     S.roomCode = code; watchRoom(code); S.busy = null; S.screen = 'oroom'; render();
-  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; render(); }
+  } catch (e) { S.busy = null; S.lobbyErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('joinRoom', e && e.message); render(); }
+}
+/* қолданба қайта ашылса — өз орныңа қайта кіру */
+async function rejoin(code) {
+  try { await fb(); const v = (await roomRef(code).get()).val(); if (!v || !v.players || !v.players[S.uid]) { store.set('lastRoom', null); return; } S.roomCode = code; S.myName = v.players[S.uid].name; watchRoom(code); if (v.state !== 'game' && ['home', 'lobby'].includes(S.screen)) { S.screen = 'oroom'; render(); } } catch (e) {}
 }
 async function leaveRoom() {
-  const code = S.roomCode; if (S.roomOff) S.roomOff(); S.roomOff = null; S.oroom = null; S.screen = 'lobby'; render();
-  try { const ref = roomRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await ref.remove(); else if (v.host === S.uid) await ref.child('host').set(Object.keys(v.players).sort()[0]); } catch (e) {}
+  const code = S.roomCode; if (S.roomOff) S.roomOff(); S.roomOff = null; if (S.privOff) S.privOff(); S.privOff = null; S.oroom = null; S.screen = 'lobby'; store.set('lastRoom', null); render();
+  try { const ref = roomRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await roomRoot(code).remove(); else if (v.host === S.uid) await ref.child('host').set(Object.keys(v.players).sort()[0]); } catch (e) {}
 }
 async function shareRoom() {
   const url = location.origin + location.pathname + '?room=' + S.roomCode, text = 'oina — Мафия ойнайық! Бөлме коды: ' + S.roomCode;
@@ -1163,6 +1431,23 @@ function act(a, v) {
   SND.tap();
   switch (a) {
     case 'mkroom': return makeRoom();
+    case 'gsign': return gSignIn();
+    case 'guest': S.acct = null; S.acctNew = false; S.name = ''; S.screen = 'welcome'; return render();
+    case 'editp': S.saveErr = ''; S.nickTaken = null; S.nickFree = null; S.screen = 'welcome'; return render();
+    case 'signout': return signOut();
+    case 'delask': S.dlg = 'del'; return render();
+    case 'delx': S.dlg = null; return render();
+    case 'delacct': return deleteAcct();
+    case 'iosok': store.set('ios', 1); return render();
+    case 'talk': S.set.talk = Number(v); store.set('set', S.set); return render();
+    case 'rev': S.set.reveal = S.set.reveal === false; store.set('set', S.set); return render();
+    case 'otalk': S.set.talk = Number(v); store.set('set', S.set); roomRef(S.roomCode).child('settings/talk').set(Number(v)); return;
+    case 'orev': { const r = !((S.oroom && S.oroom.settings && S.oroom.settings.reveal) !== false); S.set.reveal = r; store.set('set', S.set); roomRef(S.roomCode).child('settings/reveal').set(r); return; }
+    case 'osheet': { const r = S.oroom || {}, n = Object.keys(r.players || {}).length + Object.keys(r.bots || {}).length; S.bots = n - 1; S.counts = Object.assign({}, r.counts || DEF[Math.max(4, Math.min(15, n))]); S.sheet = true; return render(); }
+    case 'invsheet': return openInvites();
+    case 'invite': return sendInvite(v);
+    case 'invgo': { const c = S.invite && S.invite.code; dropInvite(); if (S.roomCode && S.oroom) leaveRoom(); return joinRoom(c); }
+    case 'invno': dropInvite(); return render();
     case 'joinroom': return joinRoom(S.joinCode);
     case 'leaveroom': return leaveRoom();
     case 'share': return shareRoom();
@@ -1171,15 +1456,15 @@ function act(a, v) {
     case 'ostart': return startOnline();
     case 'go': if (S.online && v === 'home') { if (S.isHost) hostLeave(); else { backToRoom(); leaveRoom(); } S.screen = 'home'; return render(); } S.phase = null; S.screen = v; S.lobbyErr = ''; S.sheet = false; keepAwake(false); return render();
     case 'stk': S.k = Number(v); S.ph = ''; return render();
-    case 'welcomeBack': if (store.get('name', '')) { S.name = store.get('name', ''); S.k = store.get('k', 0); S.c = store.get('c', 0); S.ph = store.get('ph', ''); } S.screen = 'home'; return render();
+    case 'welcomeBack': if (S.acctNew) { signOut(); return; } if (!store.get('name', '')) { S.screen = 'signin'; return render(); } if (store.get('name', '')) { S.name = store.get('name', ''); S.k = store.get('k', 0); S.c = store.get('c', 0); S.ph = store.get('ph', ''); } S.screen = 'home'; return render();
     case 'cropx': S.crop = null; S.screen = 'welcome'; return render();
     case 'cropok': return cropSave();
     case 'col': S.c = Number(v); return render();
-    case 'saveProfile': store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph); S.screen = 'home'; if (S.pendingRoom) { const rq = S.pendingRoom; S.pendingRoom = null; return joinRoom(rq); } return render();
+    case 'saveProfile': if (S.acct || S.acctNew) return saveAcct(); store.set('name', S.name.trim()); store.set('k', S.k); store.set('c', S.c); store.set('ph', S.ph); S.screen = 'home'; if (S.pendingRoom) { const rq = S.pendingRoom; S.pendingRoom = null; return joinRoom(rq); } return render();
     case 'bots': S.bots = Math.min(14, Math.max(3, S.bots + Number(v))); S.counts = Object.assign({}, DEF[S.bots + 1]); store.set('bots', S.bots); return render();
     case 'sheet': S.sheet = true; return render();
     case 'sheetx': S.sheet = false; return render();
-    case 'rc': { const [k, d] = v.split(':'); S.counts[k] = (S.counts[k] || 0) + Number(d); return render(); }
+    case 'rc': { const [k, d] = v.split(':'); S.counts[k] = (S.counts[k] || 0) + Number(d); if (S.screen === 'oroom' && S.roomCode) roomRef(S.roomCode).child('counts').set(S.counts); return render(); }
     case 'snd': S.snd = !S.snd; store.set('snd', S.snd); return render();
     case 'start': return startGame();
     case 'again': if (S.online) return backToRoom(); S.replay[0] = true; return openRoom();
@@ -1222,7 +1507,7 @@ app.addEventListener('input', (e) => {
   if (e.target.tagName === 'TEXTAREA' && e.target.id !== 'nm') { e.target.style.height = 'auto'; e.target.style.height = Math.min(128, e.target.scrollHeight) + 'px'; }
   if (e.target.id === 'cz') { cropZoom(e.target.value / 100); return; }
   if (e.target.id === 'rcode') { S.joinCode = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); e.target.value = S.joinCode; const b = document.getElementById('joinb'); if (b) b.disabled = S.joinCode.length !== 4; return; }
-  if (e.target.id === 'nm') { S.name = e.target.value; const b = document.getElementById('savep'); if (b) b.disabled = !S.name.trim(); const pv = document.getElementById('pv'); if (pv) pv.innerHTML = avHTML(S, 72); }
+  if (e.target.id === 'nm') { if (S.acct || S.acctNew) { const v = e.target.value.toLowerCase().replace(/\s/g, ''); if (v !== e.target.value) e.target.value = v; S.name = v; nickCheck(); } else S.name = e.target.value; const b = document.getElementById('savep'); if (b) b.disabled = !canSave(); const pv = document.getElementById('pv'); if (pv) pv.innerHTML = avHTML(S, 72); }
 });
 app.addEventListener('change', (e) => { if (e.target.id === 'phf') { openPhoto(e.target.files && e.target.files[0]); e.target.value = ''; } });
 let swp = null;
@@ -1251,7 +1536,11 @@ app.addEventListener('keydown', (e) => {
 });
 window.__oina = { S, act, ev: (c) => eval(c) };
 render();
-try { const rq = new URLSearchParams(location.search).get('room'); if (rq) { history.replaceState(null, '', location.pathname); if (store.get('name', '')) joinRoom(rq); else S.pendingRoom = rq; } } catch (e) {}
+let rqRoom = null; try { rqRoom = new URLSearchParams(location.search).get('room'); if (rqRoom) history.replaceState(null, '', location.pathname); } catch (e) {}
+if (rqRoom) { if (store.get('name', '')) joinRoom(rqRoom); else S.pendingRoom = rqRoom; }
+else if (store.get('lastRoom', null) && store.get('name', '')) rejoin(store.get('lastRoom', null));
+if (store.get('gpend', 0)) { store.set('gpend', 0); fb().then(() => firebase.auth().getRedirectResult()).then((r) => { if (r && r.user) afterGoogle(r.user); }).catch((e) => { S.authErr = 'Кіру мүмкін болмады. Қайта байқап көр.'; render(); }); }
+else if (S.acct) fb().then(async () => { const u = firebase.auth().currentUser; if (!u || u.isAnonymous || u.uid !== S.acct.uid) return; const d = (await FB.db.ref('users/' + u.uid).get()).val(); if (d && d.nick) { const scr = S.screen; loadAcct(d); if (['home', 'profile'].includes(scr)) render(); } startInvites(); }).catch(() => {});
 }
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 </script>
