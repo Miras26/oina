@@ -172,10 +172,12 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v32';
-const ORDER = ['mafia', 'don', 'kom', 'doc', 'guard', 'putana', 'maniac', 'civ', 'armor'];
-const SINGLE = ['don', 'kom', 'doc', 'guard', 'putana', 'maniac'];
-const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 2, armor: 1 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 3, armor: 1 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4, armor: 1 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5, armor: 1 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 6, armor: 1 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7, armor: 1 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8, armor: 1 } };
+const VER = 'v33';
+const ORDER = ['mafia', 'don', 'kom', 'doc', 'putana', 'maniac', 'civ'];
+const SINGLE = ['don', 'kom', 'doc', 'putana', 'maniac'];
+// оққағар мен бронды тұрғын ойыннан алынды: ескі сандары бейбіт тұрғынға қосылады
+const cleanC = (c) => { const o = Object.assign({}, c || {}); o.civ = (o.civ || 0) + (o.guard || 0) + (o.armor || 0); delete o.guard; delete o.armor; return o; };
+const DEF = { 4: { mafia: 1, doc: 1, civ: 2 }, 5: { mafia: 1, kom: 1, doc: 1, civ: 2 }, 6: { mafia: 1, kom: 1, doc: 1, civ: 3 }, 7: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 3 }, 8: { mafia: 1, don: 1, kom: 1, doc: 1, civ: 4 }, 9: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 4 }, 10: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 5 }, 11: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 6 }, 12: { mafia: 2, don: 1, kom: 1, doc: 1, civ: 7 }, 13: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 7 }, 14: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 8 }, 15: { mafia: 3, don: 1, kom: 1, doc: 1, civ: 9 } };
 const maxMafia = (n) => (n <= 5 ? 1 : n <= 8 ? 2 : n <= 11 ? 3 : 4);
 const BOTNAMES = ['Асқар', 'Айдос', 'Дана', 'Әлия', 'Ерлан', 'Нұрлан', 'Аружан', 'Бекзат', 'Мадина', 'Тимур', 'Әсем', 'Ержан', 'Санжар', 'Ақбота', 'Ринат', 'Жанар'];
 const PERS = ['calm', 'hot', 'joke', 'quiet'];
@@ -244,7 +246,16 @@ function avHTML(p, size, dead) {
   if (p.ph) return `<span class="av${dead ? ' dead' : ''}" style="width:${size}px;height:${size}px;background:#1C1C1E url(${p.ph}) center/cover" aria-hidden="true"></span>`;
   return `<span class="av${dead ? ' dead' : ''}" style="width:${size}px;height:${size}px;background:${COLS[p.c]};font-size:${Math.round(size * 0.56)}px" aria-hidden="true">${STICK[p.k]}</span>`;
 }
-function iconSVG(role) {
+const RIMG = { mafia: 'mafia', don: 'don', kom: 'kom', doc: 'doc', putana: 'putana', maniac: 'maniac', civ: 'civ1', guard: 'civ1', armor: 'civ1' };
+// бейбіт тұрғынның екі суреті: ойыншының атына қарай біреуі
+const civArt = (who) => { const t = String(who || ''); let h = 0; for (const ch of t) h = (h * 31 + ch.codePointAt(0)) >>> 0; return t && h % 2 ? 'civ2' : 'civ1'; };
+const roleImg = (role, who) => (role === 'civ' ? civArt(who) : RIMG[role]);
+function iconSVG(role, who) {
+  const im = roleImg(role, who);
+  if (im) return `<img src="r-${im}.webp" alt="${ROLES[role].n}" draggable="false" style="display:block;width:100%;aspect-ratio:280/220;object-fit:contain">`;
+  return iconSVG0(role);
+}
+function iconSVG0(role) {
   const body = {
     mafia: `<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="86" cy="128" r="15" fill="#fff"/><path d="M90 124 q-6 4 0 9" fill="none" stroke-width="6"/><circle cx="194" cy="128" r="15" fill="#fff"/><path d="M190 124 q6 4 0 9" fill="none" stroke-width="6"/><path d="M92 104 Q92 62 140 62 Q188 62 188 104 V140 Q188 186 140 186 Q92 186 92 140 Z" fill="#fff"/><path d="M96 90 Q100 44 140 44 Q180 44 184 90 Z" fill="#8E1B26"/><path d="M98 80 H182" stroke="#fff" stroke-width="8"/><path d="M60 92 Q140 74 220 92" fill="none" stroke-width="12"/><path d="M108 128 h24" fill="none"/><path d="M110 128 a11 9 0 0 0 20 0" fill="#111" stroke-width="0"/><path d="M148 128 h24" fill="none"/><path d="M150 128 a11 9 0 0 0 20 0" fill="#111" stroke-width="0"/><path d="M106 114 l26 4 M174 114 l-26 4" stroke-width="7"/><path d="M140 132 l-6 14 h9" fill="none" stroke-width="7"/><path d="M140 150 q-14 -8 -28 4 q10 8 28 0 q18 8 28 0 q-14 -12 -28 -4 Z" fill="#111" stroke-width="4"/><path d="M164 168 l40 -6" stroke-width="10"/><path d="M204 162 l8 -1" stroke="#FF8A3D" stroke-width="10"/></g>`,
     don: `<g stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="86" cy="128" r="15" fill="#fff"/><path d="M90 124 q-6 4 0 9" fill="none" stroke-width="6"/><circle cx="194" cy="128" r="15" fill="#fff"/><path d="M190 124 q6 4 0 9" fill="none" stroke-width="6"/><path d="M92 104 Q92 62 140 62 Q188 62 188 104 V140 Q188 186 140 186 Q92 186 92 140 Z" fill="#fff"/><path d="M96 90 Q100 44 140 44 Q180 44 184 90 Z" fill="#1C1C1E"/><path d="M98 80 H182" stroke="#fff" stroke-width="8"/><path d="M60 92 Q140 74 220 92" fill="none" stroke-width="12"/><path d="M108 128 h24" fill="none"/><path d="M110 128 a11 9 0 0 0 20 0" fill="#111" stroke-width="0"/><path d="M148 128 h24" fill="none"/><path d="M150 128 a11 9 0 0 0 20 0" fill="#111" stroke-width="0"/><path d="M106 114 l26 4 M174 114 l-26 4" stroke-width="7"/><path d="M140 132 l-6 14 h9" fill="none" stroke-width="7"/><path d="M140 150 q-14 -8 -28 4 q10 8 28 0 q18 8 28 0 q-14 -12 -28 -4 Z" fill="#111" stroke-width="4"/><path d="M164 168 l40 -6" stroke-width="10"/><path d="M204 162 l8 -1" stroke="#FF8A3D" stroke-width="10"/></g>`,
@@ -262,7 +273,7 @@ function iconSVG(role) {
 }
 function cardHTML(role, player, label, lc, w, desc, nopop, h) {
   w = w || 250; h = h || Math.round(w * 1.4);
-  return `<div class="card${nopop ? '' : ' pop'}" style="width:${w}px;height:${h}px;justify-content:center"><span class="cl" style="color:${lc || '#D70015'};position:absolute;top:18px">${esc(label || '')}</span>${player ? `<span class="pn" style="font-size:${Math.max(18, Math.round(w * 0.09))}px">${esc(player)}</span>` : ''}<div style="width:${w - 28}px">${iconSVG(role)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span>${desc ? `<span class="cd">${desc}</span>` : ''}</div>`;
+  return `<div class="card${nopop ? '' : ' pop'}" style="width:${w}px;height:${h}px;justify-content:center"><span class="cl" style="color:${lc || '#D70015'};position:absolute;top:18px">${esc(label || '')}</span>${player ? `<span class="pn" style="font-size:${Math.max(18, Math.round(w * 0.09))}px">${esc(player)}</span>` : ''}<div style="width:${w - 28}px">${iconSVG(role, player)}</div><span class="rn" style="color:${ROLES[role].col}">${ROLES[role].n}</span>${desc ? `<span class="cd">${desc}</span>` : ''}</div>`;
 }
 const bigW = () => Math.min(380, (app.clientWidth || 390) - 44), bigH = (k) => Math.round((window.innerHeight || 844) * (k || 0.7));
 function toast(text) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = text; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
@@ -411,7 +422,7 @@ V.oroom = () => {
   if (S.oroom && S.oroom.settings && !S.online) S.set = Object.assign({}, S.set, S.oroom.settings);
   const r = S.oroom || {}, pl = Object.entries(r.players || {}), bots = Object.entries(r.bots || {}), host = r.host === S.uid;
   const hostName = (r.players && r.players[r.host] && r.players[r.host].name) || '';
-  const n = pl.length + bots.length, c = r.counts || DEF[Math.max(4, Math.min(15, n))] || {};
+  const n = pl.length + bots.length, c = cleanC(r.counts || DEF[Math.max(4, Math.min(15, n))] || {});
   const txt = ORDER.filter((k) => c[k]).map((k) => (c[k] > 1 ? c[k] + ' ' : '') + ROLES[k].n.toLowerCase()).join(', ');
   const total = ORDER.reduce((a, k) => a + (c[k] || 0), 0);
   const prow = ([id, p]) => `<div class="row" style="min-height:56px">${avHTML(p, 38)}<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:17px">${id === S.uid ? 'Сен' : esc(p.name)}</span><span style="font-size:13px;color:#30D158">${id === r.host ? 'хост' : 'қосылды'}</span></span></div>`;
@@ -769,7 +780,7 @@ function showPhase(night, next) { S.flow = { night, next }; S.phase = null; S.sc
 
 function startGame(roster) {
   if (!Array.isArray(roster)) roster = null;
-  const n = roster ? roster.length : S.bots + 1, roles = shuffle(ORDER.flatMap((k) => Array(S.counts[k] || 0).fill(k))), names = shuffle(BOTNAMES);
+  const n = roster ? roster.length : S.bots + 1, roles = shuffle(ORDER.flatMap((k) => Array(cleanC(S.counts)[k] || 0).fill(k))), names = shuffle(BOTNAMES);
   const stk = shuffle([...Array(STICK.length).keys()].filter((i) => i !== S.k)), base = shuffle([...Array(9).keys()].filter((i) => i !== S.c)).concat(shuffle([9, 10, 11]).filter((i) => i !== S.c)), cols = base.concat(shuffle(base));
   if (roster) roster = [roster.find((p) => p.me)].concat(roster.filter((p) => !p.me));
   S.players = Array.from({ length: n }, (_, i) => ({ id: i, name: i === 0 ? S.name.trim() : roster ? roster[i].name : names[i - 1], k: i === 0 ? S.k : roster ? roster[i].k : stk[i - 1], c: i === 0 ? S.c : roster ? roster[i].c : cols[i - 1], ph: i === 0 ? S.ph : roster ? roster[i].ph || '' : '', bot: roster ? !!roster[i].bot : i !== 0, uid: roster ? roster[i].uid || null : null, role: roles[i], alive: true, armorUsed: false, lastHeal: null, notes: [], pers: pick(PERS), countered: false }));
@@ -1054,9 +1065,8 @@ async function shareResult() {
     const cw = 760, ch = 1000, cx = (W - cw) / 2, cy = 560;
     x.save(); x.beginPath(); const pts = []; for (let i = 0; i < 240; i++) { const t = 2 * Math.PI * i / 240, c = Math.cos(t), sn = Math.sin(t); pts.push([cx + cw / 2 + cw / 2 * Math.sign(c) * Math.abs(c) ** (2 / 5), cy + ch / 2 + ch / 2 * Math.sign(sn) * Math.abs(sn) ** (2 / 5)]); } pts.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.restore();
     x.fillStyle = '#1C1C1E'; x.font = F(800, 80); x.fillText(S.name.length > 16 ? S.name.slice(0, 15) + '…' : S.name, W / 2, cy + 160);
-    const svg = iconSVG(r).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('width="100%"', 'width="560" height="440"');
-    const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
-    x.drawImage(img, (W - 620) / 2, cy + 210, 620, 487);
+    const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'r-' + (roleImg(r, S.name) || 'civ1') + '.webp'; });
+    { const k = Math.min(620 / img.width, 487 / img.height), iw = img.width * k, ih = img.height * k; x.drawImage(img, (W - iw) / 2, cy + 210 + (487 - ih) / 2, iw, ih); }
     x.fillStyle = ROLES[r].col === '#1C1C1E' ? '#1C1C1E' : ROLES[r].col; x.font = F(800, 76); x.fillText(ROLES[r].n, W / 2, cy + 830);
     x.fillStyle = '#AEAEB2'; x.font = F(500, 42); x.fillText('Достарыңмен ойна → miras26.github.io/oina', W / 2, H - 120);
     const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png')), file = new File([blob], 'oina.png', { type: 'image/png' });
@@ -1438,7 +1448,7 @@ async function startOnline() {
   S.tookOver = false; S.off = {};
   const r = S.oroom || {}, pl = Object.entries(r.players || {}), bots = Object.values(r.bots || {});
   const roster = [{ me: true, uid: S.uid, name: (r.players && r.players[S.uid] && r.players[S.uid].name) || S.name.trim(), k: S.k, c: S.c, acc: !!S.acct }].concat(pl.filter(([id]) => id !== S.uid).map(([id, p]) => ({ uid: id, name: p.name, k: p.k, c: p.c, ph: p.ph || '', acc: !!p.acc, bot: false }))).concat(bots.map((b) => ({ name: b.name, k: b.k, c: b.c, bot: true })));
-  const n = roster.length; S.bots = n - 1; S.counts = Object.assign({}, r.counts || DEF[n]);
+  const n = roster.length; S.bots = n - 1; S.counts = cleanC(r.counts || DEF[n]);
   S.set = Object.assign({ talk: 3, reveal: true }, r.settings || {});
   S.online = true; S.isHost = true; S.gameNo = (S.gameNo || 0) + 1; lastSnap = ''; lastEng = ''; lastPriv = {};
   watchActs(S.roomCode);
@@ -1524,7 +1534,7 @@ function act(a, v) {
     case 'rev': S.set.reveal = S.set.reveal === false; store.set('set', S.set); return render();
     case 'otalk': S.set.talk = Number(v); store.set('set', S.set); roomRef(S.roomCode).child('settings/talk').set(Number(v)); return;
     case 'orev': { const r = !((S.oroom && S.oroom.settings && S.oroom.settings.reveal) !== false); S.set.reveal = r; store.set('set', S.set); roomRef(S.roomCode).child('settings/reveal').set(r); return; }
-    case 'osheet': { const r = S.oroom || {}, n = Object.keys(r.players || {}).length + Object.keys(r.bots || {}).length; S.bots = n - 1; S.counts = Object.assign({}, r.counts || DEF[Math.max(4, Math.min(15, n))]); S.sheet = true; return render(); }
+    case 'osheet': { const r = S.oroom || {}, n = Object.keys(r.players || {}).length + Object.keys(r.bots || {}).length; S.bots = n - 1; S.counts = cleanC(r.counts || DEF[Math.max(4, Math.min(15, n))]); S.sheet = true; return render(); }
     case 'invsheet': return openInvites();
     case 'fblist': return openFbList();
     case 'invite': return sendInvite(v);
