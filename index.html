@@ -172,7 +172,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v36';
+const VER = 'v37';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'putana', 'maniac', 'civ'];
 const SINGLE = ['don', 'kom', 'doc', 'putana', 'maniac'];
 // оққағар мен бронды тұрғын ойыннан алынды: ескі сандары бейбіт тұрғынға қосылады
@@ -369,13 +369,14 @@ ${resumeHTML()}
 <div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 95% at 100% 0%,#7A0F18 0%,#2A070A 42%,#0A0A0B 78%);overflow:hidden;border-radius:28px;color:#fff"><span style="position:absolute;left:210.0px;top:0.0px;width:128.0px;height:128.0px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 65%);animation:hglow 4s ease-in-out infinite"></span><span style="position:absolute;left:234px;top:24px;width:80px;height:80px;border-radius:50%;background:#F4F4F5;box-shadow:inset -14px -8px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:252px;top:46px;width:15px;height:15px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:276px;top:39px;width:9px;height:9px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:282px;top:66px;width:12px;height:12px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:260px;top:74px;width:8px;height:8px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:246px;top:66px;width:6px;height:6px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:291px;top:54px;width:6px;height:6px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><span style="position:absolute;left:270px;top:84px;width:10px;height:10px;border-radius:50%;background:rgba(120,120,130,.28);box-shadow:inset 1px 1px 0 rgba(0,0,0,.12)"></span><svg viewBox="0 0 342 132.0" width="342" height="132.0" style="position:absolute;left:0;bottom:0" aria-hidden="true"><polygon points="0,132.0 0,74.80000000000001 18,74.80000000000001 18,44.0 34,44.0 34,88.0 50,88.0 50,22.0 70,22.0 70,61.60000000000001 84,61.60000000000001 84,0.0 104,0.0 104,48.400000000000006 120,48.400000000000006 120,79.2 138,79.2 138,30.800000000000004 156,30.800000000000004 156,66.0 172,66.0 172,13.200000000000001 192,13.200000000000001 192,57.2 210,57.2 210,92.4 228,92.4 228,39.6 246,39.6 246,70.4 262,70.4 262,17.6 282,17.6 282,52.800000000000004 300,52.800000000000004 300,83.60000000000001 318,83.60000000000001 318,35.2 342,35.2 342,132.0" fill="#120708"/><rect x="56" y="22" width="5" height="6" fill="#2A2A2D"/><rect x="90" y="12" width="5" height="6" fill="#2A2A2D"/><rect x="144" y="26" width="5" height="6" fill="#2A2A2D"/><rect x="178" y="18" width="5" height="6" fill="#2A2A2D"/><rect x="250" y="30" width="5" height="6" fill="#2A2A2D"/><rect x="288" y="20" width="5" height="6" fill="#2A2A2D"/><rect x="324" y="28" width="5" height="6" fill="#2A2A2D"/><rect x="110" y="32" width="5" height="6" fill="#2A2A2D"/><rect x="196" y="30.800000000000004" width="5" height="6" fill="#E5484D" style="animation:hflick 3.4s infinite"/><rect x="62" y="66.0" width="5" height="6" fill="#E5484D" opacity=".8"/><rect x="146" y="48.400000000000006" width="5" height="6" fill="#E5484D" opacity=".55" style="animation:hflick 5.1s 1.2s infinite"/><rect x="290" y="35.2" width="5" height="6" fill="#F4F4F5" opacity=".45"/></svg><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 70%)"></span><span style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#E5484D"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:215px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Мафия</span><span style="font-size:14px;color:rgba(255,255,255,.6)">4–15 ойыншы · боттармен де ойнауға болады</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="go" data-v="setup" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">Боттармен</button><button data-a="go" data-v="lobby" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#E5484D;color:#fff">Достармен</button></div></div>
 <div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#0C0C0D;overflow:hidden;border-radius:28px;color:#fff"><svg viewBox="0 0 100 100" width="240" height="240" style="position:absolute;left:130px;top:-2px;opacity:0.5" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="#FFC21A" stroke-width="2"/><circle cx="50" cy="50" r="36" fill="none" stroke="#FFC21A" stroke-width="1.5" opacity=".6"/><circle cx="92.00" cy="50.00" r="2.2" fill="#FFC21A"/><circle cx="79.70" cy="79.70" r="2.2" fill="#FFC21A"/><circle cx="50.00" cy="92.00" r="2.2" fill="#FFC21A"/><circle cx="20.30" cy="79.70" r="2.2" fill="#FFC21A"/><circle cx="8.00" cy="50.00" r="2.2" fill="#FFC21A"/><circle cx="20.30" cy="20.30" r="2.2" fill="#FFC21A"/><circle cx="50.00" cy="8.00" r="2.2" fill="#FFC21A"/><circle cx="79.70" cy="20.30" r="2.2" fill="#FFC21A"/><g style="transform-origin:50px 50px;animation:hspin 18s linear infinite"><circle cx="50" cy="50" r="16" fill="none" stroke="#FFC21A" stroke-width="2.5"/><path d="M50 26v48M26 50h48M33 33l34 34M67 33l-34 34" stroke="#FFC21A" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#FFC21A"/></g></svg><span style="position:absolute;left:0;right:0;top:0px;height:10px;background:repeating-linear-gradient(135deg,#FFC21A 0 12px,#0E0E0F 12px 24px);background-size:34px 10px;animation:hstripe 2.4s linear infinite"></span><span style="position:absolute;left:0;right:0;top:220px;height:10px;background:repeating-linear-gradient(135deg,#FFC21A 0 12px,#0E0E0F 12px 24px);background-size:34px 10px;animation:hstripe 2.4s linear infinite"></span><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,0) 75%)"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:215px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Бункер</span><span style="font-size:14px;color:rgba(255,255,255,.6)">4–10 ойыншы · боттармен де ойнауға болады</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="go" data-v="bk_start" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">Боттармен</button><button data-a="bksoon" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#FFC21A;color:#000">Достармен</button></div></div>
 <div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#0A0F0B;overflow:hidden;border-radius:28px;color:#fff"><svg viewBox="0 0 170 110" width="300" height="194" style="position:absolute;left:118px;top:18px;opacity:0.55" aria-hidden="true"><g fill="none" stroke="#30D158" stroke-width="1.6"><rect x="3" y="3" width="164" height="104" rx="2"/><path d="M85 3v104"/><circle cx="85" cy="55" r="17"/><rect x="3" y="30" width="26" height="50"/><rect x="141" y="30" width="26" height="50"/><rect x="3" y="43" width="9" height="24"/><rect x="158" y="43" width="9" height="24"/></g><circle cx="85" cy="55" r="1.8" fill="#30D158"/><g style="transform-origin:85px 55px;animation:hspin 14s linear infinite"><circle cx="85" cy="55" r="8" fill="#0A0F0B" stroke="#30D158" stroke-width="1.6"/><path d="M85 51l3.6 2.6-1.4 4.2h-4.4l-1.4-4.2z" fill="#30D158"/><path d="M85 47v4M92.6 52.6l-4 1M89.7 62.5l-2.5-4.7M80.3 62.5l2.5-4.7M77.4 52.6l4 1" stroke="#30D158" stroke-width="1.2"/></g></svg><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 70%)"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:215px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Футбол</span><span style="font-size:14px;color:rgba(255,255,255,.6)">Кезектік тактика · компьютерге қарсы</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="football" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#30D158;color:#000">Ойнау</button></div></div>
-<div><span class="lab">Жақында</span>${['Уно', 'Өтірікшілер бары', 'Покер', 'Блэкджек'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>` + (iosHint() ? IOSSHEET() : '');
+<div class="sq hcard" style="position:relative;flex:none;height:230px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:#111214;overflow:hidden;border-radius:28px;color:#fff"><div aria-hidden="true" style="position:absolute;right:-34px;top:-6px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#e93632 0 25%,#25b94d 25% 50%,#0878dc 50% 75%,#f8c000 75%);opacity:.9;animation:hspin 24s linear infinite"></div><div aria-hidden="true" style="position:absolute;right:2px;top:30px;width:148px;height:148px;border-radius:50%;background:#111214;display:grid;place-items:center"><b style="font-size:34px;font-weight:800;letter-spacing:-1px;transform:rotate(-12deg)">UNO</b></div><span style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,18,20,.85) 0%,rgba(17,18,20,0) 62%)"></span><div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;max-width:210px"><span style="font-size:30px;font-weight:800;letter-spacing:-0.02em">UNO</span><span style="font-size:14px;color:rgba(255,255,255,.6)">2–6 ойыншы · боттармен де ойнауға болады</span></div><div style="display:flex;gap:10px;position:relative;z-index:2"><button data-a="unoset" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">Боттармен</button><button data-a="unofriends" style="height:50px;border-radius:25px;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:1;background:#fff;color:#000">Достармен</button></div></div>
+<div><span class="lab">Жақында</span>${['Өтірікшілер бары', 'Покер', 'Блэкджек'].map((g) => `<div class="row" style="border-color:#1C1C1E"><span style="flex:1;font-size:17px;color:#C7C7CC">${g}</span></div>`).join('')}</div></div>` + (iosHint() ? IOSSHEET() : '');
 
 /* ойын жүріп жатқанда қолданба жабылса — басты бетте «Қосылу / Шығу» */
 function resumeHTML() {
   const r = S.resume; if (!r) return '';
-  const b = r.k === 'b', col = b ? '#FFC21A' : '#E5484D', fg = b ? '#000' : '#fff';
-  return `<div class="sq" style="flex:none;margin-top:-12px;padding:16px 18px;background:#1C1C1E;border-radius:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;border-radius:5px;background:${col};box-shadow:0 0 0 4px ${col}40;flex:none"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Ойын жалғасып жатыр</span><span style="font-size:13px;color:#8E8E93">${b ? 'Бункер' : 'Мафия'} · ${esc(r.code)} бөлмесі</span></div></div><div style="display:flex;gap:8px"><button data-a="rsjoin" ${S.busy === 'rs' ? 'disabled' : ''} style="flex:1;height:44px;border-radius:22px;background:${col};color:${fg};font-size:15px;font-weight:600">${S.busy === 'rs' ? 'Қосылып жатыр…' : 'Қосылу'}</button><button data-a="rsleave" style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:600">Шығу</button></div></div>`;
+  const b = r.k === 'b', u = r.k === 'u', col = u ? '#fff' : b ? '#FFC21A' : '#E5484D', fg = b || u ? '#000' : '#fff';
+  return `<div class="sq" style="flex:none;margin-top:-12px;padding:16px 18px;background:#1C1C1E;border-radius:24px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px"><span style="width:10px;height:10px;border-radius:5px;background:${col};box-shadow:0 0 0 4px ${col}40;flex:none"></span><div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Ойын жалғасып жатыр</span><span style="font-size:13px;color:#8E8E93">${u ? 'UNO' : b ? 'Бункер' : 'Мафия'} · ${esc(r.code)} бөлмесі</span></div></div><div style="display:flex;gap:8px"><button data-a="rsjoin" ${S.busy === 'rs' ? 'disabled' : ''} style="flex:1;height:44px;border-radius:22px;background:${col};color:${fg};font-size:15px;font-weight:600">${S.busy === 'rs' ? 'Қосылып жатыр…' : 'Қосылу'}</button><button data-a="rsleave" style="flex:1;height:44px;border-radius:22px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;font-weight:600">Шығу</button></div></div>`;
 }
 const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const iosHint = () => isIOS && !navigator.standalone && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches) && !store.get('ios', 0);
@@ -2480,6 +2481,484 @@ window.__bk = { swapIds, bkApply, pubView, applyActFor,  botAct, ACTK, B: () => 
 })();
 
 /* BUNKER:END */
+/* UNO:BEGIN */
+/* oina · UNO (V11 негізінде: боттармен және достармен) */
+(function () {
+'use strict';
+const st = document.createElement('style'); st.textContent = "\n\n.u-vars{color-scheme:dark;--bg:#151618;--panel:#202226;--muted:#96989f;--red:#e93632;--blue:#0878dc;--green:#25b94d;--yellow:#f8c000;--black:#23252a}.u-app *{box-sizing:border-box}.u-app button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.u-app button:disabled{cursor:default;opacity:.38}.u-app button:focus-visible{outline:2px solid #fff;outline-offset:3px}.u-app{width:min(100%,480px);height:100dvh;min-height:560px;max-height:1100px;margin:auto;background:radial-gradient(ellipse at 50% 45%,#1b1d21 0%,#151618 68%);display:flex;flex-direction:column;padding:clamp(12px,3.2vw,22px);gap:9px;position:relative;overflow:hidden}.u-header{display:flex;justify-content:space-between;align-items:center;flex:none}.u-header h1{font-size:23px;letter-spacing:1px;margin:0;text-align:center;font-weight:700}.u-header small{display:block;font-size:12px;font-weight:500;color:#a7a8b0;margin-top:3px;letter-spacing:1px}.u-iconbtn{width:42px;height:42px;border-radius:15px;background:#25272c;display:grid;place-items:center}.u-iconbtn svg{width:21px;height:21px}.u-board{position:relative;flex:1;min-height:280px;isolation:isolate}.u-table{position:absolute;inset:12% 5% 0;border-radius:36%;background:radial-gradient(ellipse at center,#27292e,#1d1f23 76%);border:1px solid #292b30;box-shadow:inset 0 0 0 3px #ffffff02}.u-opponent{position:absolute;display:flex;flex-direction:column;align-items:center;width:116px;z-index:1;gap:4px;transform:translateX(-50%)}.u-opponent.u-top{top:0;left:50%}.u-opponent.u-west{top:34%;left:12%}.u-opponent.u-east{top:34%;left:88%}.u-avatarline{position:relative}.u-avatar{width:43px;height:43px;border:2px solid var(--accent);border-radius:50%;display:grid;place-items:center;background:#292c33;box-shadow:0 0 0 3px #ffffff05}.u-avatar svg{width:29px;height:29px;fill:#c9cbd3}.u-count{position:absolute;right:-18px;bottom:0;background:#f6f6f7;color:#17191d;font-size:11px;font-weight:700;min-width:21px;text-align:center;border-radius:6px;padding:3px 5px}.u-name{font-size:11px;font-weight:600;background:#151618b0;padding:3px 12px;border-radius:20px}.u-opponent.u-active .u-avatar{box-shadow:0 0 0 4px #ffffff28,0 0 18px var(--accent)}.u-mini{height:35px;display:flex;align-items:flex-start;justify-content:center;margin-top:3px}.u-mini span{width:23px;height:34px;background:linear-gradient(145deg,#292b31,#18191d);border:1px solid #494c55;border-radius:4px;margin-left:-10px;box-shadow:0 2px 3px #0004}.u-mini span:first-child{margin-left:0}.u-center{position:absolute;top:56%;left:50%;transform:translate(-50%,-35%);display:flex;align-items:center;gap:12px;z-index:2}.u-card{position:relative;aspect-ratio:2/3;border-radius:10%;background:var(--card);color:#fff;box-shadow:0 5px 10px #0004;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:inline-size;flex:none;border:none}.u-card.u-red{--card:var(--red)}.u-card.u-blue{--card:var(--blue)}.u-card.u-green{--card:var(--green)}.u-card.u-yellow{--card:var(--yellow)}.u-card.u-black,.u-card.u-back{--card:var(--black);background:linear-gradient(150deg,#282a30,#191a1e)}.u-center .u-card{width:clamp(67px,17vw,105px)}.u-corner{position:absolute;top:7%;left:9%;font-weight:500;font-size:20cqw;line-height:1}.u-corner.u-bottom{top:auto;left:auto;right:9%;bottom:7%;transform:rotate(180deg)}.u-symbol{font-size:64cqw;font-weight:500;line-height:1}.u-symbol svg{width:53cqw;height:53cqw;display:block;fill:none;stroke:white;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.u-corner svg{width:19cqw;height:19cqw;display:block;fill:none;stroke:white;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.u-ring{width:62cqw;aspect-ratio:1;border-radius:50%;background:conic-gradient(#ed3d39 0 25%,#2bc75c 25% 50%,#0878dc 50% 75%,#f8c000 75%);display:grid;place-items:center}.u-ring:before{content:'';position:absolute;width:49cqw;aspect-ratio:1;border-radius:50%;background:#23252a}.u-ring b{position:relative;font-size:25cqw;font-weight:600;letter-spacing:-1px}.u-corner .u-ring{width:16cqw}.u-corner .u-ring:before{width:12cqw}.u-deck{padding:0;background:transparent;position:relative}.u-deck .u-card{box-shadow:0 3px 0 #33353b,0 6px 0 #22242a,0 8px 12px #0005}.u-deck:disabled{opacity:1}.u-pilelabel{font-size:10px;color:#92949b;text-align:center;margin-top:10px}.u-discardwrap{position:relative}.u-color-dot{position:absolute;top:-7px;right:-6px;width:18px;height:18px;border:3px solid #202226;border-radius:50%;z-index:3}.u-status{flex:none;text-align:center;min-height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.u-status strong{font-weight:600;font-size:13px;background:#24262b;border:1px solid #42454c;padding:7px 20px;border-radius:30px}.u-status strong.u-mine{border-color:#36c76a;box-shadow:0 0 0 1px #36c76a44}.u-status small{font-size:11px;color:var(--muted);min-height:13px}.u-handarea{position:relative;flex:none;height:clamp(122px,23vh,190px);display:flex;flex-direction:column;justify-content:flex-end}.u-controls{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:8px;flex:none;padding:4px 0 max(1px,env(safe-area-inset-bottom))}.u-controls button{min-height:47px;border-radius:28px;background:#282a2f;font-size:14px;font-weight:600;display:flex;justify-content:center;align-items:center;gap:6px}.u-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.u-controls .u-uno{background:#f2f2f4;color:#151618}.u-controls .u-uno.u-called{background:#35c96c;color:#102319}.u-modal{position:absolute;inset:0;background:#0008;z-index:50;display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}.u-modal[hidden]{display:none}.u-sheet{background:#25272c;border:1px solid #3b3d43;border-radius:25px;padding:22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 50px #0006}.u-sheet h2{margin:0 0 12px;font-size:21px}.u-sheet p{font-size:13px;color:#bfc0c6;line-height:1.5}.u-colors{display:grid;grid-template-columns:1fr 1fr;gap:10px}.u-colors button{border-radius:15px;min-height:72px;font-weight:600;color:white}.u-sheet .u-wide{display:block;width:100%;margin-top:9px;padding:13px;border-radius:18px;background:#373940;font-weight:600}.u-sheet .u-primary{background:#f2f2f4;color:#16171a}.u-direction{position:absolute;top:39%;left:50%;transform:translateX(-50%);color:#777b84;font-size:23px;z-index:1}@media(max-height:690px){.u-app{gap:4px;padding:10px 13px}.u-header h1{font-size:19px}.u-header small{font-size:10px}.u-iconbtn{width:35px;height:35px}.u-avatar{width:35px;height:35px}.u-avatar svg{width:23px;height:23px}.u-mini{height:29px}.u-mini span{height:28px;width:19px}.u-board{min-height:245px}.u-handarea{height:122px}.u-center .u-card{width:70px}.u-status{min-height:35px}.u-status strong{padding:5px 16px}.u-controls button{min-height:42px}}\n\n.u-swipe-card{position:fixed!important;z-index:1000;pointer-events:none;margin:0!important;aspect-ratio:2/3;will-change:transform;box-shadow:0 15px 30px #0007}.u-swipe-card .u-corner.u-bottom{display:none}.u-discardwrap.u-drop-ready{outline:2px solid #fff9;outline-offset:6px;border-radius:12px}.u-swipe-hint{font-size:10px;text-align:center;color:var(--muted);line-height:14px;flex:none;pointer-events:none}\n\n/* V4: responsive fan, true superellipse and seat-to-pile animation */\n.u-table{inset:12% 5% 0;width:90%;height:88%;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:none}\n.u-board{min-height:190px}.u-app{min-height:480px}\n.u-handarea{height:clamp(155px,23dvh,205px);min-height:0;justify-content:stretch}\n\n\n\n\n\n\n.u-opponent .u-mini .u-departing{visibility:hidden}.u-bot-flight{position:fixed!important;pointer-events:none;z-index:40;margin:0!important;will-change:transform;transform-origin:center;box-shadow:0 8px 22px #0007}\n@media(max-height:690px){.u-handarea{height:151px}.u-board{min-height:190px}.u-center{top:54%}}\n@media(max-height:560px){.u-app{gap:3px;padding:7px 12px}.u-board{min-height:165px}.u-handarea{height:132px}.u-center .u-card{width:58px}.u-opponent.u-west,.u-opponent.u-east{top:27%}.u-mini{margin-top:0}.u-status{min-height:31px}.u-controls button{min-height:37px}.u-pilelabel{margin-top:5px}}\n\n/* V5: finer outlines on card artwork only */\n.u-symbol .u-ring:before{width:52cqw}.u-corner .u-ring:before{width:13cqw}\n\n/* V7: keep the hand visually stable between turns. */\n\n\n\n\n\n\n/* V10: one circular arc; the only card transforms are the layout and local press lift. */\n.u-hand{position:relative;display:block;flex:1;min-height:0;width:100%;padding:0 0 40px;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;z-index:3}\n.u-handtrack{position:relative;width:100%;height:100%;isolation:isolate;overflow:visible}\n.u-hand .u-card{position:absolute;left:50%;bottom:0;width:var(--hand-card,80px);margin:0;transform-origin:50% 100%;transform:var(--fan-transform);transition:transform .25s;cursor:grab;touch-action:none;-webkit-user-drag:none}\n.u-hand .u-card.u-is-pressed:not(.u-drag-source){transform:var(--fan-transform) translateY(-24px)}\n.u-hand .u-card.u-drag-source{opacity:0!important;transition:none}\n.u-hand .u-card:disabled{opacity:1;cursor:default}\n.u-hand.u-my-turn .u-card:not(.u-playable){filter:brightness(.96)}\n.u-hand .u-card .u-corner{font-size:21cqw;left:8%;top:6%}\n.u-hand .u-card .u-corner.u-bottom{display:none}\n.u-hand .u-card .u-symbol{font-size:57cqw}\n.u-hand .u-card .u-symbol svg{width:48cqw;height:48cqw}\n/* V11 lobby and variable seating */\n.u-lobby-label{font-size:12px;font-weight:600;color:#bfc0c6;display:block;margin:14px 0 8px}.u-player-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.u-player-picker button{background:#34363d;border-radius:11px;min-height:40px;font-weight:600}.u-player-picker button[aria-pressed=\"true\"]{background:#f2f2f4;color:#151618}.u-rule-option{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff0d;cursor:pointer}.u-rule-option>span{flex:1}.u-rule-option b{display:block;font-size:14px}.u-rule-option small{display:block;font-size:11px;line-height:1.45;color:#a7a8b0;margin-top:4px}.u-rule-option input{appearance:none;width:42px;height:24px;border-radius:20px;background:#44464e;position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}.u-rule-option input:before{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .2s}.u-rule-option input:checked{background:#25b94d}.u-rule-option input:checked:before{transform:translateX(18px)}.u-rule-option input:focus-visible{outline:2px solid white;outline-offset:3px}.u-lobby-note{font-size:11px!important;color:#a7a8b0!important;margin:12px 0!important}.u-opponent{width:clamp(66px,24%,104px);left:var(--seat-x);top:var(--seat-y)}.u-board.u-dense .u-opponent{gap:2px}.u-board.u-dense .u-avatar{width:34px;height:34px}.u-board.u-dense .u-avatar svg{width:23px;height:23px}.u-board.u-dense .u-mini{height:25px;margin-top:0}.u-board.u-dense .u-mini span{width:17px;height:24px;margin-left:-9px}.u-board.u-dense .u-mini span:first-child{margin-left:0}.u-board.u-dense .u-name{padding:2px 7px;font-size:10px}.u-board.u-dense .u-direction{top:34%}.u-board.u-dense .u-center{top:59%}.u-penalty-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f2f2f4;color:#151618;border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;z-index:4}.u-hand .u-card.u-jumpable{box-shadow:0 0 0 1px #ffffff80,0 5px 10px #0004}.u-status small{line-height:1.35}.u-rule-chip{display:inline-block;font-size:10px;color:#bfc0c6;margin:0 3px}.u-opponent .u-mini span{max-width:25%}@media(max-height:600px){.u-board.u-dense .u-avatar{width:27px;height:27px}.u-board.u-dense .u-avatar svg{width:19px;height:19px}.u-board.u-dense .u-mini{height:18px}.u-board.u-dense .u-mini span{height:17px;width:13px}.u-board.u-dense .u-name{font-size:9px}.u-board.u-dense .u-count{font-size:9px;padding:2px 4px}.u-board.u-dense .u-center .u-card{width:53px}.u-board.u-dense .u-center{gap:8px}.u-board.u-dense .u-direction{font-size:17px}.u-sheet{padding:16px}}\nbody.unoth{--bg:#111214}\n#app .u-app{width:auto;height:auto;flex:1;min-height:0;max-height:none;margin:-10px -16px -14px;padding:4px 8px 0;gap:8px;border:0;border-radius:0;box-shadow:none}\n.u-avatar{overflow:hidden;padding:0}\n.u-avatar>*{width:100%!important;height:100%!important;font-size:14px}\n.u-header h1 small{min-height:14px}\n"; document.head.appendChild(st);
+const COLORS = ['red', 'blue', 'green', 'yellow'], LBL = { red: 'Қызыл', blue: 'Көк', green: 'Жасыл', yellow: 'Сары' }, HEX = { red: '#e93632', blue: '#0878dc', green: '#25b94d', yellow: '#f8c000' };
+const ACC = ['#f15b93', '#ffc500', '#158cee', '#a984f5', '#34c99b'];
+const MU = '#96989f';
+// ---------- карта суреті (V11) ----------
+const svg = (v) => ({ skip: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M7.5 24.5 24.5 7.5"/></svg>', reverse: '<svg viewBox="0 0 32 32"><path d="M7 13 22 5m-8 0h8v8M25 19 10 27m8 0h-8v-8"/></svg>', draw2: '<svg viewBox="0 0 32 32"><rect x="5" y="11" width="13" height="17" rx="2"/><rect x="14" y="4" width="13" height="17" rx="2"/></svg>', wild: '<span class="u-ring"></span>', wild4: '<svg viewBox="0 0 32 32"><rect x="2" y="13" width="10" height="15" rx="1" stroke="#25b94d"/><rect x="9" y="9" width="10" height="15" rx="1" stroke="#0878dc"/><rect x="16" y="5" width="10" height="15" rx="1" stroke="#e93632"/><rect x="21" y="1" width="10" height="15" rx="1" stroke="#f8c000"/></svg>' }[v] ?? v);
+const corner = (v) => ({ draw2: '+2', wild4: '+4' }[v] ?? svg(v));
+const cardName = (c) => `${LBL[c.c] || 'Арнайы'} ${{ skip: 'кезекті өткізу', reverse: 'бағыт ауыстыру', draw2: '+2', wild: 'түс таңдау', wild4: '+4' }[c.v] ?? c.v}`;
+const cardHTML = (c) => `<span class="u-corner">${corner(c.v)}</span><span class="u-symbol">${svg(c.v)}</span><span class="u-corner u-bottom">${corner(c.v)}</span>`;
+const sh = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ================= ҚОЗҒАЛТҚЫШ (UI-сыз; хост пен офлайн ойын осыны пайдаланады) =================
+// G = { opts, seats:[{name,k,c,ph,bot,uid}], hands, deck, discard, active, turn, dir, drawn, called, unoPending, winner, debt, debtType, notice, last, rev, gno }
+function makeDeck() { const a = []; let id = 0; const put = (c, v) => a.push({ c, v, id: ++id }); for (const c of COLORS) { put(c, '0'); for (const v of [...'123456789', 'skip', 'reverse', 'draw2']) { put(c, v); put(c, v); } } for (let i = 0; i < 4; i++) { put('black', 'wild'); put('black', 'wild4'); } return sh(a); }
+function take(G) { if (!G.deck.length && G.discard.length > 1) { const top = G.discard.pop(); G.deck = sh(G.discard); G.discard = [top]; } return G.deck.pop(); }
+function give(G, i, n) { for (let k = 0; k < n; k++) { const c = take(G); if (c) G.hands[i].push(c); } }
+function newRound(opts, seats, gno) {
+  const G = { opts: { players: seats.length, stacking: !!opts.stacking, jumpIn: !!opts.jumpIn }, seats, deck: makeDeck(), hands: seats.map(() => []), discard: [], turn: 0, dir: 1, drawn: null, called: {}, unoPending: null, winner: null, debt: 0, debtType: null, notice: 'Сәйкес картаны жоғары сырғыт', last: null, rev: 1, gno: gno || Date.now() };
+  for (let i = 0; i < seats.length; i++) give(G, i, 7);
+  const ix = G.deck.findIndex((c) => /^\d$/.test(c.v)); G.discard.push(G.deck.splice(ix, 1)[0]); G.active = G.discard[0].c;
+  return G;
+}
+const nxt = (G, i, n = 1) => ((i + G.dir * n) % G.hands.length + G.hands.length) % G.hands.length;
+const top = (G) => G.discard[G.discard.length - 1];
+function legal(G, c, i = G.turn) { const t = top(G); if (G.debt) return G.opts.stacking && c.v === G.debtType; if (c.v === 'wild4') return !G.hands[i].some((x) => x.c === G.active); return c.c === 'black' || c.c === G.active || c.v === t.v; }
+function canJump(G, c, i) { const t = top(G); return G.opts.jumpIn && !G.debt && i !== G.turn && c.c !== 'black' && c.c === t.c && c.v === t.v; }
+function canPlay(G, c, i) { return i === G.turn ? (G.drawn === null || G.drawn === c.id) && legal(G, c, i) : canJump(G, c, i); }
+const nm = (G, i) => G.seats[i].name;
+function settleUno(G, actor) { const p = G.unoPending; if (p == null || p === actor) return ''; give(G, p, 2); G.unoPending = null; return `${nm(G, p)} UNO айтпады: +2 карта.`; }
+function changeTurn(G, i, msg) { G.turn = i; G.drawn = null; delete G.called[i]; G.notice = msg; G.rev++; }
+function payDebt(G, i) { const amount = G.debt; give(G, i, amount); G.debt = 0; G.debtType = null; const p = settleUno(G, i); changeTurn(G, nxt(G, i), `${p ? p + ' ' : ''}${nm(G, i)} +${amount} карта алды. Кезек өтті.`); return true; }
+function aPlay(G, i, id, color) {
+  if (G.winner !== null) return false; const c = G.hands[i].find((x) => x.id === id); if (!c || !canPlay(G, c, i)) return false;
+  if (c.c === 'black' && !COLORS.includes(color)) return false;
+  const jump = i !== G.turn; const penalty = settleUno(G, i);
+  G.hands[i] = G.hands[i].filter((x) => x.id !== id); G.discard.push(c); G.active = c.c === 'black' ? color : c.c;
+  G.last = { seat: i, card: c, seq: (G.last ? G.last.seq : 0) + 1 };
+  let target = nxt(G, i), msg = `${jump ? 'Jump-in · ' : ''}${nm(G, i)}: ${cardName(c)}`;
+  if (c.v === 'reverse') { G.dir *= -1; target = G.hands.length === 2 ? i : nxt(G, i); }
+  if (c.v === 'skip') target = nxt(G, i, 2);
+  if (c.v === 'draw2' || c.v === 'wild4') { const amount = c.v === 'draw2' ? 2 : 4; if (G.opts.stacking) { G.debt += amount; G.debtType = c.v; msg += ` · ${nm(G, target)}: +${G.debt}`; } else { give(G, target, amount); msg += ` · ${nm(G, target)} +${amount}`; target = nxt(G, i, 2); } }
+  if (G.hands[i].length === 0) { if (G.debt) { give(G, target, G.debt); G.debt = 0; G.debtType = null; } G.winner = i; G.notice = `${nm(G, i)} жеңді!`; G.rev++; return true; }
+  if (G.hands[i].length === 1) { if (!G.seats[i].bot && !G.called[i]) G.unoPending = i; else msg += ' · UNO!'; }
+  if (penalty) msg = penalty + ' ' + msg;
+  changeTurn(G, target, msg); return true;
+}
+function aDraw(G, i) {
+  if (G.turn !== i || G.winner !== null || G.drawn !== null) return false;
+  if (G.debt) return payDebt(G, i);
+  const c = take(G); if (!c) { changeTurn(G, nxt(G, i), 'Колода бос.'); return true; }
+  G.hands[i].push(c); G.drawn = c.id; delete G.called[i];
+  G.notice = legal(G, c, i) ? `${nm(G, i)} карта алды · алынған картаны ойнауға болады` : `${nm(G, i)} карта алды · сәйкес емес`; G.rev++; return true;
+}
+function aPass(G, i) { if (G.turn !== i || G.drawn === null || G.winner !== null) return false; const p = settleUno(G, i); changeTurn(G, nxt(G, i), p || `${nm(G, i)} кезекті өткізді.`); return true; }
+function aUno(G, i) { const h = G.hands[i]; if (G.winner !== null || h.length > 2 || h.length === 0 || G.called[i]) return false; if (h.length === 2 && G.turn !== i && G.unoPending !== i) return false; G.called[i] = true; if (G.unoPending === i) G.unoPending = null; G.notice = `${nm(G, i)}: UNO!`; G.rev++; return true; }
+const aiColor = (G, i) => COLORS.slice().sort((a, b) => G.hands[i].filter((c) => c.c === b).length - G.hands[i].filter((c) => c.c === a).length)[0];
+// Боттың жүрісі (V11 bot()): ойнайтын карта болмаса алады, алынған карта жарамсыз болса өткізеді.
+function botMove(G, i) {
+  let list = G.hands[i].filter((c) => legal(G, c, i));
+  if (G.debt && !list.length) return payDebt(G, i);
+  if (!list.length) { const c = take(G); if (c) { G.hands[i].push(c); if (legal(G, c, i)) list = [c]; } }
+  if (list.length) { const rank = (c) => (c.c === 'black' ? 0 : /^\d$/.test(c.v) ? 1 : 2); list.sort((a, b) => rank(b) - rank(a)); const c = list[0]; G.drawn = null; return aPlay(G, i, c.id, c.c === 'black' ? aiColor(G, i) : c.c); }
+  const p = settleUno(G, i); changeTurn(G, nxt(G, i), p || `${nm(G, i)} карта алды, кезек өтті.`); return true;
+}
+function botJumpSeat(G) { for (let i = 0; i < G.hands.length; i++) { if (!G.seats[i].bot) continue; const c = G.hands[i].find((x) => canJump(G, x, i)); if (c) return [i, c]; } return null; }
+
+// ================= ОЙЫН ЖҮРГІЗУ (офлайн немесе онлайн хост) =================
+// S.uno = { G (толық күй хост пен офлайнда; қонақта көрініс), me, on: онлайн ба, code }
+const U = () => S.uno;
+const ON = () => !!(S.unoOn && S.unoOn.code), GUEST = () => ON() && !S.unoOn.host, HOSTO = () => ON() && S.unoOn.host;
+let timer = null, offT = null;
+const offline = (G, i) => { const s = G.seats[i]; if (!ON() || !s || s.bot || !s.uid) return false; const r = S.unoOn.room, x = r && (r.players || {})[s.uid]; return !x || x.on === false; };
+const isRunner = () => !!U() && (!ON() || HOSTO());
+function commit() { const u = U(); if (!u) return; if (HOSTO()) publish(); onState(); schedule(); }
+function localBusy() { return !!(swipe || pending || flight); }
+// Таймер сол күй үшін қойылып тұрса, қайта қоспаймыз (бөлме жаңартулары оны үздіксіз кейінге ысырмасын).
+let tKey = null;
+const arm = (fn, ms, key) => { timer = setTimeout(() => { timer = null; tKey = null; fn(); }, ms); tKey = key; };
+function schedule() {
+  const u = U(); if (!u || !isRunner()) { clearTimeout(timer); timer = null; tKey = null; timer = null; tKey = null; return; } const G = u.G;
+  const key = [G.gno, G.rev, G.turn, offline(G, G.turn), localBusy(), !!($('umenu') && !$('umenu').hidden)].join('|');
+  if (timer && tKey === key) return;
+  clearTimeout(timer); timer = null; tKey = null; timer = null; tKey = null; if (G.winner !== null) return;
+  if (S.screen !== 'uno') return;
+  if (!ON() && $('umenu') && !$('umenu').hidden) return; // офлайнда мәзір ашық тұрса ойын тоқтайды
+  const t = G.turn, ts = G.seats[t], human = !ts.bot && !offline(G, t);
+  const jumpReady = G.opts.jumpIn && G.hands.some((h, i) => G.seats[i].bot && h.some((c) => canJump(G, c, i)));
+  const mineBusy = localBusy() && t === u.me;
+  // Бот немесе байланысы үзілген адам: компьютер ойнайды (үзілген адамды 6 секунд күтеді).
+  if (!human) { const away = !ts.bot; arm(() => { if (localBusy()) return schedule(); if (jumpReady && Math.random() < 0.35 && doBotJump()) return; if (away) G.called[t] = true; botMove(G, t); commit(); }, away ? 6000 : G.unoPending != null ? 2100 : 1250, key); return; }
+  const hasLegal = G.hands[t].some((c) => canPlay(G, c, t));
+  if (hasLegal || mineBusy) { if (jumpReady) arm(() => { if (localBusy()) return schedule(); doBotJump(); }, 1900, key); return; }
+  arm(() => {
+    const G2 = U() && U().G; if (!G2 || G2 !== G || G.turn !== t || G.winner !== null || G.hands[t].some((c) => canPlay(G, c, t))) return;
+    if (localBusy() && t === u.me) return schedule();
+    if (jumpReady && Math.random() < 0.35 && doBotJump()) return;
+    if (G.drawn === null) aDraw(G, t); else aPass(G, t); commit();
+  }, 650, key);
+}
+function doBotJump() { const u = U(); if (!u) return false; const G = u.G, j = botJumpSeat(G); if (!j) return false; const [i, c] = j; if (!aPlay(G, i, c.id, c.c)) return false; commit(); return true; }
+// Адамның әрекеттері: офлайнда/хостта бірден қозғалтқышқа, қонақта хостқа жіберіледі.
+function human(a, args) {
+  const u = U(); if (!u) return;
+  if (GUEST()) return uSend(a, [u.G.rev].concat(args || []));
+  const G = u.G, i = u.me; let ok = false;
+  if (a === 'play') ok = aPlay(G, i, args[0], args[1]); else if (a === 'draw') ok = aDraw(G, i); else if (a === 'pass') ok = aPass(G, i); else if (a === 'uno') ok = aUno(G, i);
+  if (ok) commit(); else onState();
+}
+
+// ================= ЭКРАН =================
+let swipe = null, pending = null, flight = null, hold = null, lastSeq = 0;
+const $ = (id) => document.getElementById(id);
+V.uno = () => `<div class="u-vars u-app" id="uapp">
+<header class="u-header"><button id="uback" class="u-iconbtn" aria-label="Артқа"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>UNO<small id="urules"></small></h1><span style="width:42px"></span></header>
+<section class="u-board" id="uboard" aria-label="Ойын үстелі"><svg class="u-table" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="uTableFill"><stop stop-color="#292b30"/><stop offset="1" stop-color="#1e2024"/></radialGradient></defs><path d="${TABLE}" fill="url(#uTableFill)" stroke="#303238" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg><div id="uopp"></div><div id="udir" class="u-direction">↻</div><div class="u-center"><div><button class="u-deck" id="udeck" aria-label="Карта алу"><div class="u-card u-back"><div class="u-ring"><b>UNO</b></div></div></button><div class="u-pilelabel" id="udeckn"></div></div><div><div class="u-discardwrap" id="udisc"></div><div class="u-pilelabel">Үстелдегі карта</div></div></div></section>
+<div class="u-status" aria-live="polite"><strong id="uturn"></strong><small id="umsg"></small></div><section class="u-handarea" aria-label="Сенің карталарың"><div id="uhand" class="u-hand"></div><div class="u-swipe-hint">Картаны жоғары сырғыт — үстелге түседі</div></section>
+<footer class="u-controls"><button id="udraw"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="17" rx="2"/><path d="M9 7h6m-3-3v6"/></svg><span>Алу</span></button><button id="upass"><svg viewBox="0 0 24 24"><path d="m4 5 8 7-8 7zM13 5l8 7-8 7z"/></svg>Өткізу</button><button id="uuno" class="u-uno">UNO!</button></footer>
+<div class="u-modal" id="ucolor" hidden><div class="u-sheet"><h2>Түс таңда</h2><div class="u-colors">${COLORS.map((c) => `<button data-ucolor="${c}" style="background:${HEX[c]}">${LBL[c]}</button>`).join('')}</div><button class="u-wide" id="ucolorx">Бас тарту</button></div></div>
+<div class="u-modal" id="umenu" hidden><div class="u-sheet"><h2 id="umenut"></h2><p id="umenup"></p><div id="umenub"></div></div></div>
+</div>`;
+function mount() {
+  const u = U(); if (!u || !$('uapp')) return;
+  const hand = $('uhand'); bindHand(hand);
+  $('uback').onclick = () => openMenu('exit');
+  $('udraw').onclick = $('udeck').onclick = () => { const G = U().G; if (swipe || G.turn !== U().me || G.drawn !== null || G.winner !== null || pending || flight) return; human('draw'); };
+  $('upass').onclick = () => { const G = U().G; if (swipe || G.turn !== U().me || G.drawn === null || G.winner !== null || pending || flight) return; human('pass'); };
+  $('uuno').onclick = () => { if (swipe) return; human('uno'); };
+  document.querySelectorAll('[data-ucolor]').forEach((b) => { b.onclick = () => { const c = pending; if (!c) return; pending = null; $('ucolor').hidden = true; human('play', [c.id, b.dataset.ucolor]); }; });
+  $('ucolorx').onclick = () => { pending = null; $('ucolor').hidden = true; uRender(); schedule(); };
+  if (uRO) uRO.disconnect(); uRO = window.ResizeObserver ? new ResizeObserver(() => layoutHand()) : null; if (uRO) uRO.observe(hand);
+  lastSeq = u.G.last ? u.G.last.seq : 0; hold = null;
+  uRender(); if (u.G.winner !== null) showEnd(); else schedule();
+}
+let uRO = null;
+// Жаңа күй келгенде: қарсылас тастаған карта оның орнынан ортаға ұшады, сосын үстел жаңарады.
+function onState() {
+  const u = U(); if (!u || S.screen !== 'uno' || !$('uapp')) return;
+  const G = u.G, L = G.last;
+  if (L && L.seq !== lastSeq) {
+    const prevTop = $('udisc') && $('udisc').dataset.top; lastSeq = L.seq;
+    if (L.seat !== u.me && !flight) { botFlight(L.seat, L.card, prevTop); }
+  }
+  uRender(); if (G.winner !== null) setTimeout(() => { if (U() === u && U().G.winner !== null) showEnd(); }, flight ? 450 : 60);
+}
+function botFlight(seat, c, prevTop) {
+  const sEl = document.querySelector(`.u-opponent[data-seat="${seat}"]`), src = sEl && (sEl.querySelector('.u-mini span:last-child') || sEl);
+  const dst = $('udisc') && $('udisc').querySelector('.u-card'); if (!src || !dst || !Element.prototype.animate) return;
+  const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect(), w = b.width, h = b.height, ax = a.left + a.width / 2, ay = a.top + a.height / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2;
+  const g = document.createElement('div'); g.className = 'u-vars u-card u-' + c.c + ' u-bot-flight'; g.innerHTML = cardHTML(c); Object.assign(g.style, { left: ax - w / 2 + 'px', top: ay - h / 2 + 'px', width: w + 'px', height: h + 'px' }); document.body.append(g);
+  const scale = Math.max(0.28, Math.min(0.6, a.width / w)), angle = ax > bx ? 20 : ax < bx ? -20 : 0;
+  hold = prevTop ? JSON.parse(prevTop) : null; const f = { g, anim: null }; flight = f;
+  f.anim = g.animate([{ transform: `scale(${scale}) rotate(${angle}deg)`, opacity: 0.8 }, { transform: `translate(${(bx - ax) * 0.58}px,${(by - ay) * 0.58 - 12}px) scale(1.08) rotate(${angle * 0.35}deg)`, opacity: 1, offset: 0.63 }, { transform: `translate(${bx - ax}px,${by - ay}px) scale(1) rotate(0deg)`, opacity: 1 }], { duration: 390, easing: 'cubic-bezier(.22,.65,.25,1)', fill: 'forwards' });
+  const done = () => { if (flight !== f) return; flight = null; hold = null; g.remove(); uRender(); schedule(); };
+  f.anim.finished.then(done).catch(done);
+}
+function cancelFlight() { const f = flight; flight = null; hold = null; if (f) { try { f.anim.cancel(); } catch (e) {} f.g.remove(); } }
+const TABLE = "M99.600,50.000 L99.583,61.764 L99.532,66.003 L99.447,69.153 L99.328,71.747 L99.174,73.990 L98.986,75.982 L98.764,77.783 L98.506,79.431 L98.213,80.952 L97.885,82.365 L97.521,83.684 L97.120,84.919 L96.683,86.078 L96.207,87.169 L95.694,88.197 L95.141,89.166 L94.549,90.080 L93.915,90.942 L93.239,91.754 L92.519,92.519 L91.754,93.239 L90.942,93.915 L90.080,94.549 L89.166,95.141 L88.197,95.694 L87.169,96.207 L86.078,96.683 L84.919,97.120 L83.684,97.521 L82.365,97.885 L80.952,98.213 L79.431,98.506 L77.783,98.764 L75.982,98.986 L73.990,99.174 L71.747,99.328 L69.153,99.447 L66.003,99.532 L61.764,99.583 L50.000,99.600 L38.236,99.583 L33.997,99.532 L30.847,99.447 L28.253,99.328 L26.010,99.174 L24.018,98.986 L22.217,98.764 L20.569,98.506 L19.048,98.213 L17.635,97.885 L16.316,97.521 L15.081,97.120 L13.922,96.683 L12.831,96.207 L11.803,95.694 L10.834,95.141 L9.920,94.549 L9.058,93.915 L8.246,93.239 L7.481,92.519 L6.761,91.754 L6.085,90.942 L5.451,90.080 L4.859,89.166 L4.306,88.197 L3.793,87.169 L3.317,86.078 L2.880,84.919 L2.479,83.684 L2.115,82.365 L1.787,80.952 L1.494,79.431 L1.236,77.783 L1.014,75.982 L0.826,73.990 L0.672,71.747 L0.553,69.153 L0.468,66.003 L0.417,61.764 L0.400,50.000 L0.417,38.236 L0.468,33.997 L0.553,30.847 L0.672,28.253 L0.826,26.010 L1.014,24.018 L1.236,22.217 L1.494,20.569 L1.787,19.048 L2.115,17.635 L2.479,16.316 L2.880,15.081 L3.317,13.922 L3.793,12.831 L4.306,11.803 L4.859,10.834 L5.451,9.920 L6.085,9.058 L6.761,8.246 L7.481,7.481 L8.246,6.761 L9.058,6.085 L9.920,5.451 L10.834,4.859 L11.803,4.306 L12.831,3.793 L13.922,3.317 L15.081,2.880 L16.316,2.479 L17.635,2.115 L19.048,1.787 L20.569,1.494 L22.217,1.236 L24.018,1.014 L26.010,0.826 L28.253,0.672 L30.847,0.553 L33.997,0.468 L38.236,0.417 L50.000,0.400 L61.764,0.417 L66.003,0.468 L69.153,0.553 L71.747,0.672 L73.990,0.826 L75.982,1.014 L77.783,1.236 L79.431,1.494 L80.952,1.787 L82.365,2.115 L83.684,2.479 L84.919,2.880 L86.078,3.317 L87.169,3.793 L88.197,4.306 L89.166,4.859 L90.080,5.451 L90.942,6.085 L91.754,6.761 L92.519,7.481 L93.239,8.246 L93.915,9.058 L94.549,9.920 L95.141,10.834 L95.694,11.803 L96.207,12.831 L96.683,13.922 L97.120,15.081 L97.521,16.316 L97.885,17.635 L98.213,19.048 L98.506,20.569 L98.764,22.217 L98.986,24.018 L99.174,26.010 L99.328,28.253 L99.447,30.847 L99.532,33.997 L99.583,38.236 Z";
+const POS = { 2: [[50, 0]], 3: [[82, 9], [18, 9]], 4: [[88, 34], [50, 0], [12, 34]], 5: [[88, 37], [76, 0], [24, 0], [12, 37]], 6: [[88, 41], [83, 0], [50, 0], [17, 0], [12, 41]] };
+function uRender() {
+  const u = U(); if (!u || !$('uapp')) return; const G = u.G, me = u.me, n = G.hands.length, mine = G.hands[me] || [];
+  const seats = POS[n].map(([x, y], j) => ({ i: (me + j + 1) % n, x, y, accent: ACC[j] }));
+  $('uboard').classList.toggle('u-dense', n >= 5);
+  $('uopp').innerHTML = seats.map(({ i, x, y, accent }) => { const p = G.seats[i], cnt = G.hands[i].length, k = Math.min(6, cnt), off = offline(G, i); return `<div data-seat="${i}" class="u-opponent ${G.turn === i && G.winner === null ? 'u-active' : ''}" style="--accent:${accent};--seat-x:${x}%;--seat-y:${y}%;${off ? 'opacity:.5' : ''}"><div class="u-avatarline"><div class="u-avatar">${avHTML(p, 39)}</div><span class="u-count">${cnt}</span></div><span class="u-name">${esc(p.name)}</span><div class="u-mini">${Array.from({ length: k }, (_, q) => `<span style="transform:rotate(${(q - (k - 1) / 2) * 7}deg)"></span>`).join('')}</div></div>`; }).join('');
+  const t = hold || top(G), act = hold ? null : G.active;
+  $('udisc').dataset.top = JSON.stringify(top(G));
+  $('udisc').innerHTML = `<div class="u-card u-${t.c}">${cardHTML(t)}</div>${!hold && t.c === 'black' ? `<span class="u-color-dot" style="background:${HEX[act]}"></span>` : ''}${G.debt && !hold ? `<span class="u-penalty-tag">+${G.debt}</span>` : ''}`;
+  $('udeckn').textContent = `${G.deckN != null ? G.deckN : G.deck.length} карта`;
+  $('udir').textContent = G.dir === 1 ? '↺' : '↻';
+  $('urules').textContent = [G.opts.stacking ? 'Stacking' : '', G.opts.jumpIn ? 'Jump-in' : ''].filter(Boolean).join(' · ') || (ON() ? 'Достармен' : 'Боттармен');
+  const myTurn = G.turn === me && G.winner === null;
+  $('uturn').textContent = G.winner !== null ? (G.winner === me ? 'Сен жеңдің!' : `${G.seats[G.winner].name} жеңді!`) : myTurn ? 'Сенің кезегің' : `${G.seats[G.turn].name} кезегі`;
+  $('uturn').classList.toggle('u-mine', myTurn);
+  const noLegal = myTurn && !mine.some((c) => canPlay(G, c, me));
+  $('umsg').textContent = G.unoPending === me ? 'Бір карта қалды — UNO! бас' : !myTurn && G.winner === null && mine.some((c) => canJump(G, c, me)) ? 'Jump-in! Дәл сондай картаны лақтыр.' : noLegal && !GUEST() ? (G.debt ? `Жауап картасы жоқ. Автоматты +${G.debt} алу…` : G.drawn === null ? 'Сәйкес карта жоқ. Автоматты карта алу…' : 'Сәйкес карта жоқ. Кезек автоматты өтеді.') : G.notice;
+  renderHand();
+  const blocked = !myTurn || G.drawn !== null || !!pending || !!flight;
+  $('udraw').disabled = $('udeck').disabled = blocked; $('udraw').lastChild.textContent = G.debt && myTurn ? `+${G.debt} алу` : 'Алу';
+  $('upass').disabled = !myTurn || G.drawn === null || !!pending;
+  $('uuno').disabled = G.winner !== null || !!G.called[me] || !(G.unoPending === me || (myTurn && mine.length === 2)); $('uuno').classList.toggle('u-called', !!G.called[me]);
+}
+const humanLegal = (c) => { const u = U(); if (!u) return false; const G = u.G; return G.winner === null && !pending && !flight && $('umenu') && $('umenu').hidden && canPlay(G, c, u.me); };
+function choose(c) { if (!humanLegal(c)) return; if (c.c === 'black') { clearTimeout(timer); timer = null; tKey = null; pending = c; $('ucolor').hidden = false; uRender(); } else human('play', [c.id]); }
+// ---- қол: V11 layoutHand (жалғыз шеңбер формуласы) және тұрақты ID-түйіндер ----
+function layoutHand() {
+  const hand = $('uhand'), track = hand && hand.querySelector('.u-handtrack');
+  if (!track || !track.children.length || !track.clientWidth) return;
+  const cards = Array.from(track.children), n = cards.length;
+  const DEG = Math.PI / 180, baseR = 600, baseStep = n > 1 ? Math.min(7, 40 / (n - 1)) : 0;
+  const w = Math.max(44, Math.min(94, Math.floor((hand.clientHeight - 42) / 1.5), Math.round(hand.clientWidth * 0.24)));
+  track.style.setProperty('--hand-card', w + 'px');
+  const cardWidth = cards[0].offsetWidth, cardHeight = cards[0].offsetHeight, availableWidth = track.clientWidth;
+  function fanWidth(scale) { const a = (n - 1) / 2 * baseStep * scale * DEG; return 2 * (baseR * scale * Math.sin(a) + (cardHeight + 24) * Math.sin(a) + cardWidth / 2 * Math.cos(a)); }
+  let scale = 1;
+  if (fanWidth(1) > availableWidth) { let low = 0, high = 1; for (let k = 0; k < 32; k++) { const mid = (low + high) / 2; if (fanWidth(mid) <= availableWidth) low = mid; else high = mid; } scale = low; }
+  const R = baseR * scale, step = baseStep * scale;
+  cards.forEach((card, i) => { const t = i - (n - 1) / 2, angle = t * step, rad = angle * DEG; const x = R * Math.sin(rad), y = R * (1 - Math.cos(rad)); card.style.setProperty('--fan-transform', `translateX(calc(-50% + ${x}px)) translateY(${y}px) rotate(${angle}deg)`); card.style.zIndex = i; });
+}
+function renderHand() {
+  const u = U(), hand = $('uhand'); if (!u || !hand) return; const G = u.G, me = u.me, cards = G.hands[me] || [];
+  let track = hand.querySelector('.u-handtrack'); if (!track) { track = document.createElement('div'); track.className = 'u-handtrack'; hand.append(track); }
+  const existing = new Map(Array.from(track.children, (b) => [+b.dataset.id, b])), wanted = new Set(cards.map((c) => c.id)); let changed = false;
+  for (const [id, b] of existing) if (!wanted.has(id)) { b.remove(); changed = true; }
+  hand.classList.toggle('u-my-turn', G.turn === me && G.winner === null && !pending);
+  for (let i = 0; i < cards.length; i++) {
+    const c = cards[i]; let b = existing.get(c.id);
+    if (!b) { b = document.createElement('button'); b.className = 'u-card u-' + c.c; b.dataset.id = c.id; b.setAttribute('aria-label', cardName(c)); b.innerHTML = cardHTML(c); b.onclick = (e) => { if (e.detail === 0 && !swipe) { const cur = (U().G.hands[U().me] || []).find((x) => x.id === +b.dataset.id); if (cur && humanLegal(cur)) choose(cur); } }; changed = true; }
+    if (track.children[i] !== b) { track.insertBefore(b, track.children[i] || null); changed = true; }
+    const playable = humanLegal(c); b.classList.toggle('u-playable', playable); b.classList.toggle('u-jumpable', playable && G.turn !== me); if (b.disabled === playable) b.disabled = !playable;
+  }
+  if (changed) layoutHand();
+}
+function cancelSwipe() { const g = swipe; swipe = null; if (!g) return; if (g.animation) g.animation.cancel(); if (g.ghost) g.ghost.remove(); g.source.classList.remove('u-drag-source', 'u-is-pressed'); layoutHand(); const d = $('udisc'); if (d) d.classList.remove('u-drop-ready'); const h = $('uhand'); if (h && h.hasPointerCapture(g.pid)) h.releasePointerCapture(g.pid); schedule(); }
+function swipeReady(g, x, y) { const dx = x - g.x, up = g.y - y, r = $('udisc').getBoundingClientRect(); return up >= 40 && ((up > Math.abs(dx) * 0.45) || (x >= r.left - 30 && x <= r.right + 30 && y >= r.top - 30 && y <= r.bottom + 30)); }
+function showGhost(g) { const b = g.source, r = b.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight; g.left = r.left + r.width / 2 - w / 2; g.top = r.top + r.height / 2 - h / 2; g.w = w; g.h = h; const el = document.createElement('div'); el.className = 'u-vars u-card u-' + g.card.c + ' u-swipe-card'; el.innerHTML = cardHTML(g.card); Object.assign(el.style, { left: g.left + 'px', top: g.top + 'px', width: w + 'px', height: h + 'px' }); document.body.append(el); g.ghost = el; b.classList.add('u-drag-source'); b.classList.remove('u-is-pressed'); }
+function bindHand(h) {
+  h.addEventListener('pointerdown', (e) => { if (swipe || !e.isPrimary || e.button !== 0) return; const b = e.target.closest('button[data-id]'); if (!b || b.disabled) return; const c = (U().G.hands[U().me] || []).find((x) => x.id === +b.dataset.id); if (!c || !humanLegal(c)) return; clearTimeout(timer); timer = null; tKey = null; swipe = { pid: e.pointerId, source: b, card: c, x: e.clientX, y: e.clientY, dx: 0, dy: 0, ghost: null }; b.classList.add('u-is-pressed'); h.setPointerCapture(e.pointerId); });
+  h.addEventListener('pointermove', (e) => { const g = swipe; if (!g || g.pid !== e.pointerId || g.flying) return; g.dx = e.clientX - g.x; g.dy = e.clientY - g.y; if (!g.ghost) { if (g.dy > -8 || -g.dy < Math.abs(g.dx) * 0.6) return; showGhost(g); } g.ghost.style.transform = `translate(${g.dx}px,${g.dy}px)`; $('udisc').classList.toggle('u-drop-ready', swipeReady(g, e.clientX, e.clientY)); });
+  h.addEventListener('pointerup', (e) => { const g = swipe; if (!g || g.pid !== e.pointerId || g.flying) return; if (!swipeReady(g, e.clientX, e.clientY) || !humanLegal(g.card)) { cancelSwipe(); return; } if (!g.ghost) showGhost(g); g.flying = true; g.dx = e.clientX - g.x; g.dy = e.clientY - g.y; const r = $('udisc').querySelector('.u-card').getBoundingClientRect(); const tx = r.left + r.width / 2 - (g.left + g.w / 2), ty = r.top + r.height / 2 - (g.top + g.h / 2), scale = r.width / g.w; g.animation = g.ghost.animate([{ transform: `translate(${g.dx}px,${g.dy}px) rotate(0deg)` }, { transform: `translate(${tx}px,${ty}px) scale(${scale}) rotate(0deg)` }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }); g.animation.finished.then(() => { if (swipe !== g) return; cancelSwipe(); if (humanLegal(g.card)) choose(g.card); }).catch(() => {}); });
+  h.addEventListener('pointercancel', (e) => { if (swipe && swipe.pid === e.pointerId && !swipe.flying) cancelSwipe(); });
+  h.addEventListener('lostpointercapture', (e) => { if (swipe && swipe.pid === e.pointerId && !swipe.flying) cancelSwipe(); });
+}
+// ---- мәзір: шығу және ойын соңы ----
+function openMenu(kind) {
+  const m = $('umenu'); if (!m) return; const u = U(); clearTimeout(timer); timer = null; tKey = null; cancelSwipe();
+  let t = '', p = '', b = '';
+  if (kind === 'exit') { t = 'Ойыннан шығасың ба?'; p = ON() ? 'Шықсаң, орныңда компьютер ойнайды. Қайта кірсең, ойынды жалғастырасың.' : 'Бұл ойын сақталмайды.'; b = `<button class="u-wide u-primary" data-um="stay">Жалғастыру</button>${!ON() ? '<button class="u-wide" data-um="opts">Жаңа ойын</button>' : ''}<button class="u-wide" data-um="quit">Ойыннан шығу</button>`; }
+  else { const G = u.G, w = G.winner; t = w === u.me ? 'Сен жеңдің!' : `${G.seats[w].name} жеңді!`; p = ON() ? (HOSTO() ? 'Тағы бір раунд ойнайсыңдар ма?' : 'Хост жаңа раундты бастағанша күт.') : 'Келесі раундты бастауға болады.'; b = (ON() ? (HOSTO() ? '<button class="u-wide u-primary" data-um="again">Жаңа раунд</button><button class="u-wide" data-um="room">Бөлмеге қайту</button>' : '') : '<button class="u-wide u-primary" data-um="again">Жаңа раунд</button><button class="u-wide" data-um="opts">Баптаулар</button>') + '<button class="u-wide" data-um="quit">Басты бетке</button>'; }
+  $('umenut').textContent = t; $('umenup').textContent = p; $('umenub').innerHTML = b; m.hidden = false; m.dataset.kind = kind;
+  m.querySelectorAll('[data-um]').forEach((x) => { x.onclick = () => menuAct(x.dataset.um); });
+  uRender();
+}
+function showEnd() { const m = $('umenu'); if (m && (m.hidden || m.dataset.kind !== 'end')) openMenu('end'); }
+function menuAct(a) {
+  const m = $('umenu');
+  if (a === 'stay') { m.hidden = true; uRender(); return schedule(); }
+  if (a === 'quit') return uQuit();
+  if (a === 'opts') { uStop(); S.screen = 'uno_set'; return render(); }
+  if (a === 'again') { if (ON()) return HOSTO() ? hostAgain() : null; startOffline(); return; }
+  if (a === 'room') return uBackToRoom();
+}
+function uStop() { clearTimeout(timer); timer = null; tKey = null; clearTimeout(offT); cancelSwipe(); cancelFlight(); pending = null; if (uRO) { uRO.disconnect(); uRO = null; } }
+function uQuit() { uStop(); if (ON()) return uLeave(); S.uno = null; keepAwake(false); S.screen = 'home'; render(); }
+
+// ---- офлайн (боттармен) ----
+const setOpts = () => Object.assign({ players: 4, stacking: false, jumpIn: false }, store.get('unoOpts', {}) || {});
+function botSeats(n, taken) { const names = shuffle(BOTNAMES.filter((x) => !taken.includes(x))); return Array.from({ length: n }, (_, j) => ({ name: names[j] || 'Бот ' + (j + 1), k: rnd(STICK.length), c: rnd(9), bot: true })); }
+function startOffline() {
+  uStop(); const o = setOpts(), meS = { name: S.name.trim() || 'Сен', k: S.k, c: S.c, ph: S.ph || '', bot: false };
+  const G = newRound(o, [meS].concat(botSeats(o.players - 1, [meS.name])));
+  S.uno = { G, me: 0 }; keepAwake(true); S.screen = 'uno'; render();
+}
+V.uno_set = () => { const o = setOpts(); return `<div class="scr scroll" style="gap:18px"><div><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><div style="font-size:34px;font-weight:800;letter-spacing:-0.02em">UNO</div><div style="font-size:15px;color:${MU};margin-top:4px">Боттармен · компьютерге қарсы</div></div>
+<div><span style="font-size:13px;color:${MU}">Ойыншы саны (өзіңмен бірге)</span><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px">${[2, 3, 4, 5, 6].map((n) => `<button class="sq" data-a="unon" data-v="${n}" style="height:52px;font-size:18px;font-weight:600;background:${o.players === n ? '#fff' : '#1C1C1E'};color:${o.players === n ? '#000' : '#fff'}">${n}</button>`).join('')}</div></div>
+${ruleRows(o, 'unorule')}
+<span style="font-size:13px;color:${MU}">Өзгерістер жаңа ойын басталғанда қолданылады.</span>
+<div style="flex:1"></div><button class="btn" data-a="unogo">Ойынды бастау</button></div>`; };
+const ruleRows = (o, a, ro) => `<div class="sq" style="background:#1C1C1E;padding:4px 18px">${[['stacking', 'Stacking', '+2 үстіне +2, +4 үстіне +4. Айып карталары қосылады.'], ['jumpIn', 'Jump-in', 'Түсі мен белгісі дәл бірдей картаны кезектен тыс таста.']].map(([k, t, d], j) => `<button ${ro ? 'disabled' : `data-a="${a}" data-v="${k}"`} style="display:flex;gap:12px;align-items:center;width:100%;padding:14px 0;text-align:left;${j ? 'border-top:1px solid #2C2C2E' : ''}"><span style="flex:1"><b style="display:block;font-size:16px;font-weight:600">${t}</b><span style="display:block;font-size:13px;color:${MU};margin-top:3px;line-height:1.4">${d}</span></span><span aria-hidden="true" style="width:46px;height:28px;border-radius:14px;background:${o[k] ? '#25b94d' : '#3A3A3C'};position:relative;flex:none"><span style="position:absolute;top:3px;left:${o[k] ? 21 : 3}px;width:22px;height:22px;border-radius:11px;background:#fff;transition:left .2s"></span></span></button>`).join('')}</div>`;
+
+// ================= ОНЛАЙН (хост ойынды жүргізеді, қонақтар әрекет жібереді) =================
+const uRef = (c) => FB.db.ref('rooms/' + c + '/pub'), uRoot = (c) => FB.db.ref('rooms/' + c);
+const uMe = () => ({ name: S.name.trim() || 'Ойыншы', k: S.k, c: S.c, ph: S.ph || '', at: Date.now(), on: true, rd: false });
+async function uMake() {
+  S.unoBusy = 'mk'; S.unoErr = ''; render();
+  try {
+    await fb(); const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let code = '';
+    for (let t = 0; t < 8; t++) { code = Array.from({ length: 4 }, () => A[rnd(A.length)]).join(''); if (!(await uRef(code).child('host').get()).exists()) break; }
+    await uRef(code).set({ kind: 'uno', host: S.uid, state: 'lobby', created: Date.now(), opts: { stacking: false, jumpIn: false }, players: { [S.uid]: uMe() } });
+    uWatch(code, true); S.unoBusy = null; S.screen = 'uno_room'; render();
+  } catch (e) { S.unoBusy = null; S.unoErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('uMake', e && e.message); render(); }
+}
+async function uJoin(code, v) {
+  try {
+    await fb(); if (!v) v = (await uRef(code).get()).val();
+    if (!v || !v.players) { S.unoErr = 'Мұндай бөлме табылмады'; S.screen = 'uno_lobby'; return render(); }
+    if (!v.players[S.uid]) {
+      if (v.state !== 'lobby') { S.unoErr = 'Бұл бөлмеде ойын басталып кеткен'; S.screen = 'uno_lobby'; return render(); }
+      if (Object.keys(v.players).length + Object.keys(v.bots || {}).length >= 6) { S.unoErr = 'Бөлме толы (6 ойыншы)'; S.screen = 'uno_lobby'; return render(); }
+      const me = uMe(), used = Object.values(v.players).concat(Object.values(v.bots || {})).map((p) => p.name); let n0 = me.name, i = 2; while (used.includes(n0)) n0 = me.name + ' ' + i++; me.name = n0;
+      await uRef(code).child('players/' + S.uid).set(me);
+    }
+    uWatch(code, v.host === S.uid); S.unoBusy = null; S.unoErr = '';
+    if (v.state !== 'game') { S.screen = 'uno_room'; render(); }
+  } catch (e) { S.unoBusy = null; S.unoErr = 'Интернетке қосылу мүмкін болмады. Қайта байқап көр.'; logErr('uJoin', e && e.message); S.screen = 'uno_lobby'; render(); }
+}
+function uPresence() {
+  const O = S.unoOn; if (!O || !FB) return; const pr = uRef(O.code).child('players/' + S.uid), g = O.room && O.room.state === 'game';
+  pr.onDisconnect().cancel(); if (g) { pr.child('on').onDisconnect().set(false); if (O.room.players[S.uid] && O.room.players[S.uid].on === false) pr.child('on').set(true); } else pr.onDisconnect().remove();
+  O.presG = g;
+}
+function uWatch(code, host) {
+  uUnwatch(); S.resume = null; store.set('unoLastRoom', code);
+  const O = S.unoOn = { code, host: !!host, room: null, lastPub: '', lastEng: '', lastPriv: {}, priv: null };
+  const ref = uRef(code), cb = ref.on('value', (sn) => {
+    const v = sn.val(); if (S.unoOn !== O) return;
+    if (!v || !v.players || !v.players[S.uid]) { const was = S.screen; uStop(); uUnwatch(); store.set('unoLastRoom', null); S.uno = null; if (was.startsWith('uno')) { toast(v ? 'Сен бөлмеден шықтың' : 'Бөлме жабылды'); S.screen = 'uno_lobby'; render(); } return; }
+    const prevState = O.room && O.room.state; O.room = v;
+    if (prevState !== v.state || !!O.presG !== (v.state === 'game')) uPresence();
+    if (v.state !== 'game' && v.host && !v.players[v.host]) { const first = Object.keys(v.players).sort()[0]; if (first === S.uid) ref.child('host').set(S.uid); }
+    const nowHost = v.host === S.uid;
+    if (nowHost && !O.host) { if (v.state === 'game') return uTakeOver(); O.host = true; uActs(); }
+    if (!nowHost && O.host) { O.host = false; if (O.actsOff) O.actsOff(); O.actsOff = null; }
+    if (v.state === 'lobby') { if (S.screen === 'uno') { uStop(); S.uno = null; S.screen = 'uno_room'; keepAwake(false); render(); return; } if (S.screen === 'uno_room') return render(); return; }
+    if (v.state === 'game' && !O.host && v.game && v.game.s) uApply(v.game.s);
+    if (O.host) { const off = {}; Object.keys(v.players).forEach((u) => { if (v.players[u].on === false) off[u] = 1; }); if (v.state === 'game' && U() && O.off0) Object.keys(O.off0).forEach((u) => { if (!off[u] && v.players[u]) { const G = U().G, i = G.seats.findIndex((s) => s.uid === u); if (i >= 0) { G.notice = G.seats[i].name + ' қайта қосылды'; G.rev++; commit(); } } }); O.off0 = off; if (U()) schedule(); }
+  });
+  O.off = () => ref.off('value', cb);
+  if (O.host) uActs();
+  const pref = uRoot(code).child('priv/' + S.uid), pcb = pref.on('value', (sn) => { if (S.unoOn !== O) return; try { O.priv = sn.val() ? JSON.parse(sn.val()) : null; } catch (e) {} if (!O.host && O.room && O.room.game) uApply(O.room.game.s); }, () => {});
+  O.poff = () => pref.off('value', pcb);
+}
+function uUnwatch() { const O = S.unoOn; if (!O) return; if (O.off) O.off(); if (O.poff) O.poff(); if (O.actsOff) O.actsOff(); S.unoOn = null; }
+async function uLeave() {
+  const O = S.unoOn; if (!O) return; const code = O.code, wasHost = O.host; uStop(); uUnwatch(); store.set('unoLastRoom', null); S.uno = null; keepAwake(false);
+  S.screen = 'home'; render();
+  try { const ref = uRef(code); await ref.child('players/' + S.uid).remove(); const v = (await ref.get()).val(); if (!v || !v.players) await uRoot(code).remove(); else if (wasHost) { const on = Object.keys(v.players).filter((u) => v.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v.players).sort()[0]); } } catch (e) {}
+}
+async function uShare() {
+  const code = S.unoOn && S.unoOn.code; if (!code) return; const url = location.origin + location.pathname + '?room=' + code, text = 'oina — UNO ойнайық! Бөлме коды: ' + code;
+  try { if (navigator.share) return await navigator.share({ title: 'oina', text, url }); } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Сілтеме көшірілді'); } catch (e) { toast(url); }
+}
+function uSend(a, args) { const O = S.unoOn; if (!O) return; if (O.host) return uDo(S.uid, a, args); uRoot(O.code).child('acts').push({ uid: S.uid, a, p: JSON.stringify(args || []) }); }
+function uActs() {
+  const O = S.unoOn; if (!O || O.actsOff) return; const ref = uRoot(O.code).child('acts'); ref.remove().catch(() => {});
+  const cb = ref.on('child_added', (sn) => { const x = sn.val(); sn.ref.remove().catch(() => {}); if (!x || !S.unoOn || !S.unoOn.host) return; let args = []; try { args = JSON.parse(x.p) || []; } catch (e) {} try { uDo(x.uid, x.a, args); } catch (e) { logErr('unoact ' + x.a, e && e.stack); } }, () => {});
+  O.actsOff = () => ref.off('child_added', cb);
+}
+// Хост: қашықтағы ойыншының әрекетін тексеріп, бір рет қана қолданады.
+function uDo(uid, a, args) {
+  const u = U(); if (!u) return; const G = u.G, i = G.seats.findIndex((s) => s.uid === uid); if (i < 0) return;
+  const rev = Number(args[0]); let ok = false;
+  // Ескірген күй: кезектегі әрекет (жүріс, алу, өткізу) басқа күйге жіберілсе қабылданбайды.
+  if (['play', 'draw', 'pass'].includes(a) && rev !== G.rev) { if (a === 'play' && i !== G.turn) { /* Jump-in: тек заңдылығы тексеріледі */ } else return reject(uid); }
+  if (a === 'play') ok = aPlay(G, i, Number(args[1]), args[2]); else if (a === 'draw') ok = aDraw(G, i); else if (a === 'pass') ok = aPass(G, i); else if (a === 'uno') ok = aUno(G, i);
+  if (ok) commit(); else reject(uid);
+}
+function reject(uid) { const O = S.unoOn; if (!O) return; O.nack = (O.nack || 0) + 1; O.nackTo = uid; O.lastPub = ''; publish(); }
+// Хост күйді жариялайды: ортақ көрініс (pub), әр ойыншыға өз қолы (priv), толық күй тек хостқа (eng).
+function pubView(G) { return { gno: G.gno, opts: G.opts, seats: G.seats, counts: G.hands.map((h) => h.length), deckN: G.deck.length, discard: G.discard.slice(-1), active: G.active, turn: G.turn, dir: G.dir, drawn: G.drawn, called: G.called, unoPending: G.unoPending, winner: G.winner, debt: G.debt, debtType: G.debtType, notice: G.notice, last: G.last, rev: G.rev, nack: S.unoOn && S.unoOn.nack ? [S.unoOn.nack, S.unoOn.nackTo] : null, hands: G.winner !== null ? G.hands : null }; }
+function publish() {
+  const O = S.unoOn, u = U(); if (!O || !O.host || !u || !FB || !O.room || O.room.state !== 'game') return; const G = u.G;
+  let s = ''; try { s = JSON.stringify(pubView(G)); } catch (e) { return; }
+  if (s !== O.lastPub) { O.lastPub = s; uRef(O.code).child('game').set({ s, at: Date.now() }).catch(() => {}); }
+  const e = JSON.stringify(G); if (e !== O.lastEng) { O.lastEng = e; uRoot(O.code).child('eng').set(e).catch(() => {}); }
+  G.seats.forEach((p, i) => { if (!p.uid || p.uid === S.uid) return; const ps = JSON.stringify({ gno: G.gno, seat: i, hand: G.hands[i] }); if (ps !== O.lastPriv[p.uid]) { O.lastPriv[p.uid] = ps; uRoot(O.code).child('priv/' + p.uid).set(ps).catch(() => {}); } });
+}
+setInterval(() => { const O = S.unoOn; if (!HOSTO() || !U() || !O.room || O.room.state !== 'game') return; publish(); if (Date.now() - (O.hb || 0) > 4000) { O.hb = Date.now(); uRef(O.code).child('hb').set(firebase.database.ServerValue.TIMESTAMP).catch(() => {}); } }, 1000);
+// Қонақ: хосттың көрінісінен жергілікті G құрады (басқалардың карталары — тек саны).
+function uApply(str) {
+  const O = S.unoOn; if (!O || !str) return; let o; try { o = JSON.parse(str); } catch (e) { return; }
+  const me = o.seats.findIndex((s) => s.uid === S.uid); if (me < 0) return; const pv = O.priv && O.priv.gno === o.gno ? O.priv : null;
+  const hands = o.hands || o.counts.map((n, i) => (i === me && pv ? pv.hand : Array.from({ length: n }, (_, k) => ({ c: 'back', v: '', id: -1 - k }))));
+  if (!o.hands && pv) hands[me] = pv.hand;
+  const G = { opts: o.opts, seats: o.seats, hands, deck: [], deckN: o.deckN, discard: o.discard, active: o.active, turn: o.turn, dir: o.dir, drawn: o.drawn, called: o.called || {}, unoPending: o.unoPending, winner: o.winner, debt: o.debt, debtType: o.debtType, notice: o.notice, last: o.last, rev: o.rev, gno: o.gno };
+  const first = !U() || U().G.gno !== o.gno;
+  if (o.nack && o.nack[1] === S.uid && o.nack[0] !== O.nackSeen) { if (O.nackSeen != null) toast('Бұл жүріс өтпеді — күй өзгерді'); O.nackSeen = o.nack[0]; }
+  S.uno = { G, me };
+  if (S.screen !== 'uno') { uStop(); keepAwake(true); S.screen = 'uno'; render(); if (first) lastSeq = G.last ? G.last.seq : 0; return; }
+  if (first) { lastSeq = G.last ? G.last.seq : 0; const m = $('umenu'); if (m) m.hidden = true; }
+  if (G.winner === null) { const m = $('umenu'); if (m && m.dataset.kind === 'end') m.hidden = true; }
+  onState();
+}
+async function uStart() {
+  const O = S.unoOn, r = O.room || {}, ids = Object.keys(r.players || {}), bots = Object.keys(r.bots || {}), tot = ids.length + bots.length; if (!O.host || tot < 2 || tot > 6) return;
+  const seats = [S.uid].concat(ids.filter((u) => u !== S.uid)).map((u) => ({ uid: u, name: r.players[u].name, k: r.players[u].k, c: r.players[u].c, ph: r.players[u].ph || '', bot: false })).concat(bots.map((k) => ({ name: r.bots[k].name, k: r.bots[k].k, c: r.bots[k].c, bot: true })));
+  uActs(); S.uno = { G: newRound(r.opts || {}, seats), me: 0 }; O.lastPub = ''; O.lastEng = ''; O.lastPriv = {};
+  await uRef(O.code).update({ state: 'game', game: null, hb: firebase.database.ServerValue.TIMESTAMP });
+  Object.keys(r.players).forEach((u) => uRef(O.code).child('players/' + u + '/rd').set(false));
+  keepAwake(true); S.screen = 'uno'; render(); publish();
+}
+function hostAgain() { const u = U(), O = S.unoOn; if (!u || !O || !O.host) return; const G = u.G; uStop(); S.uno = { G: newRound(G.opts, G.seats), me: 0 }; O.lastPub = ''; render(); publish(); }
+async function uBackToRoom() { const O = S.unoOn; if (!O || !O.host) return; uStop(); S.uno = null; try { await uRef(O.code).update({ state: 'lobby', game: null }); await uRoot(O.code).child('priv').remove(); await uRoot(O.code).child('eng').remove(); } catch (e) {} S.screen = 'uno_room'; keepAwake(false); render(); }
+function uBotAdd() {
+  const O = S.unoOn, r = (O && O.room) || {}; if (!O || !O.host) return; const hum = Object.values(r.players || {}), bots = r.bots || {};
+  if (hum.length + Object.keys(bots).length >= 6) return toast('Бөлме толы (6 ойыншы)');
+  const names = hum.concat(Object.values(bots)).map((p) => p.name), n0 = shuffle(BOTNAMES.slice()).find((x) => !names.includes(x)); if (!n0) return;
+  uRef(O.code).child('bots/b' + Date.now().toString(36) + rnd(99)).set({ name: n0, k: rnd(STICK.length), c: rnd(9), at: Date.now() });
+}
+// Хост жоғалса, келесі ойыншы ойынды жалғастырады.
+setInterval(() => {
+  const O = S.unoOn; if (!ON() || O.host || !O.room || O.room.state !== 'game' || O.taking) return;
+  const v = O.room, h = v.host, ph = v.players || {}, gone = !h || !ph[h] || ph[h].on === false || (v.hb && srvNow() - v.hb > 12000);
+  if (!gone) return; const succ = Object.keys(ph).filter((u) => u !== h && ph[u].on !== false).sort()[0];
+  if (succ === S.uid) { O.taking = true; uRef(O.code).child('host').set(S.uid).catch(() => { O.taking = false; }); }
+}, 2000);
+async function uTakeOver() {
+  const O = S.unoOn; O.taking = true;
+  try {
+    const e = (await uRoot(O.code).child('eng').get()).val(); if (!e) { O.taking = false; return; }
+    const G = JSON.parse(e), me = G.seats.findIndex((s) => s.uid === S.uid); if (me < 0) { O.taking = false; return; }
+    S.uno = { G, me }; O.host = true; O.taking = false; O.lastPub = ''; O.lastEng = ''; O.lastPriv = {}; uActs();
+    toast('Хост шығып кетті — ойынды енді сен жүргізесің'); if (S.screen !== 'uno') { S.screen = 'uno'; render(); } else onState(); publish(); schedule();
+  } catch (er) { O.taking = false; logErr('uTakeOver', er && er.message); }
+}
+V.uno_lobby = () => `<div class="scr scroll" style="gap:16px"><div><button data-a="go" data-v="home" aria-label="Артқа" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div><div style="font-size:34px;font-weight:800;letter-spacing:-0.02em">Достармен</div><div style="font-size:15px;color:${MU};margin-top:4px">UNO · онлайн бөлме · 2–6 ойыншы</div></div>
+<button class="sq" data-a="unomk" ${S.unoBusy ? 'disabled' : ''} style="padding:22px 24px;background:#fff;color:#000;display:flex;flex-direction:column;gap:6px;text-align:left"><span style="font-size:20px;font-weight:700">${S.unoBusy === 'mk' ? 'Ашылып жатыр…' : 'Бөлме ашу'}</span><span style="font-size:14px;color:#3A3A3C">Код пен сілтеме шығады, достарыңды шақырасың</span></button>
+<div class="sq" style="padding:22px 20px;background:#1C1C1E;display:flex;flex-direction:column;gap:14px"><span style="font-size:20px;font-weight:700">Кодпен кіру</span>
+<input id="unocode" class="sq" maxlength="4" placeholder="K7QX" aria-label="Бөлме коды" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(S.unoCode || '')}" style="height:64px;border:none;background:#0C0C0D;color:#fff;font-size:32px;font-weight:600;letter-spacing:.3em;text-align:center;text-transform:uppercase">
+${S.unoErr ? `<span style="font-size:14px;color:#E5484D">${esc(S.unoErr)}</span>` : ''}
+<button class="btn" data-a="unojoin" style="height:52px" ${S.unoBusy ? 'disabled' : ''}>${S.unoBusy === 'join' ? 'Кіріп жатыр…' : 'Кіру'}</button></div>
+<span style="font-size:13px;color:${MU}">Досың сілтеме жіберсе, оны басқанда бөлмеге бірден кіресің.</span></div>`;
+V.uno_room = () => {
+  const O = S.unoOn || {}, r = O.room || {}, ids = Object.keys(r.players || {}), host = r.host === S.uid, hostName = (r.players && r.players[r.host] && r.players[r.host].name) || '';
+  const guests = ids.filter((u) => u !== r.host), nrd = guests.filter((u) => r.players[u].rd).length, me = (r.players || {})[S.uid] || {};
+  const bids = Object.keys(r.bots || {}).sort((a, z) => (r.bots[a].at || 0) - (r.bots[z].at || 0)), tot = ids.length + bids.length, o = r.opts || {};
+  const row = (u) => { const p = r.players[u], s = u === r.host ? 'хост' : p.rd ? 'дайын' : 'күтуде'; return `<div style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #1E2023">${avHTML(p, 36)}<span style="flex:1;font-size:16px">${u === S.uid ? 'Сен' : esc(p.name)}</span><span style="font-size:13px;color:${s === 'күтуде' ? MU : '#25b94d'}">${s}</span></div>`; };
+  const brow = (id) => { const p = r.bots[id]; return `<div style="display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid #1E2023">${avHTML(p, 36)}<span style="flex:1;font-size:16px">${esc(p.name)}</span><span style="font-size:13px;color:${MU}">бот</span>${host ? `<button data-a="unobotdel" data-v="${esc(id)}" aria-label="Ботты алып тастау" style="width:40px;height:40px;margin-right:-8px;display:flex;align-items:center;justify-content:center;color:${MU};font-size:22px">×</button>` : ''}</div>`; };
+  const addb = host && tot < 6 ? `<button data-a="unobotadd" style="display:flex;align-items:center;gap:12px;min-height:52px;text-align:left"><span style="width:36px;height:36px;border-radius:18px;border:1px dashed #fff;display:flex;align-items:center;justify-content:center;font-size:20px">+</span><span style="font-size:16px">Бот қосу</span></button>` : '';
+  const can = host && tot >= 2 && nrd === guests.length;
+  const btn = host ? `<button class="btn" data-a="unostart" style="background:${can ? '#fff' : '#1C1C1E'};color:${can ? '#000' : MU}" ${can ? '' : 'disabled'}>${tot < 2 ? 'Кемінде 2 ойыншы керек' : nrd < guests.length ? 'Бәрі дайын емес · ' + nrd + '/' + guests.length : 'Бастау · ' + tot + ' ойыншы'}</button>`
+    : `<button class="btn" data-a="unordy" style="background:${me.rd ? '#25b94d' : '#fff'};color:#000">${me.rd ? 'Дайынсың · хост бастайды' : 'Дайынмын'}</button>`;
+  return `<div class="scr" style="gap:14px"><div><button data-a="unoleave" aria-label="Бөлмеден шығу" style="width:44px;height:44px;display:flex;align-items:center">${SVGBACK}</button></div>
+<div style="margin-top:-6px"><div style="font-size:30px;font-weight:800">Бөлме ${esc(O.code || '')}</div><div style="font-size:14px;color:${MU};margin-top:2px">UNO · хост: ${host ? 'сен' : esc(hostName)} · 2–6 ойыншы</div></div>
+<div class="sq" style="padding:16px 18px;background:#1C1C1E;display:flex;align-items:center;gap:12px"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:${MU}">Бөлме коды</span><span style="font-size:30px;font-weight:600;letter-spacing:.18em">${esc(O.code || '')}</span></span><button data-a="unoshare" style="height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#000;font-size:14px;font-weight:600">Сілтеме</button></div>
+<div class="scroll" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px"><div style="display:flex;flex-direction:column"><span style="font-size:13px;color:${MU}">Ойыншылар · ${tot}/6</span>${ids.map(row).join('')}${bids.map(brow).join('')}${addb}</div>
+<span style="font-size:13px;color:${MU}">Ережелер${host ? '' : ' · тек хост өзгертеді'}</span>${ruleRows(o, 'unoropt', !host)}</div>
+${btn}</div>`;
+};
+// ---- әрекеттер ----
+const _act = act;
+act = function (a, v) {
+  if ((a === 'rsjoin' || a === 'rsleave') && S.resume && S.resume.k === 'u') {
+    const r = S.resume; if (a === 'rsjoin') { if (S.busy) return; S.busy = 'rs'; render(); return fb().then(async () => { const v2 = (await uRef(r.code).get()).val(); S.busy = null; S.resume = null; if (!v2 || !v2.players || !v2.players[S.uid]) { store.set('unoLastRoom', null); toast('Бұл ойын аяқталып қойды'); return render(); } uJoin(r.code, v2); }).catch(() => { S.busy = null; toast('Интернетке қосылу мүмкін болмады'); render(); }); }
+    S.resume = null; store.set('unoLastRoom', null); render();
+    return fb().then(async () => { const ref = uRef(r.code); await ref.child('players/' + S.uid).remove(); const v2 = (await ref.get()).val(); if (!v2 || !v2.players) await uRoot(r.code).remove(); else if (v2.host === S.uid) { const on = Object.keys(v2.players).filter((u) => v2.players[u].on !== false).sort(); await ref.child('host').set(on[0] || Object.keys(v2.players).sort()[0]); } }).catch(() => {});
+  }
+  if (!a.startsWith('uno')) return _act(a, v);
+  if (SND && SND.tap) SND.tap();
+  switch (a) {
+    case 'unoset': S.screen = 'uno_set'; return render();
+    case 'unon': store.set('unoOpts', Object.assign(setOpts(), { players: Number(v) })); return render();
+    case 'unorule': { const o = setOpts(); o[v] = !o[v]; store.set('unoOpts', o); return render(); }
+    case 'unogo': return startOffline();
+    case 'unofriends': S.unoErr = ''; S.screen = 'uno_lobby'; return render();
+    case 'unomk': return uMake();
+    case 'unojoin': { const i = document.getElementById('unocode'); const c = ((i && i.value) || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 4) { S.unoErr = 'Кодты 4 таңбамен жаз'; return render(); } S.unoCode = c; S.unoBusy = 'join'; S.unoErr = ''; render(); return joinRoom(c).finally(() => { S.unoBusy = null; }); }
+    case 'unoleave': return uLeave().then(() => { S.screen = 'uno_lobby'; render(); });
+    case 'unoshare': return uShare();
+    case 'unobotadd': return uBotAdd();
+    case 'unobotdel': { const O = S.unoOn; if (!O || !O.host || !v) return; return uRef(O.code).child('bots/' + v).remove(); }
+    case 'unordy': { const O = S.unoOn; if (!O || !O.room) return; const me = O.room.players[S.uid]; return uRef(O.code).child('players/' + S.uid + '/rd').set(!(me && me.rd)); }
+    case 'unoropt': { const O = S.unoOn; if (!O || !O.host || !O.room) return; const o = Object.assign({ stacking: false, jumpIn: false }, O.room.opts || {}); o[v] = !o[v]; return uRef(O.code).child('opts').set(o); }
+    case 'unostart': return uStart();
+  }
+};
+const _st = setTheme;
+setTheme = function (c) { return _st(S.screen === 'uno' ? 'unoth' : c); };
+const _render = render;
+render = function () {
+  const was = !!$('uapp'); _render();
+  if (S.screen === 'uno') { guard(); mount(); } else if (was) { uStop(); }
+};
+const guard = () => { try { if (!history.state || !history.state.uno) history.pushState({ g: 1, uno: 1 }, ''); } catch (e) {} };
+window.addEventListener('popstate', () => {
+  if (S.screen === 'uno') { openMenu('exit'); guard(); return; }
+  if (S.screen === 'uno_room') { uLeave().then(() => { S.screen = 'uno_lobby'; render(); }); return; }
+  if (S.screen === 'uno_set' || S.screen === 'uno_lobby') { S.screen = 'home'; render(); }
+});
+window.addEventListener('pagehide', () => { clearTimeout(timer); timer = null; tKey = null; });
+app.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'unocode') { e.preventDefault(); act('unojoin'); } });
+// сілтеме немесе код арқылы кіру: UNO бөлмелері де ортақ код кеңістігінде
+const _joinRoom = joinRoom;
+joinRoom = async function (code) {
+  code = (code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4); if (code.length !== 4) return;
+  try { await fb(); const v = (await uRef(code).get()).val(); if (v && v.kind === 'uno') { S.unoCode = code; return uJoin(code, v); } } catch (e) {}
+  return _joinRoom(code);
+};
+setTimeout(() => { const c = store.get('unoLastRoom', null); if (c && !S.unoOn && store.get('name', '')) fb().then(async () => { const v = (await uRef(c).get()).val(); if (v && v.kind === 'uno' && v.players && v.players[S.uid]) { if (v.state === 'game') { S.resume = { k: 'u', code: c }; if (S.screen === 'home') render(); } else uJoin(c, v); } else store.set('unoLastRoom', null); }).catch(() => {}); }, 1700);
+window.__uno = { newRound, legal, canJump, canPlay, aPlay, aDraw, aPass, aUno, botMove, payDebt, makeDeck, nxt, top, U: () => S.uno, schedule, layoutHand, pubView };
+})();
+
+/* UNO:END */
 window.__oina = { S, act, ev: (c) => eval(c) };
 render();
 let rqRoom = null; try { rqRoom = new URLSearchParams(location.search).get('room'); if (rqRoom) history.replaceState(null, '', location.pathname); } catch (e) {}
