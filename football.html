@@ -1,0 +1,483 @@
+<!doctype html><html lang="kk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17252d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><title>Футбол · oina</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101a20;color:#edf5f3;font:15px system-ui,sans-serif}header{display:flex;justify-content:center;align-items:center;gap:24px;padding:14px;background:#17252d}h1{font-size:18px;letter-spacing:3px;margin:0}.score{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}.red{color:#ff8585}.blue{color:#79b3ff}main{max-width:1250px;margin:auto;display:grid;grid-template-columns:190px minmax(0,1fr) 220px;gap:14px;padding:14px;align-items:start}aside{background:#1b2a32;border-radius:12px;padding:13px}h2{font-size:16px;margin:0 0 8px}p{line-height:1.5;margin:9px 0}small{color:#a8c0c5}button{background:#293e49;color:#fff;border:1px solid #3e5660;border-radius:7px;padding:9px;cursor:pointer;font:inherit}button:disabled{opacity:.35;cursor:default}button.active{background:#236aab;border-color:#87baff}.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:8px 0}.dirs button{font-size:22px;padding:5px}.actions{display:grid;gap:6px}canvas{display:block;width:100%;height:auto;touch-action:none;background:#192b23;border-radius:6px;cursor:pointer}#status{min-height:48px;margin:8px 0;color:#d5e6e4}.pips{display:flex;gap:6px;margin:10px 0}.pip{height:8px;flex:1;border-radius:8px;background:#344b54}.pip.on{background:#67aaff}#log{font-size:12px;max-height:140px;overflow:auto;color:#b0c4c7}.pitch{min-width:0}.tip{font-size:12px;color:#aac2c4} @media(max-width:760px){main{grid-template-columns:1fr;padding:8px;gap:8px}.pitch{grid-row:1}aside{padding:10px}#redpanel{grid-row:3}.actions{grid-template-columns:repeat(2,1fr)}.dirs{max-width:250px}header{gap:12px}}
+/* V6.32: all play controls and the full pitch stay in one viewport. */
+html{height:100%;overflow:hidden}body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;font-size:14px}header{flex:none;gap:12px;padding:5px 10px;min-height:42px}h1{font-size:15px}.score{font-size:24px}main{flex:1;min-height:0;width:100%;max-width:1600px;grid-template-columns:minmax(120px,155px) minmax(0,1fr) minmax(190px,218px);gap:8px;padding:8px;align-items:stretch;overflow:hidden}.pitch{min-height:0;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}.field-fit{flex:1;min-height:0;width:100%;display:grid;place-items:center;container-type:size}canvas{resize:none;user-select:none;-webkit-user-select:none;width:min(100cqw,169.117647cqh);height:auto;max-width:100%;aspect-ratio:920/544}#status{flex:none;width:100%;min-height:0;margin:0;padding:5px 8px;background:#1b2a32;border-radius:6px;font-size:12px;line-height:1.25;overflow-wrap:anywhere}.pitch>.tip{display:none}aside{min-height:0;padding:8px;overflow:auto}h2{font-size:14px;margin:0 0 4px}p{margin:4px 0;line-height:1.3}.pips{margin:5px 0;gap:4px}.pip{height:5px}.dirs{gap:4px;margin:5px 0}.dirs button{padding:3px;min-height:34px;font-size:21px}.actions{gap:4px}button{padding:6px 4px;font-size:13px;line-height:1.2;min-height:32px}#bluepanel>.tip{display:none}#redpanel .tip{font-size:11px}#log{max-height:110px}#turn{font-size:13px;font-weight:600}#bluepanel{align-self:start;width:100%}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 210px}#redpanel{display:none}.pitch{grid-row:auto}}
+@media(max-width:620px) and (orientation:portrait){header{min-height:36px;padding:3px 6px;gap:8px}.score{font-size:21px}h1{font-size:13px;letter-spacing:1px}main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:5px;padding:5px}.pitch{grid-row:1}.field-fit{min-height:0}#bluepanel{grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'turn turn' 'pips pips' 'modes dirs' 'acts dirs';gap:4px 7px;padding:6px;overflow:visible}#bluepanel>h2,#bluepanel>small{display:none}#turn{grid-area:turn;margin:0}#bp{grid-area:pips;margin:0}#bluepanel>.actions:has(#team){grid-area:modes}#bluepanel>.actions:has(#kick){grid-area:acts}#bluepanel>.dirs{grid-area:dirs;margin:0;max-width:none;align-self:stretch;grid-template-rows:repeat(3,1fr)}#bluepanel>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}button{font-size:12px;padding:4px 2px;min-height:34px}.dirs button{font-size:23px}#status{font-size:11px;padding:4px 6px}}
+@media(max-height:540px) and (orientation:landscape){header{min-height:28px;padding:2px 6px}.score{font-size:18px}h1{font-size:12px}main{grid-template-columns:minmax(0,1fr) minmax(185px,235px);padding:4px;gap:5px}#redpanel{display:none}#bluepanel{padding:5px;display:grid;grid-template-columns:1fr 1fr;gap:3px 5px;grid-template-areas:'turn turn' 'pips pips' 'modes modes' 'dirs dirs' 'acts acts'}#bluepanel>h2,#bluepanel>small{display:none}#turn{grid-area:turn;margin:0;font-size:11px}#bp{grid-area:pips;margin:0}#bluepanel>.actions:has(#team){grid-area:modes}#bluepanel>.actions:has(#kick){grid-area:acts}#bluepanel>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}#bluepanel>.dirs{grid-area:dirs;max-width:none;margin:0;gap:3px}button{font-size:11px;min-height:24px;padding:3px 2px}.dirs button{min-height:25px;font-size:18px;padding:1px}#status{font-size:11px;padding:3px 5px}}
+@media(max-width:620px) and (orientation:portrait){main{grid-template-rows:minmax(0,auto) auto;align-content:center}.field-fit{flex:none;height:min(calc((100vw - 10px)*0.5913043478), max(48px,calc(100dvh - 290px)))}}
+
+.zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:5px 0}.zones button{min-height:27px;padding:4px 2px;font-size:11px;line-height:1.12}.zones .zone-row{grid-column:span 4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.zones button.active{background:#997028;border-color:#ffdb68}.zone-label{grid-column:1/-1;font-size:10px;color:#a8c0c5}.zones .zone-label{margin:0}
+@media(max-width:620px) and (orientation:portrait){#bluepanel{grid-template-areas:'turn turn' 'pips pips' 'zones zones' 'modes dirs' 'acts dirs'}#zones{grid-area:zones;margin:0}.zones button{min-height:26px;font-size:10px}.zones .zone-label{display:none}.field-fit{height:min(calc((100vw - 10px)*0.5913043478),max(48px,calc(100dvh - 350px)))}}
+@media(max-height:540px) and (orientation:landscape){#bluepanel{grid-template-areas:'turn turn' 'pips pips' 'zones zones' 'modes modes' 'dirs dirs' 'acts acts';gap:2px 4px}#zones{grid-area:zones;margin:0}.zones .zone-label{display:none}.zones button{min-height:22px;font-size:10px;padding:2px}.dirs button{min-height:22px}}
+#bluepanel>.actions:has(#team){grid-template-columns:repeat(2,minmax(0,1fr))}#blockPress{font-size:12px}
+#bluepanel>.actions:has(#kick){grid-template-columns:repeat(2,minmax(0,1fr))}#air{border-color:#b49859}#air.active{background:#8c692d;border-color:#f9d46a}
+
+
+#historybar{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;width:100%;padding:3px 4px;background:#1b2a32;border-radius:6px;flex-wrap:wrap}#historybar button{min-height:28px;padding:3px 9px;font-size:12px}#historyinfo{font-size:11px;color:#c9d9db;text-align:center;min-width:76px}#historyresume{background:#236aab}#historyresume[hidden]{display:none}#historybar.review{outline:1px solid #e3bd65} @media(max-height:540px){#historybar{padding:1px 3px;gap:3px}#historybar button{min-height:23px;font-size:11px;padding:2px 6px}}
+/* oina: қосымшаға енгізу — safe area, артқа түймесі */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{touch-action:manipulation}header{position:relative}#back{position:absolute;left:max(6px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:36px;height:36px;min-height:0;padding:0;border:0;background:transparent;font-size:22px;line-height:1;color:#edf5f3}
+</style><header><button id="back" aria-label="Басты бетке қайту">←</button><h1>ОЙНА / V6.59</h1><span class="red">ҚЫЗЫЛ</span><span id="score" class="score">0 : 0</span><span class="blue">КӨК</span></header><main><aside id="redpanel"><h2 class="red">Қызыл • компьютер</h2><small>4–3–3</small><p id="redstate">Кезегін күтуде</p><div class="pips" id="rp"></div><p class="tip">Тактикалық AI: гол, қауіпсіз пас, қорғаныс, қысым және екі әрекетті жоспарлау.</p><div id="log"></div></aside><section class="pitch"><div class="field-fit"><canvas id="field" width="920" height="544" aria-label="Футбол алаңы"></canvas></div><div id="status" aria-live="polite"></div><div id="historybar" aria-label="Әрекеттер тарихы"><button id="undo" title="Бір әрекетке артқа">↶ Артқа</button><span id="historyinfo" aria-live="polite">0 / 5</span><button id="redo" title="Бір әрекетке алға">Алға ↷</button><button id="historyresume" hidden>Жалғастыру</button></div><div class="tip">Жеке жүріс: ойыншыны, содан кейін белгіленген ұяшықты бас. Блок: 1–2 аймақты таңда немесе ойыншыларды қорша.</div></section><aside id="bluepanel"><h2 class="blue">Көк • сен</h2><small>4–2–3–1</small><p id="turn"></p><div class="pips" id="bp"></div><div class="actions"><button id="team">Команда (10)</button><button id="block">Блокты қоршау</button><button id="press" title="Бүкіл команда допқа жақындайды">⚽ Команда: допқа</button><button id="blockPress" title="Таңдалған блок допқа жақындайды">⚽ Блок: допқа</button></div><div id="zones" class="zones" aria-label="Қаптал және тактикалық блоктар"><span class="zone-label">Қатарлар · 5 / 7 / 5 · 2 блокқа дейін</span><div class="zone-row"><button data-zone="right">Оң қаптал</button><button data-zone="middle">Орта</button><button data-zone="left">Сол қаптал</button></div><span class="zone-label">Тактикалық шептер · ойыншылармен бірге</span><button data-zone="def">Қорғаныс</button><button data-zone="hold">Тірек</button><button data-zone="build">Шабуыл алды</button><button data-zone="attack">Шабуыл</button></div><div class="dirs" id="dirs"></div><div class="actions"><button id="kick">Жермен пас</button><button id="shot">Соққы</button><button id="air">Әуе пасы (1)</button><button id="duel" hidden>Дуэль</button><button id="skip">Кезекті аяқтау</button><button id="reset">Қайта бастау</button></div><p class="tip">Жеке: әр футболшы бір кезекте тек бір рет жеке жүре алады: қысқа (2 тіке / 1 диагональ) немесе ұзын (3 тіке / 2 диагональ, 1 әрекет). Командадағы ең алғашқы жеке жүріс қысқа болса тегін; ұзын болса 1 әрекет. Келесі басқа футболшының кез келген жеке жүрісі 1 әрекет. Жасыл — тегін, қызғылт сары — ақылы. 2 негізгі әрекет жұмсалса да, қалған тегін мүмкіндіктер қолжетімді. Екі негізгі және барлық төрт тегін әрекет жұмсалса, кезек автоматты түрде өтеді. Кезекті аяқтау батырмасы оларды өткізіп жібереді. Бір футболшыға бір кезекте ең көбі 1 жеке жүріс. Жеке жүрген футболшы осы кезектің соңына дейін командаға, блокқа және дуэльдегі командалық қозғалысқа қосылмайды (сары белгі). Блок пен команда: 1 қадам. Бір ғана қатар блогы (оң қаптал, орта, сол қаптал) таңдалса және доп сол аймақта болмаса, кәдімгі бағыт батырмасы тіке 2 қадамға дейін, диагональ 1 қадам жылжытады — 1 әрекет. Доп бар қатар блогы барлық бағытта 1 қадам жүреді. Тіке екі қадамдық жүрісте бірінші қадамнан кейін жол жабылса, екінші қадам бос алдыңғы диагональға жасалады; алғашқы қадам диагональ болса, сол жерде тоқтайды. Бір немесе екі дайын блокты таңдау: 1 әрекет. Таңдалған блокты қайта бассаң, алынады. Доппен жеке жүрісте ең жақын қарсылас 2-қадамнан бастап әр қадамда бір ұяшық жақындайды. Қақпашы блокқа да, командалық жүріске де кірмейді — тек жеке басқарылады. Тактикалық шептер футболшылармен бірге жылжиды. Допқа жақындау: команда немесе таңдалған блок бір қадам (1 әрекет). Жермен доп: 13 ұяшық радиусы. Әуе пасы: 5–16 ұяшық. Әр кезекте бір қаптал қозғалысы, бір пас (жермен немесе әуемен) және бір соққы бөлек-бөлек тегін. Кейінгілері 1 әрекет. Команда, екі блок және тактикалық блок 1 әрекет. Пастан кейін бөлек бонус жоқ. Дуэльдегі пас әрқашан 1 әрекет: өз кезегінде қалған әрекеттен, ал кезектен тыс немесе әрекет қалмаса, келесі өз кезегінен алынады. Өз ойыншылары доптың жолын бөгемейді. Қарсылас пасты ұстаса, кезек бірден соған өтеді. Пастан кейін қосымша тегін жүріс берілмейді. Бір кезектегі бірінші қаптал қозғалысы ғана тегін. Доп тұрған қатарда бір қадамдық шектеу сақталады. Доп иесі қарсыласқа көршілес 8 бағыттың бірінде тірелсе, автоматты дуэль басталады; қосымша әрекет жұмсалмайды. Доппен жеке жүрісте қарсылас бетпе-бет тұрса, оның артындағы үш жолақпен өте алмайсың. Диагональ тұрған қарсыластың артындағы кеңейтілген аймақ осы жеке жүрістің соңына дейін жабық. Нақты қашықтық: тіке 1, диагональ √2. Жермен пас кезінде әр 4, әуе пасында әр 4, соққыда әр 5 қашықтық бірлігінде екі командадан ең жақын ойыншы жақындайды. Жермен 4 немесе одан қысқа пас кезінде де екі жақтан бір ойыншы доп тоқтағанға дейін бір рет жақындайды. Соққы бөлек батырмамен жасалады. Қақпашы соққы алдында бір рет 8 бағыттың бірін немесе өз орнын таңдайды; әрекет жұмсалмайды. Соққыдан кейін қақпашы 5:1 ережесімен нысанаға жақындайды. Қақпаның шеткі ұяшықтарына тек алдындағы алаң ұяшығы арқылы кіреді. Офсайд: қақпашыны қоспағанда, соңғы қарсылас ойыншыдан 3+ ұяшық алда әрі доптан алда тұрған футболшы пас қабылдаса, доп қарсыласқа өтеді. Орналасу доп тебілген сәтте есептеледі. Сары үзік сызық — офсайд шегі, ОФ — офсайдтағы ойыншы. Соққы режимінде қақпашы алдын ала қозғалғаннан кейін доп иесі қақпаға тебе алады немесе көршілес бос ұяшыққа бір қадам жасайды. Бір кезектегі бірінші соққы режимі тегін, кейінгі әр ашылуы 1 әрекет.</p></aside></main>
+<script>
+'use strict';const W=26,H=17,S=32,M=44,dirs=[[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]],D=dirs.filter(([x,y])=>x||y),$=id=>document.getElementById(id),cv=$('field'),ctx=cv.getContext('2d');let ps,ball,turn,left,score,mode,sel,group,lasso,drag,duel,activeZones=[],epoch=0,msg='',logs=[],flight=null,dribble=null,pendingShot=null,lastActor=null,streak=0,kicksThisTurn=0,flankUses=0,shortUses=0,passDebt={B:0,R:0},individuallyMoved=new Set(),longMove=false,bonusSide=null,shotUses={B:0,R:0},shotPrep=null;const STEP_MS=120, ACTIONS_PER_TURN=2, GROUND_RANGE=13, AIR_MIN=5, AIR_RANGE=16;// Testing history: six completed states = at most five reversible actions.
+const HISTORY_LIMIT=6;let historyStates=[],historyIndex=-1,historyPaused=false;
+const historyClone=v=>JSON.parse(JSON.stringify(v));
+function historySnapshot(){return historyClone({ps,ball,turn,left,score,logs,msg,lastActor,streak,kicksThisTurn,flankUses,shortUses,passDebt,bonusSide,shotUses,shotPrep,individuallyMoved:[...individuallyMoved],duel,pendingShot,mode:pendingShot?'keeper':shotPrep?(duel?'duelShot':'shot'):duel?'duel':'team'});}
+function historyKey(s){return JSON.stringify([s.ps,s.ball,s.turn,s.left,s.score,s.lastActor,s.streak,s.kicksThisTurn,s.flankUses,s.shortUses,s.passDebt,s.bonusSide,s.shotUses,s.shotPrep,s.individuallyMoved,s.duel?.a,s.duel?.b,s.duel?.supportUsed]);}
+function historyCapture(){if(historyPaused||flight||dribble||shotPrep||pendingShot||!ps)return;const state=historySnapshot(),last=historyStates[historyIndex];if(last&&historyKey(last)===historyKey(state)){// Refresh pending human decisions without counting a UI selection as a move.
+ if(JSON.stringify([last.duel,last.pendingShot])!==JSON.stringify([state.duel,state.pendingShot]))historyStates[historyIndex]=state;return;}
+ historyStates.splice(historyIndex+1);historyStates.push(state);if(historyStates.length>HISTORY_LIMIT)historyStates.shift();historyIndex=historyStates.length-1;}
+function historyGo(delta){if(flight||dribble||shotPrep||pendingShot)return;const i=historyIndex+delta;if(i<0||i>=historyStates.length)return;clearTimeout(aiTimer);epoch++;historyPaused=true;historyIndex=i;const s=historyClone(historyStates[i]);({ps,ball,turn,left,score,logs,msg,lastActor,streak,kicksThisTurn,flankUses,shortUses,passDebt,bonusSide,shotUses,shotPrep,duel,pendingShot,mode}=s);individuallyMoved=new Set(s.individuallyMoved);flight=null;dribble=null;sel=null;group=[];activeZones=[];lasso=[];drag=false;gesture=null;longMove=false;render();}
+function historyResume(){if(!historyPaused)return;historyStates.splice(historyIndex+1);historyPaused=false;render();if(controlSide()==='R')schedule();}
+function historyUI(){const busy=!!flight||!!dribble||!!shotPrep||!!pendingShot;$('undo').disabled=busy||historyIndex<=0;$('redo').disabled=busy||historyIndex>=historyStates.length-1;$('historyresume').hidden=!historyPaused;$('historybar').classList.toggle('review',historyPaused);const back=historyStates.length-1-historyIndex;$('historyinfo').textContent=historyPaused?(back?'−'+back+' әрекет':'Соңғы күй'):'Тарих: '+Math.max(0,historyStates.length-1)+'/5';if(historyPaused){for(const id of ['team','block','press','blockPress','kick','air','shot','duel','skip'])$(id).disabled=true;for(const id of ['zones','dirs'])for(const b of $(id).querySelectorAll('button'))b.disabled=true;$('status').textContent='Тарих · '+(back?'Артқа '+back+' әрекет. ':'Соңғы күй. ')+msg;}}
+function allowed(p){return !!p&&(p.id!==lastActor||streak<2)}function record(p){if(!p){lastActor=null;streak=0}else if(p.id===lastActor)streak++;else{lastActor=p.id;streak=1}}const key=(x,y)=>x+','+y,inside=(x,y)=>x>=0&&x<W&&y>=0&&y<H,goal=(x,y)=>(x===-1||x===W)&&y>=6&&y<=10,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),adj=(a,b)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))===1,at=(x,y)=>ps.find(p=>p.x===x&&p.y===y),by=id=>ps.find(p=>p.id===id),pos=()=>ball.owner?by(ball.owner):ball,other=t=>t==='B'?'R':'B';function frontDefender(runner,list=ps){return list.filter(q=>q.t!==runner.t&&adj(q,runner)).sort((a,b)=>dist(a,runner)-dist(b,runner)||a.n-b.n)[0]||null}function blockedBehind(runner,def,x,y){if(!def||!adj(runner,def))return false;const dx=Math.sign(def.x-runner.x),dy=Math.sign(def.y-runner.y),rx=x-def.x,ry=y-def.y,ax=rx*dx,ay=ry*dy;if(dx&&!dy)return ax>=0&&Math.abs(ry)<=1;if(!dx&&dy)return ay>=0&&Math.abs(rx)<=1;return ax+ay>0&&Math.abs(ax-ay)<=2}function diagonalShadows(runner,list=ps){return list.filter(q=>q.t!==runner.t&&Math.abs(q.x-runner.x)===1&&Math.abs(q.y-runner.y)===1).map(q=>({...q}))}function contactPair(){const a=by(ball.owner);if(!a||!freeNeighbors(a).length)return null;const b=ps.filter(q=>q.t!==a.t&&adj(a,q)&&freeNeighbors(q).length).sort((u,v)=>dist(a,u)-dist(a,v)||u.n-v.n)[0];return b?[a,b]:null}
+function autoDuel(){if(duel||flight||dribble)return false;const pair=contactPair();if(!pair)return false;beginDuel(...pair,true);return !!duel}
+function startBudget(t){let cost=Math.min(ACTIONS_PER_TURN,passDebt[t]);passDebt[t]-=cost;return ACTIONS_PER_TURN-cost}function setup(t='B'){bonusSide=null;flight=null;dribble=null;pendingShot=null;record(null);resetPersonalMoves();ps=[];const add=(t,arr)=>arr.forEach(([x,y],i)=>ps.push({id:t+(i+1),n:i+1,t,x,y}));add('R',[[1,8],[4,2],[4,6],[4,10],[4,14],[8,4],[8,8],[8,12],[11,3],[11,8],[11,13]]);add('B',[[24,8],[21,2],[21,6],[21,10],[21,14],[18,5],[18,11],[15,3],[15,8],[15,13],[13,8]]);ball={owner:t==='B'?'B11':'R10',x:0,y:0};turn=t;left=startBudget(t);kicksThisTurn=0;flankUses=0;shortUses=0;shotUses={B:0,R:0};shotPrep=null;mode='team';activeZones=[];sel=null;group=[];lasso=[];drag=false;duel=null;longMove=false}function reset(){clearTimeout(aiTimer);historyStates=[];historyIndex=-1;historyPaused=false;epoch++;score={R:0,B:0};passDebt={B:0,R:0};logs=[];setup();say('Сенің кезегің. Ойыншыны немесе дайын блокты таңда.')}function say(s){msg=s;render()}function log(s){logs.unshift(s);logs=logs.slice(0,10)}function own(p){return p&&p.t===turn}function pickup(){if(!ball.owner){let p=at(ball.x,ball.y);if(p)ball.owner=p.id}}function controlSide(){return bonusSide||turn}
+function finishBonus(s){bonusSide=null;mode='team';activeZones=[];sel=null;group=[];lasso=[];longMove=false;log(s);pickup();if(autoDuel())return;settleAction(s)}
+function allFreeUsed(){return shortUses>0&&flankUses>0&&kicksThisTurn>0&&shotUses[turn]>0;}
+function turnExhausted(){return left<=0&&allFreeUsed();}
+function freeRemaining(){if(allFreeUsed())return false;const h=by(ball.owner);return shortUses===0&&ps.some(p=>p.t===turn&&individualCost(false,p)===0&&paths(p).size>0)||flankUses===0&&ps.some(p=>p.t===turn&&groupEligible(p)&&freeNeighbors(p).length)||h?.t===turn&&allowed(h)&&(kicksThisTurn===0||canOpenShot(h)&&shotUses[turn]===0);}
+function settleAction(s,forceEnd=false,checkContact=false){if(bonusSide){say(s+' · '+(bonusSide==='B'?'Көк':'Қызыл')+' командаға пас бонусы: бір қаптал немесе бір ойыншы тегін.');if(bonusSide==='R')schedule();return;}const exhausted=turnExhausted();if(forceEnd||exhausted||left<=0&&!freeRemaining()){if(!forceEnd&&exhausted){s+=' · Барлық әрекет жұмсалды, кезек автоматты өтті.';log('2 негізгі және барлық тегін әрекет жұмсалды. Кезек автоматты өтті.');}record(null);resetPersonalMoves();shotUses[turn]=0;turn=other(turn);left=startBudget(turn);while(left===0){log((turn==='B'?'Көк':'Қызыл')+' · әрекет қарызы үшін кезек өткізілді.');shotUses[turn]=0;turn=other(turn);left=startBudget(turn)}kicksThisTurn=0;flankUses=0;shortUses=0;shotPrep=null;msg=turn==='R'?s+' · Қызыл команда ойнап жатыр…':(exhausted?'Қызылдың барлық әрекеті жұмсалды. Сенің кезегің.':'Сенің кезегің.');clearTimeout(aiTimer);if(exhausted&&checkContact&&autoDuel())return;render();if(turn==='R')schedule()}else{say(s+(left===0?' · 0 әрекет: қалған тегін жүрістерді пайдалануға болады.':''));if(turn==='R')schedule()}}
+function spend(s,actor=null,kind='individual',cost=1,checkContact=true){if(cost){if(kind==='group')record(null);else record(actor)}log(s);left-=cost;mode='team';activeZones=[];sel=null;group=[];lasso=[];duel=null;longMove=false;pickup();if(turnExhausted()){settleAction(s,false,checkContact);return;}if(checkContact&&autoDuel())return;settleAction(s)}function finish(){if(bonusSide&&!duel){finishBonus('Пас бонусы өткізілді.');return;}if(duel||flight||dribble||pendingShot||shotPrep)return;log('Кезек аяқталды.');left=0;mode='team';activeZones=[];sel=null;group=[];lasso=[];settleAction('Кезек аяқталды.',true)}function resetPersonalMoves(){individuallyMoved.clear();for(const p of ps||[])delete p.personalMoves;}
+const personalMoves=p=>p?.personalMoves||0;
+const groupLocked=p=>!!p&&(individuallyMoved.has(p.id)||personalMoves(p)>0);
+const groupEligible=p=>!!p&&p.n!==1&&!groupLocked(p);
+function paths(p,extended=false){
+ const out=new Map(); if(!allowed(p)||personalMoves(p)>=1) return out;
+ const maxSteps=extended?3:2, maxDiag=extended?2:1;
+ const startKey=key(p.x,p.y);
+ const initialDiagonals=ball.owner===p.id?diagonalShadows(p):[];
+ const seen=new Map([[startKey,{steps:0,diag:0}]]);
+ const q=[{x:p.x,y:p.y,path:[],steps:0,diag:0}];
+ while(q.length){
+   const cur=q.shift();
+   const curRunner={x:cur.x,y:cur.y,t:p.t};
+   const curDef=(ball.owner===p.id)?frontDefender(curRunner,ps.filter(q=>q.id!==p.id)):null;
+   for(const [dx,dy] of D){
+     const X=cur.x+dx,Y=cur.y+dy; if(!inside(X,Y)||at(X,Y)) continue;
+     if(ball.owner===p.id && (blockedBehind(curRunner,curDef,X,Y)||initialDiagonals.some(d=>blockedBehind(p,d,X,Y)))) continue;
+     const isDiag=dx&&dy?1:0, steps=cur.steps+1, diag=cur.diag+isDiag;
+     if(steps>maxSteps||diag>maxDiag) continue;
+     const k=key(X,Y), path=cur.path.concat([[X,Y]]), prev=seen.get(k);
+     if(!prev || steps<prev.steps || (steps===prev.steps && diag<prev.diag)){
+       seen.set(k,{steps,diag}); out.set(k,path); q.push({x:X,y:Y,path,steps,diag});
+     }
+   }
+ }
+ return out
+}
+// A single defender is chosen at the start. On every tick both can move at most one cell.
+function dribblePlan(p,path){
+ const board=ps.map(q=>({...q})), runner=board.find(q=>q.id===p.id);
+ const defender=board.filter(q=>q.t!==runner.t).sort((a,b)=>dist(a,runner)-dist(b,runner)||a.n-b.n)[0];
+ const occupied=(x,y)=>board.find(q=>q.x===x&&q.y===y), steps=[];
+ const origin={...runner}, initialDiagonals=diagonalShadows(origin,board);
+ for(const [x,y] of path){
+  const face=frontDefender(runner,board.filter(q=>q.id!==runner.id));
+  if(!inside(x,y)||!adj(runner,{x,y})||occupied(x,y)||blockedBehind(runner,face,x,y)||initialDiagonals.some(d=>blockedBehind(origin,d,x,y)))break;
+  runner.x=x;runner.y=y;
+  const step={x,y,def:null};
+  if(steps.length>=1&&defender&&!board.some(q=>q.t!==runner.t&&adj(q,runner))){
+   const before=dist(defender,runner);
+   const choice=D.map(([dx,dy])=>({x:defender.x+dx,y:defender.y+dy})).filter(q=>inside(q.x,q.y)&&!occupied(q.x,q.y)&&dist(q,runner)<before-1e-9).sort((a,b)=>dist(a,runner)-dist(b,runner))[0];
+   if(choice){Object.assign(defender,choice);step.def={id:defender.id,...choice}}
+  }
+  steps.push(step);
+  if(board.some(q=>q.t!==runner.t&&adj(q,runner)))break;
+ }
+ return {steps,defender:defender?.id,blocked:steps.length<path.length};
+}
+function applyDribbleStep(p,step){p.x=step.x;p.y=step.y;if(step.def){const d=by(step.def.id);d.x=step.def.x;d.y=step.def.y}pickup()}
+const individualCost=(extended,p)=>extended||personalMoves(p)>0||shortUses>0?1:0;
+function individual(p,path,extended=false){
+ if(flight||dribble||!allowed(p)||!path?.length||personalMoves(p)>=1||path.length>(extended?3:2)||!paths(p,extended).has(key(...path[path.length-1]))||(!bonusSide&&individualCost(extended,p)>left)||(bonusSide&&(p.t!==bonusSide||extended||path.length>2))) return;
+ const free=bonusSide===p.t;
+ const finishMove=(count,blocked=false)=>{
+  individuallyMoved.add(p.id);
+  if(free){p.personalMoves=personalMoves(p)+1;finishBonus((p.t==='B'?'Көк':'Қызыл')+' №'+p.n+' — тегін '+count+' қадам');return;}
+  const cost=individualCost(extended,p);
+  p.personalMoves=personalMoves(p)+1;
+  shortUses++;
+  if(!cost)record(p);
+  const text=(p.t==='B'?'Көк':'Қызыл')+' №'+p.n+' — '+(extended?'ұзын ':'қысқа ')+count+' қадам · '+(cost?'1 әрекет':'тегін')+(blocked?' · қорғаушы жолды жапты.':'')+' · Команда/блок жүрісіне қосылмайды.';
+  spend(text,p,'individual',cost);if(turn==='R')schedule();
+ };
+ if(ball.owner!==p.id){let count=0;for(const [x,y] of path){p.x=x;p.y=y;pickup();count++;if(contactPair())break}finishMove(count);return;}
+ const plan=dribblePlan(p,path);if(!plan.steps.length)return;
+ const token={id:p.id,defender:plan.defender,step:0},e=epoch;dribble=token;clearTimeout(aiTimer);
+ msg='Доппен жүріс: бірінші қадам — доп иесіне басымдық.';render();
+ const tick=()=>{
+  if(e!==epoch||dribble!==token)return;
+  const step=plan.steps[token.step];applyDribbleStep(p,step);token.step++;
+  msg=token.step===1?'1-қадам · доп иесі жалғыз жүрді.':token.step+'-қадам · қорғаушы '+(step.def?'бір ұяшық жақындады.':'орнында қалды.');render();
+  if(token.step<plan.steps.length){setTimeout(tick,180);return;}
+  setTimeout(()=>{if(e!==epoch||dribble!==token)return;dribble=null;finishMove(token.step,plan.blocked)},180);
+ };
+ setTimeout(tick,180);
+}
+function pressMove(list,includeKeeper=false){
+ const b=pos(),target={x:b.x,y:b.y},holder=ball.owner;
+ const players=list.filter(p=>groupEligible(p)&&p.id!==holder).sort((a,b)=>dist(a,target)-dist(b,target)||a.n-b.n);
+ let moved=0;
+ for(const p of players){const before=dist(p,target);const choices=D.map(([dx,dy])=>({x:p.x+dx,y:p.y+dy})).filter(q=>inside(q.x,q.y)&&!at(q.x,q.y)&&dist(q,target)<before-1e-9).sort((a,b)=>dist(a,target)-dist(b,target));if(choices.length){Object.assign(p,choices[0]);moved++}}
+ pickup();return moved;
+}
+function pressBall(){if(turn!=='B'||duel||flight||dribble||left<1)return;const n=pressMove(ps.filter(p=>p.t==='B'));if(n)spend('Допқа жақындау · '+n+' ойыншы',null,'group');else say('Допқа жақындайтын бос жол жоқ. Әрекет жұмсалған жоқ.')}
+function pressBlock(){if(turn!=='B'||duel||flight||dribble||left<(singleFlank()?flankCost():1)||mode!=='block'||!group.length)return;const n=pressMove(ps.filter(p=>p.t==='B'&&group.includes(p.id)),false);if(n){const cost=singleFlank()?chargeFlank():1;spend('Блок допқа жақындады · '+n+' ойыншы · '+(cost?'1 әрекет':'тегін'),null,'group',cost);}else say('Блокта допқа жақындайтын бос жол жоқ. Әрекет жұмсалған жоқ.');}
+const ZONES=[{id:'right',name:'Оң қаптал',axis:'y',min:0,max:4},{id:'middle',name:'Ортаңғы блок',axis:'y',min:5,max:11},{id:'left',name:'Сол қаптал',axis:'y',min:12,max:16},{id:'def',name:'Қорғаныс',axis:'x',min:0,max:5},{id:'hold',name:'Тірек',axis:'x',min:6,max:12},{id:'build',name:'Шабуыл алды',axis:'x',min:13,max:19},{id:'attack',name:'Шабуыл',axis:'x',min:20,max:25}];
+// Tactical lines retain their members wherever they move; flank zones remain spatial.
+const LINE_IDS={B:{def:[2,3,4,5],hold:[6,7],build:[8,9,10],attack:[11]},R:{def:[2,3,4,5],hold:[6,7,8],build:[9,11],attack:[10]}};
+function zonePlayers(id,t){const z=ZONES.find(z=>z.id===id);if(!z)return [];if(z.axis==='x')return ps.filter(p=>p.t===t&&p.n!==1&&LINE_IDS[t][id].includes(p.n));const min=t==='R'?H-1-z.max:z.min,max=t==='R'?H-1-z.min:z.max;return ps.filter(p=>p.t===t&&p.n!==1&&p.y>=min&&p.y<=max)}
+function zoneBounds(id,t){const z=ZONES.find(z=>z.id===id);if(!z)return null;if(z.axis==='x'){const members=zonePlayers(id,t);return {...z,min:Math.min(...members.map(p=>p.x)),max:Math.max(...members.map(p=>p.x))}}return {...z,min:t==='R'?H-1-z.max:z.min,max:t==='R'?H-1-z.min:z.max}}
+function zoneUnion(ids,t){return [...new Map(ids.flatMap(id=>zonePlayers(id,t)).map(p=>[p.id,p])).values()]}
+function flankBoost(id,t){const z=zoneBounds(id,t),b=pos();return !!z&&z.axis==='y'&&!!b&&(b.y<z.min||b.y>z.max)}
+const singleFlank=()=>mode==='block'&&activeZones.length===1&&['right','middle','left'].includes(activeZones[0]);
+const flankCost=()=>flankUses===0?0:1;
+function chargeFlank(){const cost=flankCost();flankUses++;return cost;}
+const boostedFlank=()=>singleFlank()&&flankBoost(activeZones[0],'B');
+function selectZone(id){if(controlSide()!=='B'||duel||flight||dribble||!zoneBounds(id,'B'))return;if(!bonusSide&&left===0){if(flankUses||!['right','middle','left'].includes(id))return;activeZones=activeZones.length===1&&activeZones[0]===id?[]:[id];mode=activeZones.length?'block':'team';sel=null;lasso=[];group=zoneUnion(activeZones,'B').filter(groupEligible).map(p=>p.id);say(activeZones.length?'Тегін қаптал · '+zoneBounds(id,'B').name+' · бағытты таңда.':'Қаптал таңдалмады.');return;}if(bonusSide){if(!['right','middle','left'].includes(id))return;activeZones=activeZones.length===1&&activeZones[0]===id?[]:[id];mode=activeZones.length?'block':'team';sel=null;lasso=[];group=zoneUnion(activeZones,'B').filter(groupEligible).map(p=>p.id);say(activeZones.length?'Пас бонусы: '+zoneBounds(id,'B').name+' · '+(boostedFlank()?'тіке 2, диагональ 1':'1 қадам')+' · тегін.':'Пас бонусы: бір қаптал немесе бір ойыншыны таңда.');return;}if(mode!=='block')activeZones=[];if(activeZones.includes(id)){activeZones=activeZones.filter(z=>z!==id)}else if(activeZones.length>=2){say('Ең көбі 2 блок. Үшіншісін таңдау үшін біреуін алып таста.');return}else activeZones.push(id);mode=activeZones.length?'block':'team';sel=null;lasso=[];group=zoneUnion(activeZones,'B').filter(groupEligible).map(p=>p.id);if(!activeZones.length){say('Блоктар алынды. Командалық қозғалыс.');return}say(activeZones.map(z=>zoneBounds(z,'B').name).join(' + ')+' · '+group.length+' футболшы. '+(group.length?(singleFlank()?(boostedFlank()?'Доп бұл аймақта жоқ: тіке 2, диагональ 1 қадам. ':'Доп осы аймақта: барлық бағытта 1 қадам. ')+(flankCost()?'1 әрекет.':'Тегін.'):'Бағытты немесе «Блок: допқа» таңда. 1 әрекет.'):'Бұл аймақтарда футболшы жоқ.'));}
+
+// One blocked straight step may be replaced by a forward diagonal.
+function groupStep(p,dx,dy){
+ if(!groupEligible(p))return null;
+ const x=p.x+dx,y=p.y+dy;
+ if(inside(x,y)&&!at(x,y)){p.x=x;p.y=y;return 'direct';}
+ const ballPos=pos();
+ const alts=dx&&dy?[[dx,0],[0,dy]]:dx?[[dx,1],[dx,-1]]:[[1,dy],[-1,dy]];
+ alts.sort((a,b)=>dist({x:p.x+a[0],y:p.y+a[1]},ballPos)-dist({x:p.x+b[0],y:p.y+b[1]},ballPos));
+ for(const [ax,ay] of alts){const X=p.x+ax,Y=p.y+ay;if(inside(X,Y)&&!at(X,Y)){p.x=X;p.y=Y;return 'alternate';}}
+ return null;
+}
+function groupMove(list,dx,dy,kind='block',steps=1){
+ if(kind==='press'||kind==='blockPress')return pressMove(list,kind==='blockPress');
+ if(steps===2&&(kind!=='block'||Math.abs(dx)+Math.abs(dy)!==1))return 0;
+ const sorted=list.filter(p=>groupEligible(p)).sort((a,b)=>(b.x*dx+b.y*dy)-(a.x*dx+a.y*dy));
+ let moved=0;
+ for(const p of sorted){
+  const first=groupStep(p,dx,dy);if(!first)continue;
+  moved++;
+  if(steps===2){
+   pickup();
+   // A first-step diagonal uses the original single-diagonal allowance.
+   // A successful first straight step permits one more straight OR diagonal step.
+   if(first==='direct'&&groupStep(p,dx,dy))pickup();
+  }
+ }
+ return moved;
+}
+// One independent free support move per side for each duel round, even outside its turn.
+function canDuelTeam(t){return !!duel&&['B','R'].includes(t)&&!duel.supportUsed?.[t]&&!historyPaused&&!flight&&!dribble&&!pendingShot&&!shotPrep&&mode==='duel';}
+function duelTeamTry(t,dx,dy,commit=false){
+ if(!canDuelTeam(t))return 0;
+ const a=by(duel.a),b=by(duel.b),human=a.t==='B'?a:b,robot=a.t==='R'?a:b;
+ const list=ps.filter(p=>p.t===t&&p.id!==a.id&&p.id!==b.id&&groupEligible(p));
+ const old=list.map(p=>[p,p.x,p.y]);
+ const n=groupMove(list,dx,dy,'team',1),options=freeNeighbors(human),choices=freeNeighbors(robot);
+ if(!n||!options.length||!choices.length||!commit){for(const [p,x,y] of old){p.x=x;p.y=y;}return !options.length||!choices.length?0:n;}
+ // Keep the concealed choice if still legal, otherwise select a legal replacement.
+ duel.options=options;if(!legalDuelCell(robot,duel.ai))duel.ai=aiDuelChoice(robot,human,choices,robot===a);
+ duel.supportUsed??={B:false,R:false};duel.supportUsed[t]=true;log((t==='B'?'Көк':'Қызыл')+' · дуэльде команда жылжыды: '+n+' ойыншы · тегін.');
+ say('Дуэль жалғасады · '+n+' ойыншы тегін жылжыды · '+left+' негізгі әрекет қалды.');return n;
+}
+function aiDuelSupport(){
+ if(!canDuelTeam('R'))return;
+ const a=by(duel.a),b=by(duel.b),target=a;
+ const list=ps.filter(p=>p.t==='R'&&p.id!==a.id&&p.id!==b.id&&groupEligible(p));
+ // Seek useful support or defensive cover, not a compulsory expenditure.
+ const value=()=>list.reduce((v,p)=>v-Math.abs(dist(p,target)-(a.t==='R'?4:2))*.3,0);
+ const base=value();let best=null,bestV=base+1;
+ for(const [dx,dy] of D){const old=list.map(p=>[p,p.x,p.y]);const n=groupMove(list,dx,dy,'team',1);const v=n&&freeNeighbors(a).length&&freeNeighbors(b).length?value():-Infinity;for(const [p,x,y] of old){p.x=x;p.y=y;}if(v>bestV){bestV=v;best=[dx,dy];}}
+ if(best)duelTeamTry('R',...best,true);
+}
+function direction(dx,dy){if(duel){if(canDuelTeam('B')&&!duelTeamTry('B',dx,dy,true))say('Бұл бағыт жабық немесе дуэльге бос ұяшық қалмайды. Әрекет жұмсалған жоқ.');return;}const steps=boostedFlank()&&Math.abs(dx)+Math.abs(dy)===1?2:1;if(controlSide()!=='B'||duel||flight||dribble||(!bonusSide&&left<(singleFlank()?flankCost():1)))return;if(bonusSide&&!singleFlank())return;if(mode==='lasso'){say('Алдымен блокты қорша.');return}if(mode==='kick'||mode==='air')return;const isBlock=mode==='block';const list=isBlock?ps.filter(p=>p.t==='B'&&group.includes(p.id)):ps.filter(p=>p.t==='B'&&p.n!==1);if(!list.length){say('Ойыншылары бар блокты таңда.');return}const frozen=list.filter(groupLocked).length;if(frozen===list.length){say('Бұл топтағы футболшылар осы кезекте жеке жүрді. Басқа ойыншыларды таңда.');return}const n=groupMove(list,dx,dy,isBlock?'block':'team',steps);if(n>0){if(bonusSide){finishBonus('Пас бонусы · '+n+' ойыншы тегін жылжыды.');return;}const cost=singleFlank()?chargeFlank():1;spend((isBlock?'Блок':'Команда')+(steps===2?' · 2 қадамға дейін':'')+' — '+n+' ойыншы жылжыды'+(frozen?' · '+frozen+' ойыншы орнында қалды':'')+' · '+(cost?'1 әрекет':'тегін'),null,'group',cost)}else say('Бұл бағыт жабық. Басқа бағытты таңда; әрекет жұмсалған жоқ.')}
+
+function trace(a,x,y){let cells=[],X=a.x,Y=a.y,dx=x-X,dy=y-Y,sx=Math.sign(dx),sy=Math.sign(dy),ax=Math.abs(dx),ay=Math.abs(dy),ix=0,iy=0;while(ix<ax||iy<ay){let z=(1+2*ix)*ay-(1+2*iy)*ax;if(z===0){X+=sx;Y+=sy;ix++;iy++}else if(z<0){X+=sx;ix++}else{Y+=sy;iy++}cells.push([X,Y])}return cells}// The preview and animated kick use exactly the same interception rules.
+// Offside: freeze all eligible receivers at the instant of the kick.
+// B attacks left, R attacks right. The keeper does not define the line.
+function shotRoute(p,x,y){
+ const route=trace(p,x,y);if(!goal(x,y))return route;const earlyOutside=route.slice(0,-1).some(([a,b])=>!inside(a,b));if(!(y===6||y===10)&&!earlyOutside)return route;
+ // The outside edge of the goal is solid: the final step into Q1/Q5
+ // must start on the corresponding in-field mouth cell.
+ const mouthX=x===-1?0:W-1, prev=route[route.length-2]||[p.x,p.y];
+ if(earlyOutside||prev[0]!==mouthX||prev[1]!==y){
+   // A near-vertical line can reach an outside non-goal cell first.
+   // Re-route through the actual mouth instead of the outside of the pitch.
+   return [...trace(p,mouthX,y),[x,y]];
+ }
+ return route;
+}
+function shotTarget(p,x,y){return !!p&&goal(x,y)&&x===(p.t==='B'?-1:W)&&dist(p,{x,y})<=GROUND_RANGE;}
+function keeperOptions(k){return k?[{x:k.x,y:k.y},...freeNeighbors(k)]:[];}
+function chooseKeeper(p,k){
+ if(!k)return null;
+ const targets=Array.from({length:5},(_,i)=>({x:p.t==='B'?-1:W,y:i+6})).filter(c=>shotTarget(p,c.x,c.y));
+ const options=keeperOptions(k).map(c=>({c,v:targets.reduce((n,t)=>n+(shotRoute(p,t.x,t.y).some(([x,y])=>x===c.x&&y===c.y)||(c.x===(t.x===-1?0:W-1)&&c.y===t.y)?1:0),0)}));
+ options.sort((a,b)=>b.v-a.v||Math.abs(a.c.y-8)-Math.abs(b.c.y-8)||Math.abs(a.c.x-(k.t==='R'?0:W-1))-Math.abs(b.c.x-(k.t==='R'?0:W-1)));
+ return options[0]?.c||null;
+}
+function canOpenShot(p,fromDuel=false){
+ if(!p||ball.owner!==p.id||flight||dribble||pendingShot||shotPrep||(!fromDuel&&(bonusSide||duel||turn!==p.t||!allowed(p)))||(fromDuel&&(!duel||duel.a!==p.id)))return false;
+ if(![6,7,8,9,10].some(y=>shotTarget(p,p.t==='B'?-1:W,y)))return false;
+ return !shotUses[p.t]||turn!==p.t||left>0;
+}
+function shotCost(t){return shotUses[t]>0?1:0;}
+function registerShot(p){const cost=shotCost(p.t);if(cost&&turn===p.t&&left<1)return null;shotUses[p.t]++;if(cost){if(turn===p.t)left--;else passDebt[p.t]++;}return cost;}
+function openShot(p,fromDuel=false){
+ if(!canOpenShot(p,fromDuel))return false;
+ const cost=registerShot(p),k=ps.find(q=>q.t!==p.t&&q.n===1),c=k&&(!fromDuel||duel.b!==k.id)?chooseKeeper(p,k):null;
+ if(c){k.x=c.x;k.y=c.y;}
+ if(fromDuel&&!legalDuelCell(by(duel.b),duel.ai)){const d=by(duel.b),opts=freeNeighbors(d);if(opts.length)duel.ai=aiDuelChoice(d,p,opts,false);}
+ if(fromDuel)duel.options=freeNeighbors(p);
+ shotPrep={id:p.id,fromDuel,cost};mode=fromDuel?'duelShot':'shot';sel=p.id;group=[];activeZones=[];lasso=[];
+ say('Соққы режимі · '+(cost?(turn===p.t?'1 әрекет жұмсалды. ':'Келесі өз кезегінен −1 әрекет. '):'Тегін. ')+'Қақпаға теп немесе көгілдір көршілес бос ұяшыққа бір қадам жүр.');return true;
+}
+function shotFeint(p,x,y){
+ if(!p||!shotPrep||shotPrep.id!==p.id||!legalDuelCell(p,{x,y}))return false;
+ const prep=shotPrep;shotPrep=null;
+ if(prep.fromDuel){mode='duel';resolveDuel({x,y});return true;}
+ p.x=x;p.y=y;individuallyMoved.add(p.id);if(prep.cost)record(p);
+ spend((p.t==='B'?'Көк':'Қызыл')+' №'+p.n+' — алдамшы соққы, бір қадам'+(prep.cost?' · 1 әрекет':' · тегін'),p,'individual',0);return true;
+}
+function chooseShot(p,x,y,fromDuel=false,alreadyPaid=false){
+ if(!p||pendingShot||flight||dribble||ball.owner!==p.id||!shotTarget(p,x,y))return false;
+ if(shotPrep?.id===p.id){shotPrep=null;return kick(p,x,y,fromDuel,false,null,true);}
+ if(!alreadyPaid){if(!canOpenShot(p,fromDuel))return false;registerShot(p);}
+ const k=ps.find(q=>q.t!==p.t&&q.n===1);
+ if(p.t==='R'&&k){pendingShot={id:p.id,x,y,keeper:k.id,fromDuel};clearTimeout(aiTimer);mode='keeper';sel=null;group=[];activeZones=[];say('Қарсылас соққы жасайды! Қақпашыға көршілес бос ұяшықты немесе өз тұрған ұяшығын таңда.');return true;}
+ return executeShot(p,x,y,k,chooseKeeper(p,k),fromDuel);
+}
+function executeShot(p,x,y,k,c,fromDuel=false){
+ if(!p||!shotTarget(p,x,y))return false;
+ if(k&&(!c||!keeperOptions(k).some(v=>v.x===c.x&&v.y===c.y)))return false;
+ if(k){k.x=c.x;k.y=c.y;}
+ pendingShot=null;mode=fromDuel?'duelShot':'shot';return kick(p,x,y,fromDuel,false,null,true);
+}
+function selectKeeper(x,y){if(!pendingShot)return false;const a=pendingShot;if(a.fake){const k=by(a.keeper),p=by(a.id);if(!keeperOptions(k).some(c=>c.x===x&&c.y===y))return false;k.x=x;k.y=y;pendingShot=null;shotPrep={id:p.id,fromDuel:false,cost:a.cost};if(!shotFeint(p,a.x,a.y)){const alt=freeNeighbors(p)[0];if(alt)shotFeint(p,alt.x,alt.y);else{shotPrep=null;spend('Қызылдың алдамшы соққысына жол жабық.',p,'individual',0);}}return true;}return executeShot(by(a.id),a.x,a.y,by(a.keeper),{x,y},!!a.fromDuel);}
+function aiFeint(p,x,y){if(!canOpenShot(p)||!legalDuelCell(p,{x,y}))return false;const cost=registerShot(p),k=ps.find(q=>q.t!==p.t&&q.n===1);if(k){pendingShot={id:p.id,x,y,keeper:k.id,fake:true,cost};mode='keeper';clearTimeout(aiTimer);say('Қарсылас соққы режимін ашты. Қақпашының орнын таңда.');return true;}shotPrep={id:p.id,fromDuel:false,cost};return shotFeint(p,x,y);}
+function offsideLine(t,players=ps){
+ const direction=t==='B'?-1:1;
+ const defenders=players.filter(q=>q.t!==t&&q.n!==1);
+ return defenders.length?Math.max(...defenders.map(q=>q.x*direction)):null;
+}
+function offsidePlayers(p,players=ps){
+ const direction=p.t==='B'?-1:1,line=offsideLine(p.t,players);
+ return new Set(line===null?[]:players.filter(q=>q.t===p.t&&q.id!==p.id&&q.x*direction>=line+3&&q.x*direction>p.x*direction).map(q=>q.id));
+}
+function planShot(p,x,y,air=false){
+  const offsideAtKick=offsidePlayers(p);
+  const board=ps.map(q=>({...q})), target={x,y};
+  const occupied=(X,Y)=>board.find(q=>q.x===X&&q.y===Y);
+  const opponents=board.filter(q=>q.t!==p.t);
+  const directShot=!air&&goal(x,y)&&(p.t==='B'?x===-1:x===W);
+  // A shot at the opposing goal is handled by its keeper, not an arbitrary
+  // nearer defender. Ordinary passes keep the nearest-player rule.
+  const keeper=directShot?opponents.find(q=>q.n===1):null;
+  const defender=keeper||opponents.sort((a,b)=>dist(a,target)-dist(b,target))[0];
+  const mouth={x:x===-1?0:W-1,y};
+  const runnerTarget=runner=>keeper&&runner.id===keeper.id?mouth:target;
+  const teammate=board.filter(q=>q.t===p.t&&q.id!==p.id).sort((a,b)=>dist(a,target)-dist(b,target))[0];
+  const runners=[defender,teammate].filter(Boolean);
+  const steps=[];let result={x,y,owner:null};const route=directShot?shotRoute(p,x,y):trace(p,x,y);
+  // Project each traversed cell onto the straight kick line: this preserves
+  // interception cells without charging extra distance for the grid staircase.
+  const length=dist(p,target), ux=length?(x-p.x)/length:0, uy=length?(y-p.y)/length:0;
+  const interval=air?4:directShot?5:4;let nextReaction=interval;
+  for(const [X,Y] of route){
+    const airborne=air&&steps.length>=2&&steps.length<route.length-2;
+    const distance=(X-p.x)*ux+(Y-p.y)*uy;
+    const step={x:X,y:Y,airborne,distance};steps.push(step);
+    const q=occupied(X,Y);
+    const immediateCatch=!airborne&&q&&q.id!==p.id&&(q.t!==p.t||(X===x&&Y===y));
+    // Short ground kicks get one reaction, even below the regular reaction
+    // threshold. Resolve it at the landing (or earlier interception) cell.
+    const shortGround=!air&&length<=interval+1e-9;
+    const shortFinish=shortGround&&(immediateCatch||(X===x&&Y===y)||goal(X,Y));
+    if(immediateCatch&&!shortFinish){result={owner:q.id};break}
+    if(shortFinish||distance+1e-9>=nextReaction){
+      step.reactionDistance=shortFinish?Math.round(distance*100)/100:nextReaction;nextReaction+=interval;
+      step.reactions=[];
+      // Both sides react at the same tick. Reserve destinations without overlap.
+      const reserved=new Set();
+      const choices=runners.filter(runner=>!immediateCatch||runner.id!==q.id).map(runner=>{const aim=runnerTarget(runner);return {runner,options:D.map(([dx,dy])=>({x:runner.x+dx,y:runner.y+dy})).filter(c=>inside(c.x,c.y)&&!occupied(c.x,c.y)&&dist(c,aim)<dist(runner,aim)).sort((a,b)=>dist(a,aim)-dist(b,aim))}});
+      // If both target the same square, prioritize the player already closer;
+      // on an exact tie, the defender has priority.
+      choices.sort((a,b)=>dist(a.runner,target)-dist(b.runner,target));
+      for(const {runner,options} of choices){
+        const next=options.find(c=>!reserved.has(key(c.x,c.y)));
+        if(next){reserved.add(key(next.x,next.y));step.reactions.push({id:runner.id,...next})}
+      }
+      for(const reaction of step.reactions)Object.assign(board.find(q=>q.id===reaction.id),{x:reaction.x,y:reaction.y});
+      if(immediateCatch){result={owner:q.id};break}
+      const arrived=occupied(X,Y);
+      if(!airborne&&arrived&&arrived.id!==p.id&&(arrived.t!==p.t||(X===x&&Y===y))){result={owner:arrived.id};break}
+    }
+    // At the goal crossing, resolve any due reaction first. A keeper on the
+    // corresponding goal-line cell can save even a diagonal crossing.
+    if(goal(X,Y)){
+      if(keeper&&keeper.x===mouth.x&&keeper.y===mouth.y)result={owner:keeper.id};
+      else result={goal:X===-1?'B':'R'};
+      break;
+    }
+  }
+  // Only an actual teammate reception triggers offside, never merely standing
+  // beyond the line, an opponent interception, an empty landing, or a goal.
+  if(result.owner&&offsideAtKick.has(result.owner)){
+    const receiver=board.find(q=>q.id===result.owner);
+    const restart=board.filter(q=>q.t!==p.t).sort((a,b)=>dist(a,receiver)-dist(b,receiver)||a.n-b.n)[0];
+    if(restart)result={owner:restart.id,x:restart.x,y:restart.y,offside:receiver.id};
+  }
+  return {steps,result,runners:runners.map(q=>q.id)};
+}
+// Duel pass geometry is relative to the ball carrier and rotates/reflections with the opponent.
+function duelLocal(a,b,c){const dx=Math.sign(b.x-a.x),dy=Math.sign(b.y-a.y),x=c.x-a.x,y=c.y-a.y;return dx&&dy?{f:x*dx,g:y*dy,diagonal:true}:{f:x*dx+y*dy,g:-x*dy+y*dx,diagonal:false};}
+function duelPassZone(a,b,c){const {f,g,diagonal}=duelLocal(a,b,c);if(diagonal){if(f>=1&&g>=1)return 'red';if((f===0&&g===1)||(f===1&&g===0))return 'yellow';}else{if(f>=Math.max(2,Math.abs(g)+1)||(f===1&&g===0))return 'red';if(f===1&&Math.abs(g)===1)return 'yellow';}return 'green';}
+function duelPassCatch(a,b,target,choice){if(duelPassZone(a,b,target)==='red')return {type:'red',x:b.x,y:b.y};if(legalDuelCell(b,choice)&&duelPassZone(a,b,choice)==='yellow'&&(goal(target.x,target.y)?shotRoute(a,target.x,target.y):trace(a,target.x,target.y)).some(([x,y])=>x===choice.x&&y===choice.y))return {type:'yellow',x:choice.x,y:choice.y};return null;}
+function shotResult(p,x,y){return planShot(p,x,y).result}
+function chargeDuelPass(p){
+ if(turn===p.t){kicksThisTurn++;if(left>0){left--;record(p);return ' · 1 әрекет жұмсалды.';}}
+ passDebt[p.t]++;return ' · Келесі өз кезегінен −1 әрекет.';
+}
+function kick(p,x,y,duelPass=false,air=false,defenderChoice=null,shotReady=false){if(goal(x,y)&&!shotReady&&!duelPass)return chooseShot(p,x,y);if(!duelPass&&!shotReady&&(turn!==p?.t||left<(kicksThisTurn?1:0)))return false;if(air&&(!p||duelPass||!inside(x,y)||dist(p,{x,y})<AIR_MIN))return false;if(flight||dribble||!p||(!duelPass&&!allowed(p))||(duelPass&&(!duel||duel.a!==p.id||(!inside(x,y)&&!shotTarget(p,x,y))))||ball.owner!==p.id||dist(p,{x,y})>(air?AIR_RANGE:GROUND_RANGE)||(!inside(x,y)&&!goal(x,y))||(x===p.x&&y===p.y))return false;
+  if(duelPass&&goal(x,y)&&!shotReady&&shotPrep?.id!==p.id&&!canOpenShot(p,true))return false;
+  if(duelPass&&!shotReady&&p.t==='R'&&!defenderChoice){duel.pendingPass={x,y};mode='duel';say('Қызыл өз таңдауын жасады. Команданы тегін жылжыт немесе қорғаушының ұяшығын таңда.');return true;}
+  const duelShot=duelPass&&goal(x,y);
+  const prepared=shotPrep?.id===p.id;
+  if(duelShot&&!shotReady&&!prepared)registerShot(p);
+  const paidDuelPass=duelPass&&!goal(x,y);let duelPayment='';
+  if(paidDuelPass)duelPayment=chargeDuelPass(p);
+  if(duelPass&&!shotReady){const b=by(duel.b),choice=p.t==='B'?duel.ai:defenderChoice,catchInfo=duelPassCatch(p,b,{x,y},choice);if(catchInfo){shotPrep=null;b.x=catchInfo.x;b.y=catchInfo.y;ball={owner:b.id,x:b.x,y:b.y};duelTurnover(b,(goal(x,y)?'Дуэльдегі соққы: ':'Дуэльдегі пас: ')+(catchInfo.type==='red'?'қауіпті бағыт.':'қорғаушы пас жолын дәл таңдады.')+' Доп қарсыласқа өтті.'+duelPayment);return true;}}
+  if(duelShot&&!shotReady)return chooseShot(p,x,y,true,true);
+  if(goal(x,y))bonusSide=null;
+  const actionCost=paidDuelPass||shotReady&&goal(x,y)?0:duelPass?(duel.automatic?0:1):kicksThisTurn===0?0:1;const duelActor=duelPass?by(by(duel.a).t===turn?duel.a:duel.b):p;if(duelPass){mode=goal(x,y)?'duelShot':'duelPass';}
+  const plan=planShot(p,x,y,air),r=plan.result,points=[[p.x,p.y],...plan.steps.map(c=>[c.x,c.y])],times=[0,...plan.steps.map(c=>c.distance*STEP_MS)],duration=times.at(-1),e=epoch;
+  flight={x:p.x,y:p.y,visited:[points[0]],runners:plan.runners,air,height:0};msg=air?'Әуе пасы…':'Доп жолда…';render();const start=performance.now();let applied=0;
+  function frame(now){if(e!==epoch||!flight)return;
+    const elapsed=Math.max(0,Math.min(duration,now-start));
+    let i=applied;while(i+1<times.length&&times[i+1]<=elapsed)i++;
+    const j=Math.min(i+1,points.length-1),f=j===i?0:(elapsed-times[i])/(times[j]-times[i]),a=points[i],b=points[j];
+    while(applied<i){const step=plan.steps[applied++];if(step.reactions?.length){const names=[];for(const reaction of step.reactions){const q=by(reaction.id);q.x=reaction.x;q.y=reaction.y;names.push((q.t==='B'?'Көк':'Қызыл')+' №'+q.n)}msg='Доп '+step.reactionDistance+' қашықтық бірлігін өтті · '+names.join(', ')+' нысанаға жақындады.';$('status').textContent=msg;}}
+    flight.x=a[0]+(b[0]-a[0])*f;flight.y=a[1]+(b[1]-a[1])*f;flight.visited=points.slice(0,i+1);flight.height=air&&plan.steps[i]?.airborne?18:0;draw();if(elapsed<duration){requestAnimationFrame(frame);return}flight=null;
+    if(r.goal){score[r.goal]++;log((r.goal==='B'?'Көк':'Қызыл')+' гол соқты!');epoch++;setup(other(r.goal));if(left===0){log('Дуэль пастары үшін кезек өткізілді.');turn=other(turn);left=startBudget(turn);while(left===0){turn=other(turn);left=startBudget(turn)}}msg='ГОЛ! '+(turn==='B'?'Сенің':'Қызылдың')+' кезегі.';render();if(turn==='R')schedule();return}
+    ball={owner:r.owner||null,x:r.x??x,y:r.y??y};
+    const catcher=by(r.owner);
+    if(catcher&&catcher.t!==p.t){
+      // Interception ends the kicking side's turn, including a free kick.
+      const text=(r.offside?'ОФСАЙД! '+(p.t==='B'?'Көк':'Қызыл')+' №'+by(r.offside).n+' · Доп қарсыласқа берілді. ':(catcher.t==='B'?'Көк':'Қызыл')+' №'+catcher.n+' допты ұстап алды. ')+'Кезек '+(catcher.t==='B'?'көкке':'қызылға')+' өтті.'+(duelPass?duelPayment:'');
+      bonusSide=null;clearTimeout(aiTimer);record(null);resetPersonalMoves();mode='team';activeZones=[];sel=null;group=[];lasso=[];drag=false;duel=null;
+      if(turn!==catcher.t)shotUses[turn]=0;turn=catcher.t;left=startBudget(turn);while(left===0){log((turn==='B'?'Көк':'Қызыл')+' · дуэль пастары үшін 0 әрекет.');shotUses[turn]=0;turn=other(turn);left=startBudget(turn)}kicksThisTurn=0;flankUses=0;shortUses=0;shotPrep=null;
+      log(text);if(!autoDuel()){say(text);if(turn==='R')schedule()}else if(r.offside){msg=text+' · '+msg;render()}return;
+    }
+    // No extra post-pass bonus: each turn has its own free flank move.
+    if(!duelPass&&!goal(x,y))kicksThisTurn++;spend((r.owner?'Доп №'+by(r.owner).n+' ойыншыда.':'Доп бос ұяшықта.')+(duelPass?' · Дуэль аяқталды.'+duelPayment:air?' · Әуе пасы: '+(actionCost?'1 әрекет':'тегін'):shotReady&&goal(x,y)?' · Соққы аяқталды':actionCost?' · 1 әрекет':' · Алғашқы тебу тегін'),duelActor,'individual',actionCost);if(turn==='R')schedule();
+  }
+  requestAnimationFrame(frame);return true;
+}
+function duelTurnover(catcher,text){bonusSide=null;clearTimeout(aiTimer);record(null);resetPersonalMoves();mode='team';activeZones=[];sel=null;group=[];lasso=[];drag=false;duel=null;if(turn!==catcher.t)shotUses[turn]=0;turn=catcher.t;left=startBudget(turn);while(left===0){log('Әрекет қарызы: кезек өткізілді.');shotUses[turn]=0;turn=other(turn);left=startBudget(turn)}kicksThisTurn=0;flankUses=0;shortUses=0;shotPrep=null;log(text);say(text);if(turn==='R')schedule();}
+function aiDuelChoice(robot,human,choices,attacking){const g=aiGoal(attacking?'R':'B'),weights=choices.map(c=>{let progress=dist(attacking?robot:human,g)-dist(c,g);let separation=dist(c,human);let weight=Math.exp(Math.max(-2,Math.min(2,progress*.55+(attacking?separation*.15:0))));return weight*(attacking?1:adj(c,human)?4:0.15)});let r=Math.random()*weights.reduce((a,b)=>a+b,0);for(let i=0;i<choices.length;i++){r-=weights[i];if(r<=0)return choices[i]}return choices.at(-1)}
+function legalDuelCell(p,c){return !!p&&!!c&&Number.isInteger(c.x)&&Number.isInteger(c.y)&&inside(c.x,c.y)&&adj(p,c)&&!at(c.x,c.y)}
+function freeNeighbors(p){return D.map(([dx,dy])=>({x:p.x+dx,y:p.y+dy})).filter(c=>legalDuelCell(p,c))}
+function common(a,b){return freeNeighbors(a).filter(c=>legalDuelCell(b,c))}
+function pairs(t){let owner=by(ball.owner);if(!owner)return [];return ps.filter(p=>p.t!==owner.t&&adj(p,owner)&&common(owner,p).length&&(owner.t===t||p.t===t)&&allowed(owner.t===t?owner:p)).map(p=>[owner,p])}
+function beginDuel(a,b,automatic=false){if(flight||dribble||duel||!a||!b||a.t===b.t||ball.owner!==a.id||!adj(a,b)||(!automatic&&!allowed(a.t===turn?a:b)))return;if(!freeNeighbors(a).length||!freeNeighbors(b).length)return false;let human=a.t==='B'?a:b,robot=a.t==='R'?a:b,options=freeNeighbors(human),choices=freeNeighbors(robot);duel={a:a.id,b:b.id,automatic,options,supportUsed:{B:false,R:false},ai:aiDuelChoice(robot,human,choices,robot===a)};mode='duel';sel=null;group=[];lasso=[];clearTimeout(aiTimer);aiDuelSupport();say((automatic?'Автоматты дуэль: ':'Дуэль: ')+'команданы бір рет тегін жылжыт немесе көршілес бос ұяшықты таңда.'+(a.t==='B'?' Немесе «Дуэльде пас» (1 әрекет) немесе «Соққы» батырмасын бас.':''));if(a.t==='R'&&passDebt.R<2){const shot=Array.from({length:5},(_,i)=>({x:W,y:i+6})).filter(c=>shotTarget(a,c.x,c.y)&&duelPassZone(a,b,c)!=='red'&&planShot(a,c.x,c.y).result.goal==='R')[0];if(shot&&canOpenShot(a,true)&&kick(a,shot.x,shot.y,true))return;const target=aiTeam('R').filter(q=>q!==a&&dist(q,a)<=13).map(q=>({q,r:planShot(a,q.x,q.y).result})).filter(({q,r})=>duelPassZone(a,b,q)!=='red'&&r.owner===q.id&&aiNear(q,'B')>=2&&q.x>=a.x-2).sort((u,v)=>(v.q.x+aiNear(v.q,'B'))-(u.q.x+aiNear(u.q,'B')))[0];if(target&&target.q.x+aiNear(target.q,'B')>a.x+3)kick(a,target.q.x,target.q.y,true)}}
+function duelMoveResult(a,b,ac,bc){if(ac.x===bc.x&&ac.y===bc.y)return 'take';const A=duelLocal(a,b,ac),B=duelLocal(a,b,bc);if(A.diagonal)return 'escape';
+ const idx=({f,g})=>({'-1,-1':1,'0,-1':2,'1,-1':3,'2,-1':4,'-1,0':5,'2,0':6,'-1,1':7,'0,1':8,'1,1':9,'2,1':10})[f+','+g];const u=idx(A),v=idx(B);
+ if((u===3&&v===2)||(u===9&&v===8))return 'take';
+ const repeat={1:[2],2:[3],3:[4,6],5:[2,8],7:[8],8:[9],9:[10,6]};return repeat[u]?.includes(v)?'repeat':'escape';}
+function resolveDuel(c){if(!duel)return;let a=by(duel.a),b=by(duel.b),human=a.t==='B'?a:b,robot=a.t==='R'?a:b;if(!legalDuelCell(human,c)||!duel.options.some(q=>q.x===c.x&&q.y===c.y))return say('Тек өз ойыншыңа көршілес бос ұяшықты таңда.');
+ if(duel.pendingPass){const {x,y}=duel.pendingPass;kick(a,x,y,true,false,c);return;}
+ if(!legalDuelCell(robot,duel.ai))return say('Компьютер таңдауы жарамсыз.');let ac=human===a?c:duel.ai,bc=human===b?c:duel.ai,result=duelMoveResult(a,b,ac,bc);
+ if(result==='take'){bonusSide=null;if(ac.x!==bc.x||ac.y!==bc.y){a.x=ac.x;a.y=ac.y;}b.x=bc.x;b.y=bc.y;ball.owner=b.id;
+  if(turn!==b.t){duelTurnover(b,'Дуэль: қорғаушы допты алды. Кезек қарсыласқа өтті.');return;}spend('Дуэль: қорғаушы допты алды.',b,'individual',duel.automatic?0:1,false);if(turn==='R')schedule();return;}
+ a.x=ac.x;a.y=ac.y;b.x=bc.x;b.y=bc.y;
+ if(result==='repeat'&&adj(a,b)&&freeNeighbors(a).length&&freeNeighbors(b).length){const automatic=duel.automatic;duel=null;beginDuel(a,b,automatic);return;}
+ spend('Дуэль: доп иесі добын сақтады.',a.t===turn?a:b,'individual',duel.automatic?0:1,false);if(turn==='R')schedule();}
+
+let aiTimer=null;
+function schedule(){clearTimeout(aiTimer);if(historyPaused||flight||dribble||duel||pendingShot||shotPrep)return;let e=epoch;aiTimer=setTimeout(()=>{if(!historyPaused&&e===epoch&&controlSide()==='R'&&!duel&&!flight&&!dribble&&!pendingShot)ai()},650)}
+// Evaluate legal actions on copies of the board. Actual execution uses the same rules as the human.
+const aiTeam=t=>ps.filter(p=>p.t===t), aiGoal=t=>({x:t==='R'?W:-1,y:8});
+function aiNear(p,t){return Math.min(...aiTeam(t).map(q=>dist(p,q)))}
+function aiGoals(p){let n=0;for(let y=6;y<=10;y++)if(dist(p,{x:aiGoal(p.t).x,y})<=13&&shotResult(p,aiGoal(p.t).x,y).goal===p.t)n++;return n}
+function aiShape(){let v=0;for(const p of aiTeam('R')){if(p.n===1){v-=Math.abs(p.x-1)*1.4+Math.abs(p.y-8)*.35;continue}let q=aiTeam('R').filter(z=>z!==p),near=Math.min(...q.map(z=>dist(z,p)));if(near<2)v-=(2-near)*.8;if(p.n<=5&&p.x>15)v-=(p.x-15)*.5;if(p.n>=9&&p.x<7)v-=(7-p.x)*.5;}return v}
+function aiValue(){let h=by(ball.owner),b=pos(),v=aiShape(),r=aiNear(b,'R'),u=aiNear(b,'B');if(!h)return v+Math.max(-9,Math.min(9,(u-r)*2.4))+(b.x-13)*.45-r*.65;
+  if(h.t==='R'){let pressure=aiNear(h,'B'),support=aiTeam('R').filter(p=>p!==h&&dist(p,h)<=8&&dist(p,h)>1).length;return v+22+h.x*1.05-Math.abs(h.y-8)*.3+Math.min(4,pressure)*1.8+support*.5+aiGoals(h)*7;}
+  let defenders=aiTeam('R').filter(p=>p.x<h.x&&p.n!==1),cover=defenders.filter(p=>Math.abs(p.y-h.y)<=4).length;
+  return v-22+(h.x-13)*1.1-Math.min(12,r)*1.7+Math.min(3,cover)*1.5-aiGoals(h)*9+(adjacentCount(h,'R')>0?3:0);
+}
+function adjacentCount(p,t){return aiTeam(t).filter(q=>adj(p,q)).length}
+function aiTargets(h){const m=new Map();const add=(x,y)=>{if((inside(x,y)||goal(x,y))&&dist(h,{x,y})<=(inside(x,y)?AIR_RANGE:GROUND_RANGE)&&(x!==h.x||y!==h.y))m.set(key(x,y),{x,y})};for(let y=6;y<=10;y++)add(W,y);for(const p of aiTeam('R'))if(p!==h){add(p.x,p.y);for(const [dx,dy] of D)add(p.x+dx,p.y+dy)}return [...m.values()]}
+function aiCandidates(){const candidates=[],h=by(ball.owner),b=pos();if(h?.t==='R'&&allowed(h)){for(const c of aiTargets(h)){const range=dist(h,c),plan=range<=GROUND_RANGE?planShot(h,c.x,c.y):null;if(plan?.result.goal==='R'&&canOpenShot(h))return [{type:'kick',id:h.id,...c,goal:true}];if(inside(c.x,c.y)&&plan&&!plan.result.goal&&!(plan.result.owner&&by(plan.result.owner).t==='B'))candidates.push({type:'kick',id:h.id,...c,plan});if(inside(c.x,c.y)&&range>=AIR_MIN&&range<=AIR_RANGE){const aerial=planShot(h,c.x,c.y,true),r=aerial.result;if(!r.goal&&!(r.owner&&by(r.owner).t==='B')&&(!plan||r.owner!==plan.result.owner||r.x!==plan.result.x||r.y!==plan.result.y))candidates.push({type:'kick',id:h.id,...c,plan:aerial,air:true})}}}
+  if(h?.t==='R'&&canOpenShot(h))for(const c of freeNeighbors(h))candidates.push({type:'feint',id:h.id,x:c.x,y:c.y});
+  for(const p of aiTeam('R')){const normal=paths(p);for(const path of normal.values())candidates.push({type:'move',id:p.id,path});for(const [k,path] of paths(p,true))if(!normal.has(k))candidates.push({type:'move',id:p.id,path,extended:true});}
+  const groups=[{kind:'team',players:aiTeam('R').filter(p=>p.n!==1)},...ZONES.map(z=>({kind:'block',players:zonePlayers(z.id,'R'),flank:z.axis==='y'})),... [aiTeam('R').filter(p=>p.n>=2&&p.n<=5),aiTeam('R').filter(p=>p.n<=5),aiTeam('R').filter(p=>p.n>=6&&p.n<=8),aiTeam('R').filter(p=>p.n>=9),aiTeam('R').filter(p=>dist(p,b)<=6)].map(players=>({kind:'block',players}))];
+  candidates.push({type:'group',kind:'press',ids:aiTeam('R').filter(p=>p.n!==1).map(p=>p.id),dx:0,dy:0});
+  for(let i=0;i<ZONES.length;i++)for(let j=i+1;j<ZONES.length;j++)groups.push({kind:'block',players:zoneUnion([ZONES[i].id,ZONES[j].id],'R')});
+  for(const z of ZONES.filter(z=>z.axis==='y'&&flankBoost(z.id,'R'))){const ids=zonePlayers(z.id,'R').map(p=>p.id);if(ids.length)for(const [dx,dy] of D.filter(([dx,dy])=>Math.abs(dx)+Math.abs(dy)===1))candidates.push({type:'group',kind:'block',ids,dx,dy,steps:2,flank:true});}
+  const seen=new Set();for(const g of groups){const ids=g.players.filter(groupEligible).map(p=>p.id).sort(),k=g.kind+':'+!!g.flank+':'+ids.join();if(!ids.length||seen.has(k))continue;seen.add(k);if(g.kind==='block')candidates.push({type:'group',kind:'blockPress',ids,dx:0,dy:0,flank:!!g.flank});for(const [dx,dy] of D)candidates.push({type:'group',kind:g.kind,ids,dx,dy,flank:!!g.flank})}
+  for(const [a,b] of pairs('R'))if(a.t==='B')candidates.push({type:'duel',a:a.id,b:b.id});return candidates;
+}
+function aiSim(c,fn,free=false){const saved={ps,ball,lastActor,streak,individuallyMoved,kicksThisTurn,flankUses,shortUses,left,shotUses};shotUses={...shotUses};ps=ps.map(p=>({...p}));ball={...ball};individuallyMoved=new Set(individuallyMoved);try{let cost=0;let actionCost=c.type==='move'?individualCost(!!c.extended,by(c.id)):c.type==='feint'||c.type==='kick'&&goal(c.x,c.y)?(shotUses.R?1:0):c.type==='kick'&&kicksThisTurn===0?0:c.type==='group'&&c.flank?flankCost():1;if(!free&&left<actionCost)return -Infinity;if(!free)left-=actionCost;
+  if(c.type==='move'){let p=by(c.id);if(!allowed(p)||personalMoves(p)>=1||!paths(p,!!c.extended).has(key(...c.path[c.path.length-1])))return -Infinity;if(ball.owner===p.id){const plan=dribblePlan(p,c.path);if(!plan.steps.length)return -Infinity;for(const step of plan.steps)applyDribbleStep(p,step);}else for(const [x,y] of c.path){p.x=x;p.y=y;pickup();if(contactPair())break}individuallyMoved.add(p.id);p.personalMoves=personalMoves(p)+1;if(!free)shortUses++;record(p);cost=actionCost?.65:.10;}
+  if(c.type==='feint'){const p=by(c.id);if(!legalDuelCell(p,c))return -Infinity;p.x=c.x;p.y=c.y;individuallyMoved.add(p.id);shotUses.R++;if(actionCost)record(p);cost=actionCost?.75:.25;}
+  if(c.type==='group'){let n=groupMove(c.ids.map(by),c.dx,c.dy,c.kind,c.steps||1);if(!n)return -Infinity;pickup();if(c.flank&&!free)flankUses++;if(actionCost)record(null);cost=actionCost?.25:.05;}
+  if(c.type==='kick'){let p=by(c.id),plan=c.plan||planShot(p,c.x,c.y,!!c.air),r=plan.result;if(r.goal)return r.goal==='R'?10000:-10000;for(const step of plan.steps)for(const q of step.reactions||[]){Object.assign(by(q.id),{x:q.x,y:q.y})}ball={owner:r.owner||null,x:r.x??c.x,y:r.y??c.y};if(goal(c.x,c.y))shotUses.R++;else kicksThisTurn++;if(actionCost)record(p);cost=actionCost?.65:.05;}
+  if(c.type==='duel'){let a=by(c.a),b=by(c.b),overlap=common(a,b);if(!overlap.length)return -Infinity;let base=aiValue(),prob=Math.min(.60,1/Math.max(1,freeNeighbors(a).length));let best=-Infinity,old={x:b.x,y:b.y};for(const q of overlap){Object.assign(b,q);ball.owner=b.id;best=Math.max(best,aiValue());Object.assign(b,old)}ball.owner=a.id;return base+(best-base)*prob-1.2;}
+  return fn()-cost;
+}finally{({ps,ball,lastActor,streak,individuallyMoved,kicksThisTurn,flankUses,shortUses,left,shotUses}=saved)}}
+function aiBonus(){
+ const choices=[];for(const p of aiTeam('R'))for(const path of paths(p).values())choices.push({type:'move',id:p.id,path});
+ for(const z of ZONES.filter(z=>z.axis==='y')){const ids=zonePlayers(z.id,'R').map(p=>p.id);for(const [dx,dy] of D)choices.push({type:'group',kind:'block',ids,dx,dy,steps:flankBoost(z.id,'R')&&Math.abs(dx)+Math.abs(dy)===1?2:1});}
+ const base=aiValue(),rank=choices.map(c=>({c,v:aiSim(c,aiValue,true)})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v)[0];
+ if(!rank||rank.v<=base){finishBonus('Қызыл пас бонусын өткізді.');return;}
+ const c=rank.c;if(c.type==='move')individual(by(c.id),c.path);else{const n=groupMove(c.ids.map(by),c.dx,c.dy,c.kind,c.steps);finishBonus('Қызыл пас бонусы · '+n+' ойыншы тегін жылжыды.');}
+}
+function ai(){if(historyPaused||controlSide()!=='R'||duel||flight||dribble||pendingShot||shotPrep)return;if(turnExhausted()){settleAction('Барлық әрекет жұмсалды.',false,true);return;}if(bonusSide){aiBonus();return;}let candidates=aiCandidates();if(candidates[0]?.goal){const c=candidates[0];kick(by(c.id),c.x,c.y,false,!!c.air);return}
+  let base=aiValue();let ranked=candidates.map(c=>({c,v:aiSim(c,aiValue)})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>b.v-a.v).slice(0,6);
+  // Beam search of the second action: prioritize a planned goal or a strong follow-up.
+  if(left>1||kicksThisTurn===0||flankUses===0||shortUses===0||shotUses.R===0){for(const r of ranked){if(r.c.type==='duel'||(left===1&&r.c.type!=='kick'&&!(r.c.type==='group'&&r.c.flank&&flankCost()===0)&&!(r.c.type==='move'&&individualCost(!!r.c.extended,by(r.c.id))===0)&&r.c.type!=='feint'))continue;let follow=aiSim(r.c,()=>{if(left<1&&!freeRemaining()||contactPair())return aiValue();let next=aiCandidates();if(next[0]?.goal)return 10000;let best=aiValue();for(const c of next){const v=aiSim(c,aiValue);if(v>best)best=v}return best});r.v=r.v*.35+follow*.65;}ranked.sort((a,b)=>b.v-a.v)}
+  const c=ranked[0]?.c;if(!c||ranked[0].v<base-.5){finish();return}if(c.type==='kick'){kick(by(c.id),c.x,c.y,false,!!c.air);return}if(c.type==='feint'){if(!aiFeint(by(c.id),c.x,c.y))finish();return;}if(c.type==='duel'){beginDuel(by(c.a),by(c.b));return}if(c.type==='move')individual(by(c.id),c.path,!!c.extended);else{let n=groupMove(c.ids.map(by),c.dx,c.dy,c.kind,c.steps||1);if(n){const cost=c.flank?chargeFlank():1;spend('Қызыл '+(c.kind==='blockPress'?'блокпен допқа жақындау':c.kind==='press'?'допқа жақындау':c.kind==='team'?'командалық':'блоктық')+' жүріс · '+n+' ойыншы · '+(cost?'1 әрекет':'тегін'),null,'group',cost);}else finish()}if(turn==='R')schedule();}
+function center(x,y){return [M+(x+.5)*S,(y+.5)*S]}function rect(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}function circle(x,y,r,fill,stroke){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}function mark(x,y,color){let [X,Y]=center(x,y);ctx.fillStyle=color;ctx.fillRect(X-S/2+2,Y-S/2+2,S-4,S-4)}function draw(){ctx.clearRect(0,0,cv.width,cv.height);rect(0,0,cv.width,cv.height,'#162b21');for(let y=0;y<H;y++)for(let x=0;x<W;x++)rect(M+x*S,y*S,S,S,(x+y)%2?'#36794c':'#3d8654');if(controlSide()==='B'&&!duel&&mode==='block'&&activeZones.length){const bounds=activeZones.map(id=>zoneBounds(id,'B'));for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(bounds.some(z=>{const v=z.axis==='x'?x:y;return v>=z.min&&v<=z.max}))rect(M+x*S,y*S,S,S,'#f8cf5340')}ctx.strokeStyle='#e2efdc';ctx.lineWidth=2;ctx.strokeRect(M+1,1,W*S-2,H*S-2);ctx.beginPath();ctx.moveTo(M+W*S/2,0);ctx.lineTo(M+W*S/2,H*S);ctx.stroke();ctx.beginPath();ctx.arc(M+W*S/2,H*S/2,2.5*S,0,Math.PI*2);ctx.stroke();ctx.strokeRect(M,4*S,4*S,9*S);ctx.strokeRect(M+W*S-4*S,4*S,4*S,9*S);ctx.strokeRect(M,6*S,1.5*S,5*S);ctx.strokeRect(M+W*S-1.5*S,6*S,1.5*S,5*S);rect(M-S,6*S,S,5*S,'#e2efdc');rect(M+W*S,6*S,S,5*S,'#e2efdc');for(let y=6;y<=10;y++){rect(M-S+1,y*S+1,S-2,S-2,'#8bada3');rect(M+W*S+1,y*S+1,S-2,S-2,'#8bada3')}if(controlSide()==='B'&&!duel&&!dribble&&mode==='individual'&&sel){const normal=paths(by(sel),false), extra=bonusSide||left===0?normal:paths(by(sel),true); for(let k of extra.keys()){if(!normal.has(k)){let [x,y]=k.split(',').map(Number);mark(x,y,'#f6b04c66')}} if(bonusSide||left>=individualCost(false,by(sel)))for(let k of normal.keys()){let [x,y]=k.split(',').map(Number);mark(x,y,individualCost(false,by(sel))?'#f6b04c66':'#b7f5cc66')}}if(((mode==='kick'||mode==='air')&&turn==='B'||mode==='duelPass'&&duel)&&!flight){let p=by(ball.owner);if(p&&p.t==='B')for(let y=0;y<H;y++)for(let x=-1;x<=W;x++)if(inside(x,y)&&dist(p,{x,y})<=(mode==='air'?AIR_RANGE:GROUND_RANGE)&&(mode!=='air'||dist(p,{x,y})>=AIR_MIN)){if(inside(x,y)){if(mode==='duelPass'){const z=duelPassZone(p,by(duel.b),{x,y});mark(x,y,z==='red'?'#e3494999':z==='yellow'?'#ffda55aa':'#b7f5cc66');}else mark(x,y,'#f9df6144');}else rect(x<0?M-S+1:M+W*S+1,y*S+1,S-2,S-2,'#efcf67')}}if((mode==='shot'&&turn==='B'||mode==='duelShot'&&duel)&&!flight&&!pendingShot){const p=by(ball.owner);for(let y=6;y<=10;y++)if(shotTarget(p,-1,y)){const z=mode==='duelShot'?duelPassZone(p,by(duel.b),{x:-1,y}):null;mark(-1,y,z==='red'?'#e3494999':z==='yellow'?'#ffda55aa':z==='green'?'#b7f5cc99':'#efcf67');}}if(shotPrep&&!pendingShot&&!flight){const p=by(shotPrep.id);for(const c of freeNeighbors(p))mark(c.x,c.y,'#70cfffbb');}if(pendingShot){const k=by(pendingShot.keeper);for(const c of keeperOptions(k))mark(c.x,c.y,'#ffc34cbb');}if(duel&&mode!=='duelPass'&&mode!=='duelShot'&&!flight&&!pendingShot){let h=by(duel.a).t==='B'?by(duel.a):by(duel.b);let [X,Y]=center(h.x,h.y);ctx.strokeStyle='#b9deff';ctx.lineWidth=2;ctx.strokeRect(X-1.5*S+1,Y-1.5*S+1,3*S-2,3*S-2);for(let c of duel.options)mark(c.x,c.y,'#ffc34caa');}const holder=by(ball.owner),offsidePreview=holder&&!flight&&!dribble?offsidePlayers(holder):new Set();if(holder&&!flight&&!dribble){const sign=holder.t==='B'?-1:1,line=offsideLine(holder.t);if(line!==null){const boundary=Math.max(line+3,holder.x*sign+1)*sign; if(boundary>=0&&boundary<W){const edge=M+(boundary+(sign<0?1:0))*S;ctx.save();ctx.strokeStyle='#ffdb70';ctx.lineWidth=1.8;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(edge,0);ctx.lineTo(edge,H*S);ctx.stroke();ctx.restore();}}}for(let p of ps){let [x,y]=center(p.x,p.y),chosen=sel===p.id||group.includes(p.id)||duel&&(duel.a===p.id||duel.b===p.id);if(chosen)circle(x,y,15,'#ffdb68','#fff3a9');if(flight?.runners.includes(p.id)||dribble?.defender===p.id)circle(x,y,16,'#f9ac48','#ffe4a3');circle(x,y,12,p.t==='B'?'#286de3':'#cf404b','#f6f9ff');if(groupLocked(p))circle(x+10,y-10,4,'#ffd66b','#17252d');ctx.fillStyle='white';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 12px system-ui';ctx.fillText(p.n,x,y+.5);if(offsidePreview.has(p.id)){ctx.fillStyle='#ffdf72';ctx.font='bold 10px system-ui';ctx.fillText('ОФ',x,y-17);}}let b=flight||pos();if(b){if(flight){for(let [X,Y] of flight.visited){if(inside(X,Y))mark(X,Y,'#ffe27b55')}ctx.beginPath();let [sx,sy]=center(...flight.visited[0]);ctx.moveTo(sx,sy);for(let cell of flight.visited.slice(1))ctx.lineTo(...center(...cell));ctx.lineTo(...center(b.x,b.y));ctx.strokeStyle='#fff3ac';ctx.lineWidth=2;ctx.stroke()}let [x,y]=center(b.x,b.y);if(flight){x=Math.max(8,Math.min(cv.width-8,x))}else if(ball.owner){x+=10;y+=10}if(flight?.height){circle(x,y,5,'#14291e77');y-=flight.height;}circle(x,y,6,flight?.height?'#ffe7a0':'#fff','#132329');circle(x,y,2,'#132329')}if(lasso.length){ctx.beginPath();ctx.moveTo(...lasso[0]);for(let p of lasso.slice(1))ctx.lineTo(...p);if(!drag)ctx.closePath();ctx.fillStyle='#84baff30';ctx.fill();ctx.strokeStyle='#b9deff';ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.stroke();ctx.setLineDash([])}}
+function render(){historyCapture();cv.style.cursor=mode==='kick'||mode==='air'||mode==='duelPass'||mode==='duelShot'||mode==='shot'?'crosshair':'pointer';draw();$('score').textContent=score.R+' : '+score.B;$('status').textContent=msg;$('turn').textContent=pendingShot?'Қақпашының таңдауы':dribble?'Доппен қозғалыс…':duel?'Дуэль — таңдауыңды жаса':turn==='B'?'Сенің кезегің · '+left+' әрекет':'Қарсылас ойнап жатыр';$('redstate').textContent=turn==='R'?'Кезегі · '+left+' әрекет':'Кезегін күтуде';for(let [id,t] of [['bp','B'],['rp','R']])$(id).innerHTML=Array.from({length:ACTIONS_PER_TURN},(_,i)=>'<span class="pip '+(turn===t&&i<left?'on':'')+'"></span>').join('');$('log').textContent=logs.join(' • ');let disabled=controlSide()!=='B'||!!duel||!!flight||!!dribble||!!pendingShot;for(let id of ['team','block','press','kick','air','shot','duel','skip'])$(id).disabled=disabled;for(const id of ['team','block','press'])$(id).disabled=disabled||left<1;$('blockPress').disabled=disabled||mode!=='block'||!group.length||left<(singleFlank()?flankCost():1);for(let b of $('zones').querySelectorAll('button')){b.disabled=disabled||!!bonusSide&&!['right','middle','left'].includes(b.dataset.zone)||!bonusSide&&left===0&&(flankUses>0||!['right','middle','left'].includes(b.dataset.zone));b.classList.toggle('active',mode==='block'&&activeZones.includes(b.dataset.zone));if(['right','middle','left'].includes(b.dataset.zone))b.title='Бір қаптал: '+(flankCost()?'1 әрекет':'тегін')}for(let b of $('dirs').querySelectorAll('button'))b.disabled=disabled||!!bonusSide&&!singleFlank()||!bonusSide&&left<(singleFlank()?flankCost():1)||mode==='lasso'||mode==='kick'||mode==='air'||mode==='shot'||(mode==='block'&&!group.length);for(const b of $('dirs').querySelectorAll('button')){const cardinal=b.dataset.cardinal==='1',boost=cardinal&&boostedFlank();b.textContent=b.dataset.arrow+(boost?'2':'');b.title=b.dataset.baseTitle+' · '+(boost?'2 қадамға дейін':'1 қадам')+(bonusSide||singleFlank()&&flankCost()===0?' · тегін':' · 1 әрекет');}$('kick').disabled=disabled||left<(kicksThisTurn?1:0)||by(ball.owner)?.t!=='B'||!allowed(by(ball.owner));$('air').disabled=disabled||left<(kicksThisTurn?1:0)||by(ball.owner)?.t!=='B'||!allowed(by(ball.owner));$('shot').disabled=disabled||by(ball.owner)?.t!=='B'||!canOpenShot(by(ball.owner));$('shot').textContent=shotCost('B')===0?'Соққы (тегін)':'Соққы (1 әрекет)';$('kick').textContent=turn==='B'&&kicksThisTurn===0?'Пас (тегін)':'Пас (1 әрекет)';$('air').textContent=kicksThisTurn===0?'Әуе пасы (тегін)':'Әуе пасы (1 әрекет)';if(turn==='B'&&!duel&&!pendingShot)$('turn').textContent+=' · Тегін: '+(flankUses?'':'Қаптал · ')+(kicksThisTurn?'':'Пас · ')+(shotUses.B?'':'Соққы · ')+(shortUses?'':'Жеке · ')+(allFreeUsed()?'қалмады':'');if(duel&&!flight&&!dribble&&!pendingShot&&by(duel.a)?.t==='B'&&ball.owner===duel.a){$('shot').disabled=!canOpenShot(by(duel.a),true);$('shot').textContent=shotCost('B')===0?'Дуэльде соққы (тегін)':turn==='B'?'Дуэльде соққы (1 әрекет)':'Дуэльде соққы (келесі −1)';$('kick').disabled=false;$('kick').textContent=mode==='duelPass'?'Пастан бас тарту':'Дуэльде пас (1 әрекет)';}if(bonusSide&&!duel&&!pendingShot){$('turn').textContent=(bonusSide==='B'?'Пас бонусы: 1 тегін жүріс':'Қызылдың пас бонусы')+' · '+left+' әрекет сақталады';for(const id of ['team','block','press','blockPress','kick','air','shot','duel'])$(id).disabled=true;}$('skip').textContent=bonusSide&&!duel?'Бонусты өткізу':'Кезекті аяқтау';if(passDebt.B)$('turn').textContent+=' · Келесі кезек −'+passDebt.B;$('duel').disabled=disabled||left<1||!pairs('B').length;for(let id of ['team','block','kick','air','shot'])$(id).classList.toggle('active',mode===id||(id==='block'&&mode==='lasso')||(id==='kick'&&mode==='duelPass')||(id==='shot'&&mode==='duelShot'));if(canDuelTeam('B')){$('team').disabled=false;$('team').title='Осы дуэльде қалған команданы бір рет тегін жылжыту';for(const b of $('dirs').querySelectorAll('button')){b.disabled=false;b.textContent=b.dataset.arrow;b.title='Дуэльде команда · 1 қадам · тегін';}$('turn').textContent+=' · команда тегін';}else $('team').title='Командалық қозғалыс · 1 әрекет';$('team').textContent=duel?(duel.supportUsed?.B?'Команда (жұмсалды)':'Команда (тегін)'):'Команда (10)';if(shotPrep){for(const id of ['team','block','press','blockPress','kick','air','shot','duel','skip'])$(id).disabled=true;for(const id of ['zones','dirs'])for(const b of $(id).querySelectorAll('button'))b.disabled=true; $('shot').textContent='Соққы: нысана таңда';}historyUI();}
+for(const b of $('zones').querySelectorAll('button'))b.onclick=()=>selectZone(b.dataset.zone);const arrows=['↖','↑','↗','←','•','→','↙','↓','↘'];dirs.forEach(([dx,dy],i)=>{if(!dx&&!dy){let el=document.createElement('span');$('dirs').append(el);return}let el=document.createElement('button');el.textContent=arrows[i];el.title=['Алға жоғары','Жоғары','Артқа жоғары','Алға','','Артқа','Алға төмен','Төмен','Артқа төмен'][i];el.dataset.arrow=arrows[i];el.dataset.cardinal=Math.abs(dx)+Math.abs(dy)===1?'1':'0';el.dataset.baseTitle=el.title;el.onclick=()=>direction(dx,dy);$('dirs').append(el)});$('team').onclick=()=>{if(duel){if(canDuelTeam('B'))say('Дуэль: команданы жылжыту үшін бағытты таңда. Немесе дуэль ұяшығын таңда. Әр дуэльде бір рет тегін.');return;}mode='team';longMove=false;activeZones=[];sel=null;group=[];lasso=[];say('Команда: 8 бағыт. Қақпашы мен сары белгісі бар ойыншылар орнында қалады. Қалған әрекет: '+left+'.')};$('block').onclick=()=>{mode='lasso';longMove=false;activeZones=[];sel=null;group=[];lasso=[];say('Қозғалатын көк футболшыларды қорша. Қалған әрекет: '+left+'.')};$('kick').onclick=()=>{if(duel){if(flight||by(duel.a)?.t!=='B')return;mode=mode==='duelPass'?'duel':'duelPass';say(mode==='duelPass'?'Пас (13 ұяшық): қызыл — доп жоғалады, сары — қорғаушы таңдаса ұстайды, жасыл — қалыпты пас. 1 әрекет: қазір немесе әрекет қалмаса, келесі өз кезегінен.':'Дуэль: көршілес бос ұяшықты таңда.');return}mode='kick';longMove=false;activeZones=[];sel=null;group=[];lasso=[];say((kicksThisTurn===0?'Алғашқы тебу тегін. ':'Тебу: 1 әрекет. ')+'Допты тебетін ұяшықты таңда. Сары аймақ — 13 ұяшық радиусы. Қақпаға соққы үшін бөлек «Соққы» батырмасын бас.')};$('shot').onclick=()=>{if($('shot').disabled)return;openShot(by(ball.owner),!!duel);};$('air').onclick=()=>{if($('air').disabled)return;mode='air';longMove=false;activeZones=[];sel=null;group=[];lasso=[];say('Әуе пасы: 5–16 ұяшық, '+(kicksThisTurn?'1 әрекет':'тегін')+'. Алғашқы 2 және соңғы 2 ұяшық жермен. Нысананы таңда.')};$('duel').onclick=()=>{let pair=pairs('B');if(pair.length){let chosen=pair.find(([a,b])=>a.id===sel||b.id===sel)||pair[0];beginDuel(...chosen)}};$('press').onclick=pressBall;$('blockPress').onclick=pressBlock;$('skip').onclick=finish;$('reset').onclick=()=>{clearTimeout(aiTimer);reset()};$('undo').onclick=()=>historyGo(-1);$('redo').onclick=()=>historyGo(1);$('historyresume').onclick=historyResume;function coords(e){let r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}function inPoly(x,y,poly){let yes=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){let [a,b]=poly[i],[c,d]=poly[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)yes=!yes}return yes}let gesture=null;
+function tapField(x,y){
+ if(historyPaused||dribble||flight||(!duel&&!pendingShot&&controlSide()!=='B'))return;
+ if(pendingShot){if(!selectKeeper(x,y))say('Қақпашының өз ұяшығын немесе көршілес бос ұяшықты таңда.');return;}
+ if(shotPrep){const p=by(shotPrep.id);if(shotFeint(p,x,y))return;if(!shotTarget(p,x,y)||(shotPrep.fromDuel?!kick(p,x,y,true):!chooseShot(p,x,y)))say('Қақпаның қолжетімді ұяшығын немесе көгілдір көршілес бос ұяшықты таңда.');return;}
+ if(duel&&mode==='duelPass'){if(!kick(by(duel.a),x,y,true))say('Алаң ішіндегі 13 ұяшық радиусындағы нысананы таңда.');return}
+ if(duel){let c=duel.options.find(c=>c.x===x&&c.y===y);if(c)resolveDuel(c);else say('Тек көк ойыншының айналасындағы сары бос ұяшықты таңда.');return}
+ if(mode==='air'){if(!kick(by(ball.owner),x,y,false,true))say('Әуе пасы: алаң ішіндегі 5–16 ұяшық радиусындағы нысананы таңда.');return}
+ if(mode==='kick'){if(!inside(x,y)||!kick(by(ball.owner),x,y))say('Бұл ұяшық қолжетімсіз. 13 ұяшық радиусын сақта.');return}
+ let p=at(x,y);if(p?.t==='B'){if(personalMoves(p)>=1){say('Бұл ойыншы осы кезекте жеке жүріп қойды. Басқа нөмірді таңда.');return;}if(!bonusSide&&left<individualCost(false,p)){say('Тегін жеке жүріс жұмсалды. Басқа тегін мүмкіндік немесе кезекті аяқтауды таңда.');return;}if(!allowed(p)){say('Бұл ойыншы қазір қолжетімсіз. Басқа ойыншыны таңда.');return;}sel=p.id;mode='individual';activeZones=[];group=[];lasso=[];say('№'+p.n+' ойыншы: '+'қысқа 2 тіке / 1 диагональ; ұзын 3 тіке / 2 диагональ (1 әрекет)'+' · қысқа жүріс: '+(individualCost(false,p)?'1 әрекет':'тегін')+'. Ұяшықты таңда.');return}
+ if(sel&&mode==='individual'){let normal=paths(by(sel),false), extra=bonusSide||left===0?normal:paths(by(sel),true), path=normal.get(key(x,y)); if(path){if(bonusSide||left>=individualCost(false,by(sel)))individual(by(sel),path,false);else say('Бұл жүріске 1 әрекет қажет.');} else { let p2=extra.get(key(x,y)); if(p2&&left>=1) individual(by(sel),p2,true); else say('Тек белгіленген бос ұяшыққа жүруге болады.'); }}
+}
+cv.onpointerdown=e=>{
+ if(historyPaused||flight||dribble||(!duel&&!pendingShot&&controlSide()!=='B')||gesture||!e.isPrimary||e.button!==0)return;
+ e.preventDefault();let [X,Y]=coords(e);let special=left===0||!!bonusSide||!!duel||!!pendingShot||mode==='kick'||mode==='air'||mode==='shot';
+ gesture={id:e.pointerId,cx:e.clientX,cy:e.clientY,moved:false,special,explicit:mode==='lasso',epoch};
+ cv.setPointerCapture(e.pointerId);
+ if(!special){drag=true;lasso=[[X,Y]];draw()}
+};
+cv.onpointermove=e=>{
+ if(!gesture||gesture.id!==e.pointerId||gesture.special)return;
+ if(Math.hypot(e.clientX-gesture.cx,e.clientY-gesture.cy)>=5)gesture.moved=true;
+ lasso.push(coords(e));draw()
+};
+cv.onpointerup=e=>{
+ if(!gesture||gesture.id!==e.pointerId)return;
+ let g=gesture;gesture=null;let [X,Y]=coords(e);drag=false;
+ if(g.epoch!==epoch||flight||dribble||(!duel&&!pendingShot&&controlSide()!=='B')){lasso=[];draw();return}
+ if(duel||g.special||(!g.moved&&!g.explicit&&Math.hypot(e.clientX-g.cx,e.clientY-g.cy)<5)){
+   lasso=[];draw();tapField(Math.floor((X-M)/S),Math.floor(Y/S));return
+ }
+ lasso.push([X,Y]);group=lasso.length>=3?ps.filter(p=>p.t==='B'&&groupEligible(p)&&inPoly(...center(p.x,p.y),lasso)).map(p=>p.id):[];
+ sel=null;activeZones=[];mode=group.length?'block':'lasso';lasso=[];
+ say(group.length?'Блок: '+group.length+' ойыншы. Бағытты таңда. Қалған әрекет: '+left+'.':'Ешкім таңдалмады. Қайта қорша.')
+};
+function cancelGesture(e){if(gesture&&gesture.id===e.pointerId){gesture=null;drag=false;lasso=[];draw()}}
+cv.onpointercancel=cancelGesture;cv.onlostpointercapture=cancelGesture;cv.oncontextmenu=e=>e.preventDefault();
+// oina: экраннан шыққанда AI таймері мен анимация тоқтайды, артқа түймесі басты бетке апарады.
+function leaveFootball(){clearTimeout(aiTimer);epoch++;flight=null;dribble=null;}
+addEventListener('pagehide',leaveFootball);
+$('back').onclick=()=>{leaveFootball();if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./';};
+reset();
+</script></html>
