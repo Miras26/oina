@@ -223,7 +223,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v40';
+const VER = 'v41';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'putana', 'maniac', 'civ'];
 const SINGLE = ['don', 'kom', 'doc', 'putana', 'maniac'];
 // оққағар мен бронды тұрғын ойыннан алынды: ескі сандары бейбіт тұрғынға қосылады
@@ -561,7 +561,7 @@ function curSel() { const s = S.sel, r = me().role; return r === 'don' ? s.kill 
 V.night = () => {
   const m = me(), r = m.role, s = S.sel;
   if (m.alive && S.nd[S.myId] && S.online) return `<div class="scr">${header(S.round + '-түн', 'Сен — ' + ROLES[r].n.toLowerCase() + ' · <span id="tm">' + fmt(S.t) + '</span>')}<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:26px">Таңдауың қабылданды</b><span class="hint">Басқалар таңдап болғанша күт.<br>Бәрі дайын болса, таң бірден атады.</span></div><div class="specbar">Дайынсың · ${humansAlive().filter((p) => S.nd[p.id]).length}/${humansAlive().length}</div></div>`;
-  if (!m.alive) return `<div class="scr">${header(S.round + '-түн', 'Сен ойыннан шықтың · <span id="tm">' + fmt(S.t) + '</span>')}<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:26px">Сен бақылаушысың</b><span class="hint">Қала ұйықтап жатыр. Таңды күт —<br>ойын соңына дейін көріп отырасың.</span></div></div>`;
+  if (!m.alive) return `<div class="scr">${header(S.round + '-түн', 'Сен ойыннан шықтың · <span id="tm">' + fmt(S.t) + '</span>')}${deadRoles()}<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center"><span class="moon"></span><b style="font-size:26px">Сен бақылаушысың</b><span class="hint">Қала ұйықтап жатыр. Таңды күт —<br>ойын соңына дейін көріп отырасың.</span></div></div>`;
   let body = '', bottom = '';
   {
     let hint = '', top = '';
@@ -623,6 +623,12 @@ ${cardHTML(me().role, 'Сен', L.why, '#D70015', bigW(), '', false, bigH(0.5))}
 
 const SVGOK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const readyN = () => S.readyBots + humansAlive().filter((p) => S.hr[p.id]).length;
+// Ойыннан шыққан ойыншыға (соңғы сөзінен кейін) бәрінің рөлі көрінеді
+function deadRoles() {
+  if (S.winner || !deadSees()) return '';
+  const chip = (p) => `<span style="display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:14px;background:rgba(255,255,255,.07);font-size:13px;${p.alive ? '' : 'opacity:.5'}">${avHTML(p, 20, !p.alive)}<span>${p.id === S.myId ? 'Сен' : esc(p.name)}</span><b style="color:${ROLES[p.role].col === '#1C1C1E' ? '#C7C7CC' : ROLES[p.role].col};font-weight:600">${ROLES[p.role].n}</b></span>`;
+  return `<div style="display:flex;flex-wrap:wrap;gap:6px;flex:none">${S.players.slice().sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0)).map(chip).join('')}</div>`;
+}
 function avRow() {
   const n = S.players.length, sz = Math.max(24, Math.min(38, Math.floor(((app.clientWidth || 390) - 44 - 28) / 8) - 8)), tally = {};
   Object.values(S.pv).forEach((v) => { if (v !== 'skip') tally[v] = (tally[v] || 0) + 1; });
@@ -634,7 +640,7 @@ function avRow() {
   }).join('');
 }
 V.day = () => `<div class="scr" style="gap:12px">${header(S.revote ? 'Тең дауыс · ақталу' : S.round + '-күн · талқылау', alive().length + ' тірі ойыншы · <span id="tm">' + fmt(S.t) + '</span>')}
-<div id="avr" style="display:flex;gap:4px;flex-wrap:wrap">${avRow()}</div>
+<div id="avr" style="display:flex;gap:4px;flex-wrap:wrap">${avRow()}</div>${deadRoles()}
 ${me().alive ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="lab" style="font-size:13px">Аватарды бас</span><button id="rdyb" class="rb" data-a="dayReady" ${S.hr[S.myId] ? 'disabled' : ''}>${SVGOK}<span style="white-space:nowrap">Дауысқа өту</span><span class="rn" id="rdy">${readyN()}/${alive().length}</span></button></div>` : ''}
 ${me().alive ? '' : `<div class="seg3" style="grid-template-columns:1fr 1fr;background:var(--s)"><button data-a="dtab" data-v="town" class="${S.dtab === 'dead' ? '' : 'on'}">Қала</button><button data-a="dtab" data-v="dead" class="${S.dtab === 'dead' ? 'on' : ''}">Өлгендер · ${S.players.filter((p) => !p.alive).length}</button></div>`}
 <div class="chat scroll" id="chat"></div>
@@ -643,7 +649,7 @@ ${me().alive ? `${replyBar()}<div class="send"><textarea id="ci" rows="1" maxlen
 V.vote = () => `<div class="scr" style="gap:18px">${header(S.revote ? 'Қайта дауыс' : 'Дауыс беру', (S.revote ? 'Тек тең түскендер арасынан' : 'Кімді шығарамыз?') + ' · <span id="tm">' + fmt(S.t) + '</span>')}
 <p class="hint" style="font-size:15px">Біреуін бас. Уақыт біткенше дауысты өзгертуге болады.</p>
 <div class="scroll" id="vl" style="flex:1;display:flex;flex-direction:column;gap:10px"></div>
-${me().alive ? '<button class="btn" data-a="voteReady" id="vr" style="gap:10px">Дайынмын</button>' : '<div class="specbar">Сен бақылаушысың</div>'}</div>`;
+${me().alive ? '' : deadRoles()}${me().alive ? '<button class="btn" data-a="voteReady" id="vr" style="gap:10px">Дайынмын</button>' : '<div class="specbar">Сен бақылаушысың</div>'}</div>`;
 
 V.verdict = () => {
   const o = S.out;
