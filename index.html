@@ -228,7 +228,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v53';
+const VER = 'v54';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'putana', 'maniac', 'civ'];
 const SINGLE = ['don', 'kom', 'doc', 'putana', 'maniac'];
 // оққағар мен бронды тұрғын ойыннан алынды: ескі сандары бейбіт тұрғынға қосылады
@@ -3463,7 +3463,7 @@ function overlay(G, me) {
     b.textContent = s.dead ? 'БАХ!' : mine ? 'Аман қалдың!' : 'Аман қалды!'; b.classList.add(s.dead ? 'dead' : 'ok'); r.textContent = s.dead ? (mine ? 'Сен ойыннан шықтың' : 'ойыннан шықты') : s.n + '/6 · келесі тарту: 1/' + (6 - s.n);
     if (!late) { if (s.dead) { sBang(); const v = $('lvig'); if (v) { v.classList.remove('on'); void v.offsetWidth; v.classList.add('on'); } } else sClick(); }
     draw(); };
-  if (left <= 0) fire(left < -1500); else { setTimeout(() => fire(false), left); if (left > 1500) heartbeat(left); }
+  if (left <= 0) fire(left < -1500); else { setTimeout(() => fire(false), left); spinClicks(landRot(s), el); }
 }
 // Әр карта аударылғанда шертпе, соңында үкім дыбысы
 function revSounds(R) {
@@ -3490,14 +3490,27 @@ function tickT() {
   upd(); tick = setInterval(upd, 250);
 }
 // Карта үстелге түскенде жұмсақ «шап» дыбысы
-// Жұмсақ, тыныш дыбыс: төмен жиілікті сүзгіден өткен қысқа «сыбдыр» (ащы шерту жоқ)
+// Карта дыбысы: қағаздың жеңіл «сыпп» еткені — орта жиілік, өте қысқа, ақырын (шерту де, гүріл де жоқ)
 const sCard = (v, when) => {
-  if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const k = v || 1, t0 = AC.currentTime + (when || 0), dur = 0.14, len = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
-    let lp = 0; for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) - lp) * 0.25; d[i] = lp; }
-    const src = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; fl.type = 'lowpass'; fl.frequency.setValueAtTime(1100, t0); fl.frequency.exponentialRampToValueAtTime(380, t0 + dur); fl.Q.value = 0.3;
-    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.22 * k, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(fl); fl.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.02); } catch (e) {}
+  if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const k = v || 1, t0 = AC.currentTime + (when || 0), dur = 0.06, len = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    const src = AC.createBufferSource(), hp = AC.createBiquadFilter(), lp = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf;
+    hp.type = 'highpass'; hp.frequency.value = 900; lp.type = 'lowpass'; lp.frequency.setValueAtTime(3200, t0); lp.frequency.exponentialRampToValueAtTime(1600, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.11 * k, t0 + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(hp); hp.connect(lp); lp.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.02); } catch (e) {}
 };
+// Барабан айналғанда әр ұя көрсеткіштен өткен сайын «тырс» — анимацияның жылдамдығымен бірге баяулайды
+function spinClicks(rot, el) {
+  if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+  const bz = (a, b, s) => 3 * (1 - s) * (1 - s) * s * a + 3 * (1 - s) * s * s * b + s * s * s;
+  const n = Math.floor(rot / 60), now = AC.currentTime;
+  for (let k = 1; k <= n; k++) { const y = k * 60 / rot; let lo = 0, hi = 1; for (let q = 0; q < 24; q++) { const m = (lo + hi) / 2; if (bz(0.62, 1, m) < y) lo = m; else hi = m; }
+    const t = bz(0.08, 0.18, lo) * SPIN_MS - el; if (t < 0 || t > SPIN_MS) continue; const w = t / 1000, x = now + w, f = k === n ? 1.4 : 1;
+    try { const len = Math.floor(AC.sampleRate * 0.014), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2);
+      const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 1.2; g.gain.value = 0.35 * f;
+      src.connect(bp); bp.connect(g); g.connect(AC.destination); src.start(x); } catch (e) {} }
+}
+
 // Раунд басында карта тарату: ортадан әр ойыншыға ұшады, өз қолыңа бір-бірлеп түседі
 let dealSeen = '';
 function dealAnim(G, me) {
