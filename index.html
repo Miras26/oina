@@ -228,7 +228,7 @@ const ROLES = {
   clean: { n: 'Мафия емес', col: '#2E9E5B' },
   unk: { n: 'Рөлі жасырын', m: false, col: '#8E8E93', d: 'Рөлі ойын соңында ашылады', long: 'Рөлі ойын соңында ашылады.' }
 };
-const VER = 'v52';
+const VER = 'v53';
 const ORDER = ['mafia', 'don', 'kom', 'doc', 'putana', 'maniac', 'civ'];
 const SINGLE = ['don', 'kom', 'doc', 'putana', 'maniac'];
 // оққағар мен бронды тұрғын ойыннан алынды: ескі сандары бейбіт тұрғынға қосылады
@@ -3490,7 +3490,14 @@ function tickT() {
   upd(); tick = setInterval(upd, 250);
 }
 // Карта үстелге түскенде жұмсақ «шап» дыбысы
-const sCard = (v, when) => { noise(0.07, 0.6 * (v || 1), 2400, 700, when); noise(0.03, 0.35 * (v || 1), 5200, 0, when); };
+// Жұмсақ, тыныш дыбыс: төмен жиілікті сүзгіден өткен қысқа «сыбдыр» (ащы шерту жоқ)
+const sCard = (v, when) => {
+  if (!S.snd) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const k = v || 1, t0 = AC.currentTime + (when || 0), dur = 0.14, len = Math.floor(AC.sampleRate * dur), buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+    let lp = 0; for (let i = 0; i < len; i++) { lp += ((Math.random() * 2 - 1) - lp) * 0.25; d[i] = lp; }
+    const src = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; fl.type = 'lowpass'; fl.frequency.setValueAtTime(1100, t0); fl.frequency.exponentialRampToValueAtTime(380, t0 + dur); fl.Q.value = 0.3;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.22 * k, t0 + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(fl); fl.connect(g); g.connect(AC.destination); src.start(t0); src.stop(t0 + dur + 0.02); } catch (e) {}
+};
 // Раунд басында карта тарату: ортадан әр ойыншыға ұшады, өз қолыңа бір-бірлеп түседі
 let dealSeen = '';
 function dealAnim(G, me) {
